@@ -2,7 +2,7 @@ import os
 import sys
 from datetime import date
 
-from . import config, history, slack, sources, summarize
+from . import agent, config, history, slack, sources, summarize
 
 
 def history_path(topic: config.Topic):
@@ -13,7 +13,21 @@ def webhook_for(topic: config.Topic) -> str | None:
     return os.getenv(topic.webhook_env) or os.getenv("SLACK_WEBHOOK_URL")
 
 
-def run(topic: config.Topic, webhook_url: str | None, client=None) -> None:
+def write_digest(topic, articles, seen, mode: str, client=None):
+    """Returns (digest, cited, article pool). The pool can grow when the agent searches."""
+    if mode == "agent":
+        try:
+            result = agent.run_agent(topic, articles, seen, client=client)
+            return result.digest, result.cited, result.articles
+        except Exception as e:
+            print(f"[{topic.slug}] Agent failed ({type(e).__name__}: {e}); falling back to pipeline.")
+    prompt = summarize.build_prompt(topic, articles, date.today())
+    digest, cited = summarize.validate(summarize.generate(prompt, client), articles)
+    return digest, cited, articles
+
+
+def run(topic: config.Topic, webhook_url: str | None, client=None, mode: str | None = None) -> None:
+    mode = mode or config.MODE
     path = history_path(topic)
     seen = history.load(path, config.HISTORY_DAYS)
     articles = sources.collect_articles(topic, seen)
@@ -25,8 +39,7 @@ def run(topic: config.Topic, webhook_url: str | None, client=None) -> None:
     )
 
     if articles:
-        prompt = summarize.build_prompt(topic, articles, date.today())
-        digest, cited = summarize.validate(summarize.generate(prompt, client), articles)
+        digest, cited, articles = write_digest(topic, articles, seen, mode, client)
     else:
         digest, cited = f"No new relevant news in the last {config.LOOKBACK_HOURS} hours.", []
 
@@ -71,17 +84,24 @@ def main(argv: list[str] | None = None) -> None:
     # whose CA certs fail Python 3.13+'s strict OpenSSL checks)
     truststore.inject_into_ssl()
 
-    args = sys.argv[1:] if argv is None else argv
-    if args and args[0] in ("-h", "--help"):
-        print(f"Usage: python digest_agent.py [topic ...]\nTopics: "
-              f"{', '.join(t.slug for t in config.TOPICS)} (default: all)")
+    args = sys.argv[1:] if argv is None else list(argv)
+    if any(a in ("-h", "--help") for a in args):
+        print(
+            "Usage: python digest_agent.py [--pipeline] [topic ...]\n"
+            f"Topics: {', '.join(t.slug for t in config.TOPICS)} (default: all)\n"
+            "--pipeline  one summarisation call per topic instead of the research agent"
+        )
         return
+    mode = config.MODE
+    if "--pipeline" in args:
+        args.remove("--pipeline")
+        mode = "pipeline"
 
     failed = []
     for topic in config.get_topics(args):
         webhook_url = webhook_for(topic)
         try:
-            run(topic, webhook_url)
+            run(topic, webhook_url, mode=mode)
         except Exception as e:
             report_failure(topic, webhook_url, e)
             failed.append(topic.slug)

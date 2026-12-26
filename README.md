@@ -15,9 +15,10 @@
 ---
 
 Every day the agent scans hundreds of articles from trusted outlets, Google News and Hacker
-News, filters out noise and repeats, asks **Gemini** to pick the 5 most significant stories
-per topic, **verifies every claim is cited** to a real article, and posts a clean digest to
-Slack. No human in the loop.
+News and filters out noise and repeats. Then **Gemini works as a research agent**: it
+decides which stories matter, **reads articles and searches for better sources using
+tools**, and publishes the top 5 per topic. Every bullet must **cite a real article**, or the
+agent is told to fix it. The digest lands in Slack. No human in the loop.
 
 ## ✨ What you get
 
@@ -66,19 +67,66 @@ flowchart LR
 |---|---|---|
 | **Perceive** | Pulls the last 36h from each topic's outlet feeds, Google News (region-aware, e.g. India) and Hacker News, plus page descriptions where available | `sources.py` |
 | **Filter** | Dedupes by title and link, skips stories posted in the last 7 days, blocks promotional sites, caps any one outlet, ranks trusted outlets first | `sources.py`, `history.py` |
-| **Reason** | Gemini receives numbered articles plus a topic-specific *focus* and picks the stories that matter, citing each by id | `summarize.py` |
+| **Reason** | Gemini, as a tool-calling agent, gets numbered articles plus a topic-specific *focus*, reads and searches to check stories, and picks the ones that matter, citing each by id | `agent.py` |
 | **Verify** | Bullets that cite nothing, or cite an article that doesn't exist, are dropped; if nothing valid remains the run fails instead of posting | `summarize.py` |
 | **Act** | Citations become clickable source links; each topic posts to its own Slack channel | `slack.py` |
 | **Remember** | Cited stories are saved so tomorrow's digest only has new news | `history.py` |
 
+## 🔁 The research loop (tool calling)
+
+Instead of a single prompt, Gemini runs an agent loop with three tools and a budget:
+
+| Tool | What the agent uses it for |
+|---|---|
+| `search_news(query)` | Find a trusted outlet's coverage of a story, or a major story missing from the list. Results get new citable ids. |
+| `read_article(id)` | Read the article text to check details before summarising, rather than guessing from a headline |
+| `publish_digest(bullets)` | Submit the final stories with citations. Invalid citations are **sent back as errors** so the agent corrects itself. |
+
+```mermaid
+sequenceDiagram
+    participant P as Pipeline
+    participant G as Gemini agent
+    participant T as Tools
+    participant S as Slack
+    P->>G: 60 ranked articles + topic focus
+    loop up to 8 steps (3 searches, 6 reads)
+        G->>T: read_article(#4)
+        T-->>G: article text
+        G->>T: search_news("GLM 5.4 Reuters")
+        T-->>G: new articles #61–#63
+    end
+    G->>T: publish_digest(bullets)
+    alt a citation is invalid
+        T-->>G: error: bullet 2 has no valid article ids
+        G->>T: publish_digest(fixed bullets)
+    end
+    T->>S: post digest with source links
+```
+
+The final step forces a `publish_digest` call, so the loop always ends. If the agent fails
+(errors, quota, no valid output), the topic falls back to a single summarisation call.
+Each tool call is logged:
+
+```text
+[ai] 🤖 agent started with 60 articles
+[ai] 📖 read_article(#7 Hacker News: 'Show HN: Rogue – Edit open-weight language mod') → 2500 chars
+[ai] 🔎 search_news('GLM 5.4 open weights') → 4 new articles
+[ai] 📤 publish_digest → 5 stories
+[ai] ✅ done in 4 steps (1 searches, 1 reads)
+```
+
+*Illustrative log. Your runs will differ.* Run `python digest_agent.py --pipeline` to skip the
+agent loop and use one call per topic (fewer Gemini requests).
+
 ## 🛡️ Built to be trusted
 
 - **Grounded, not generated.** The model only summarises articles the agent fetched. It never browses on its own, and it is told not to invent specifics for title-only articles.
-- **Citation guardrail.** Every bullet must point at a real fetched article, or it is removed.
+- **Citation guardrail.** Every bullet must point at a real fetched article. The agent gets one chance to fix bad citations; after that, invalid bullets are removed.
+- **Bounded autonomy.** Search, read and step budgets cap cost and runtime; the last step forces publishing.
 - **No repeats.** A rolling 7-day memory per topic means each digest is genuinely new.
 - **Self-healing.** Gemini calls retry with backoff and fall back to another model on quota or retirement errors; Slack posts retry on rate limits and outages; failing feeds are skipped.
 - **Fails loudly.** If a topic can't be produced, a ⚠️ alert is posted to Slack and the scheduled job is marked failed. Other topics still run.
-- **Tested.** 59 offline tests cover parsing, ranking, citation checks, history, retries and the end-to-end flow, and they run on every push.
+- **Tested.** 74 offline tests, including a scripted fake Gemini client that exercises the agent loop. They cover tool calls, self-correction, budgets, model fallback, parsing, ranking, history and retries, and they run on every push.
 
 ## 🗂️ Topics
 
@@ -112,6 +160,7 @@ pip install -r requirements-dev.txt
 export GEMINI_API_KEY=...            # get one at https://aistudio.google.com/apikey
 python3 digest_agent.py              # all topics, printed locally
 python3 digest_agent.py crypto india # only these topics
+python3 digest_agent.py --pipeline   # one Gemini call per topic, no research loop
 
 export SLACK_WEBHOOK_URL=...         # post to Slack instead of printing
 export SLACK_WEBHOOK_URL_CRYPTO=...  # optional: a separate channel per topic
@@ -135,7 +184,8 @@ digest_agent.py            entry point:  python digest_agent.py [topic ...]
 news_digest/
 ├── config.py              topics, sources, models, limits
 ├── sources.py             perceive + filter: feeds, Google News, Hacker News, ranking
-├── summarize.py           reason + verify: prompt, Gemini with fallback, citation checks
+├── agent.py               reason: tool-calling research loop (search, read, publish)
+├── summarize.py           verify + pipeline fallback: prompt, citation checks, links
 ├── slack.py               act: webhook posting with retries
 ├── history.py             remember: 7-day posted-story memory
 ├── models.py              Article dataclass
@@ -145,7 +195,7 @@ tests/                     offline tests, no network or API key:  python -m pyte
 
 ## 🛣️ Roadmap
 
-- [ ] Tool-calling mode: let Gemini decide which feeds to search and which articles to read in full
+- [x] Tool-calling research agent: Gemini decides what to search and read before publishing
 - [ ] Slack Block Kit layout with header, dividers and article counts
 - [ ] Weekly "top stories" roll-up per topic
 - [ ] Email and Telegram delivery

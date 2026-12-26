@@ -121,6 +121,13 @@ TOPICS = [
 # Tried in order; the next model is used if one is unavailable or out of quota.
 MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash"]
 
+# "agent": Gemini researches with tools (search, read) before publishing; falls back to
+# "pipeline" (a single summarisation call) if the agent fails. Override with --pipeline.
+MODE = "agent"
+AGENT_MAX_STEPS = 8  # Model calls per topic, including the final publish
+AGENT_MAX_SEARCHES = 3
+AGENT_MAX_READS = 6
+
 # 36h rather than 24h so a late or skipped run leaves no gap; history prevents repeats.
 LOOKBACK_HOURS = 36
 MAX_ARTICLES = 60  # Cap on articles sent to the model per topic

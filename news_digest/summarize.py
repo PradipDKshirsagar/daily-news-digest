@@ -12,13 +12,19 @@ from .models import Article
 CITATION = re.compile(r"\[#(\d+)\]")
 
 
+def format_article(i: int, a: Article) -> str:
+    return f"[#{i}] {'★ ' if a.preferred else ''}{a.title} ({a.source})" + (
+        f"\n      Description: {a.description}" if a.description else ""
+    )
+
+
+def format_articles(articles: list[Article], start: int = 0) -> str:
+    return "\n".join(format_article(i, a) for i, a in enumerate(articles, start))
+
+
 def build_prompt(topic: config.Topic, articles: list[Article], today: date) -> str:
     n = config.STORIES_PER_DIGEST
-    article_list = "\n".join(
-        f"[#{i}] {'★ ' if a.preferred else ''}{a.title} ({a.source})"
-        + (f"\n      Description: {a.description}" if a.description else "")
-        for i, a in enumerate(articles)
-    )
+    article_list = format_articles(articles)
     return f"""
     Today is {today.strftime("%B %d, %Y")}. Below are news articles from the last
     {config.LOOKBACK_HOURS} hours, each with an id like [#3]. Articles marked ★ come from

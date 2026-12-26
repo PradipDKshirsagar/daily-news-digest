@@ -16,6 +16,8 @@ def setup(monkeypatch, tmp_path, make_article, make_topic):
         "topic": make_topic(),
     }
     monkeypatch.setattr(config, "HISTORY_DIR", tmp_path / "history")
+    monkeypatch.setattr(config, "MODE", "pipeline")
+    monkeypatch.setattr(main.agent, "run_agent", lambda *a, **k: pytest.fail("agent called"))
     monkeypatch.setattr(sources, "collect_articles", lambda topic, seen: state["articles"])
     monkeypatch.setattr(summarize, "generate", lambda prompt, client=None: "• *Agent launch* — big. [#0]")
     monkeypatch.setattr(slack, "post", lambda url, text, **kw: state["posts"].append((url, text)))
@@ -95,10 +97,12 @@ def test_main_runs_all_topics_and_continues_after_a_failure(setup, monkeypatch, 
 
 def test_main_runs_only_requested_topics(setup, monkeypatch, make_topic):
     monkeypatch.setattr(config, "TOPICS", [make_topic(slug="test"), make_topic(slug="other")])
+    monkeypatch.setattr(config, "MODE", "agent")
     ran = []
-    monkeypatch.setattr(main, "run", lambda topic, url: ran.append(topic.slug))
+    monkeypatch.setattr(main, "run", lambda topic, url, mode: ran.append((topic.slug, mode)))
     main.main(["other"])
-    assert ran == ["other"]
+    main.main(["--pipeline", "other"])
+    assert ran == [("other", "agent"), ("other", "pipeline")]
 
 
 def test_main_rejects_unknown_topic(setup):
@@ -113,3 +117,28 @@ def test_configured_topics_are_valid():
         assert t.region in config.REGIONS
         assert t.queries or t.outlet_feeds
         assert t.slug.isidentifier() and t.slug == t.slug.lower()
+
+
+def test_agent_mode_uses_agent_result_including_searched_articles(setup, monkeypatch, make_article):
+    from types import SimpleNamespace
+
+    found = make_article(9, title="Found by search", link="https://found", source="Reuters")
+    pool = setup["articles"] + [found]
+    monkeypatch.setattr(
+        main.agent, "run_agent",
+        lambda topic, articles, seen, client=None: SimpleNamespace(
+            digest="• *Found* — x. [#2]", cited=[found], articles=pool
+        ),
+    )
+    main.run(setup["topic"], webhook_url="https://hook", mode="agent")
+    assert "<https://found|Reuters>" in setup["posts"][0][1]
+    assert "https://found" in json.loads(history_file(setup["topic"]).read_text())
+
+
+def test_agent_failure_falls_back_to_pipeline(setup, monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("agent broke")
+
+    monkeypatch.setattr(main.agent, "run_agent", boom)
+    main.run(setup["topic"], webhook_url="https://hook", mode="agent")
+    assert "Agent launch" in setup["posts"][0][1]
