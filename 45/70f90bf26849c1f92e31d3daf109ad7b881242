@@ -1,0 +1,40 @@
+tests/conftest.py
+  s_4a44a2c7c36584::t_a39bd11ff484a5 7
+  s_4a44a2c7c36584::t_927395d1a4e1f9 59-74
+tests/test_main.py
+  s_4a44a2c7c36584::t_53bea48aa62edb 9,11-19,21,25-28,30,32,35,39-42,44,51-52,61-63,65-73,75-78,80-86,88,90-115
+news_digest/config.py
+  s_4a44a2c7c36584::t_a714faa8ee79f7 1,3,6-10,14-118,126-131,133-136,140-150
+news_digest/main.py
+  s_4a44a2c7c36584::t_983adcfea30687 8-19,21,28,34-36,38,41,43-60,63-67,74-90
+.github/workflows/daily-digest.yml
+  s_4a44a2c7c36584::t_c657693861134d 17,28-29,34-36,41,43-48,55-56
+.gitignore
+  s_4a44a2c7c36584::t_96edb427a9c005 4
+news_digest/summarize.py
+  s_4a44a2c7c36584::t_0bf62675bf451a 15-16,26-27,31,39
+tests/test_summarize.py
+  s_4a44a2c7c36584::t_89ad6c5886693c 63,68-72
+README.md
+  s_4a44a2c7c36584::t_3d6ad032ea2c15 3-18,27-29,32-33,42,49-51
+news_digest/sources.py
+  s_4a44a2c7c36584::t_1964521b838b7d 19,21-27,34,36-37,41,44,75,77,91,98,102,104-105,129,169-173,179,187,191-203,206-209
+tests/test_sources.py
+  s_4a44a2c7c36584::t_fe56578ec93e22 43-44,52-64,72,75-80,98,101-107,113,147-149,154,160,167,171-187,190,195-206
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4570f90bf26849c1f92e31d3daf109ad7b881242",
+  "prompts": {},
+  "sessions": {
+    "s_4a44a2c7c36584": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13d07388-0264-443a-84eb-21d066438386",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Pradip Kshirsagar <pradip.kshirsagar@coupa.com>"
+    }
+  }
+}
