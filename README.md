@@ -2,23 +2,45 @@
 
 # 📰 Daily News Digest Agent
 
-**An autonomous AI agent that reads the news every morning, decides what matters, and briefs you in Slack.**
+**An autonomous AI research agent that reads the news every morning, decides what matters, checks its sources, and briefs you in Slack.**
+
+AI · Crypto · Indian markets · Global finance · MPSC exams, or any topic you configure
 
 [![Tests](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/tests.yml/badge.svg)](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/tests.yml)
 [![Daily digest](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/daily-digest.yml/badge.svg)](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/daily-digest.yml)
 ![Python](https://img.shields.io/badge/python-3.15-3776AB?logo=python&logoColor=white)
 ![Gemini](https://img.shields.io/badge/LLM-Gemini-8E75B2?logo=googlegemini&logoColor=white)
 ![Slack](https://img.shields.io/badge/output-Slack-4A154B?logo=slack&logoColor=white)
+![Agent](https://img.shields.io/badge/agent-tool--calling-FF6F00)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 </div>
 
 ---
 
-Every day the agent scans hundreds of articles from trusted outlets, Google News and Hacker
-News and filters out noise and repeats. Then **Gemini works as a research agent**: it
-decides which stories matter, **reads articles and searches for better sources using
-tools**, and publishes the top 5 per topic. Every bullet must **cite a real article**, or the
-agent is told to fix it. The digest lands in Slack. No human in the loop.
+Every day the agent scans hundreds of articles from trusted outlets, Google News (English
+and Marathi editions) and Hacker News, and filters out noise and repeats. Then **Gemini
+works as a research agent**: it decides which stories matter, **reads articles and searches
+for better sources using tools**, and publishes the top 5 per topic. Every bullet must
+**cite a real article**, or the agent is told to fix it. The digest lands in Slack. No human
+in the loop.
+
+### 📊 One real run (26 Dec 2026)
+
+| Topics | Articles screened | Agent tool calls | Stories published | Fallbacks |
+|:---:|:---:|:---:|:---:|:---:|
+| 5 | 255 | 15 (11 searches, 4 reads) | 18 | 0 |
+
+## 🤖 Why it's an agent, not just a prompt
+
+| Agent trait | How this project does it |
+|---|---|
+| **Goal-driven** | Each topic has a *focus* written as an editor's brief, e.g. "results and cut-offs; skip coaching ads" |
+| **Uses tools** | Gemini calls `search_news`, `read_article` and `publish_digest`, and chooses which to use and when |
+| **Plans within a budget** | It gets at most 3 searches, 6 reads and 8 steps, and decides where to spend them |
+| **Self-corrects** | An invalid submission comes back as an error, and the agent fixes it and republishes |
+| **Has memory** | A 7-day history per topic means it never repeats a story |
+| **Acts autonomously** | Runs on a schedule, posts to Slack, alerts on failure. No human in the loop |
 
 ## ✨ What you get
 
@@ -33,7 +55,7 @@ agent is told to fix it. The digest lands in Slack. No human in the loop.
 > • **Tencent Releases Hy4.1 Flash** — Tencent's office-focused open-weight model claims
 > near-DeepSeek performance at a much lower cost. [Crypto Briefing](#)
 
-*Example output. In Slack, each source name links to the article.*
+*Sample digest. In Slack, each source name links to the article.*
 
 ## 🧠 How the agent works
 
@@ -195,10 +217,20 @@ The included workflow runs all topics daily at 03:00 UTC, with no server needed.
 
 Posted-story memory persists between runs in the Actions cache.
 
+## 🧰 Tech stack
+
+| Layer | Tools |
+|---|---|
+| LLM and agent | Google Gemini (`google-genai`), manual function calling, model fallback |
+| Data sources | RSS/Atom via `feedparser`, Google News RSS (multi-region, multilingual), Hacker News Firebase API |
+| Delivery | Slack Incoming Webhooks |
+| Scheduling and CI | GitHub Actions (cron, Actions cache for memory), pytest on every push |
+| Runtime | Python 3.15, `requests`, `truststore` |
+
 ## 🏗️ Project structure
 
 ```
-digest_agent.py            entry point:  python digest_agent.py [topic ...]
+digest_agent.py            entry point:  python digest_agent.py [--pipeline] [topic ...]
 news_digest/
 ├── config.py              topics, sources, models, limits
 ├── sources.py             perceive + filter: feeds, Google News, Hacker News, ranking
@@ -223,3 +255,5 @@ tests/                     offline tests, no network or API key:  python -m pyte
 - [ ] Slack Block Kit layout with header, dividers and article counts
 - [ ] Weekly "top stories" roll-up per topic
 - [ ] Email and Telegram delivery
+- [ ] Digest language per topic (e.g. Marathi or Hindi output)
+- [ ] Per-topic schedules (e.g. Indian markets before market open)
