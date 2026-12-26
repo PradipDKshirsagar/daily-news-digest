@@ -1,0 +1,23 @@
+.github/workflows/daily-digest.yml
+  s_e0a50be91273aa::t_e45d1dcf2d6c4f 48
+README.md
+  s_e0a50be91273aa::t_e8607d11df3b79 139
+news_digest/config.py
+  s_e0a50be91273aa::t_9c322be893ebb9 10,102-119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f7c7269af3de468384037943b3e054bb352bffbf",
+  "prompts": {},
+  "sessions": {
+    "s_e0a50be91273aa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_e0a50be91273aa",
+        "model": "unknown"
+      },
+      "human_author": "Pradip Kshirsagar <pradip.kshirsagar@coupa.com>"
+    }
+  }
+}
