@@ -1,0 +1,19 @@
+README.md
+  s_4a44a2c7c36584::t_a140ada75fc508 5-7,14-15,21-43,58,220-229,233,258-259
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d686d3a23a6c152ca8db447056137f3ea3849104",
+  "prompts": {},
+  "sessions": {
+    "s_4a44a2c7c36584": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13d07388-0264-443a-84eb-21d066438386",
+        "model": "unknown"
+      },
+      "human_author": "Pradip Kshirsagar <pradip.kshirsagar@coupa.com>"
+    }
+  }
+}
