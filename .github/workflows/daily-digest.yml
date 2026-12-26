@@ -1,0 +1,49 @@
+name: Daily news digest
+
+on:
+  schedule:
+    # Cron is in UTC. 03:00 UTC daily — change to suit your timezone.
+    # GitHub may start scheduled runs some minutes late.
+    - cron: "0 3 * * *"
+  workflow_dispatch: # Allows a manual run from the Actions tab
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.15"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # sent_history.json (stories already posted) is carried between runs in the
+      # Actions cache. Cache keys are immutable, so each run saves under a new key
+      # and restores the most recent one.
+      - name: Restore posted-story history
+        uses: actions/cache/restore@v4
+        with:
+          path: sent_history.json
+          key: sent-history-${{ github.run_id }}
+          restore-keys: sent-history-
+
+      - name: Generate and post digest
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: python digest_agent.py
+
+      - name: Save posted-story history
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: sent_history.json
+          key: sent-history-${{ github.run_id }}

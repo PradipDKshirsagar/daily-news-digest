@@ -1,0 +1,4 @@
+__pycache__/
+.venv/
+sent_history.json
+.pytest_cache/

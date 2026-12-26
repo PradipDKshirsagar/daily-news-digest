@@ -1,0 +1,127 @@
+"""Builds the prompt, calls Gemini, validates citations and renders links."""
+
+import re
+from datetime import date
+
+from google import genai
+from google.genai import errors, types
+
+from . import config
+from .models import Article
+
+CITATION = re.compile(r"\[#(\d+)\]")
+
+
+def build_prompt(topic: str, articles: list[Article], today: date) -> str:
+    article_list = "\n".join(
+        f"[#{i}] {'★ ' if a.preferred else ''}{a.title} ({a.source})"
+        + (f"\n      Description: {a.description}" if a.description else "")
+        for i, a in enumerate(articles)
+    )
+    return f"""
+    Today is {today.strftime("%B %d, %Y")}. Below are news articles from the last
+    {config.LOOKBACK_HOURS} hours, each with an id like [#3]. Articles marked ★ come from
+    preferred, more reputable outlets. Some have a description; the rest have only a title.
+    Using ONLY these articles, write a digest about: {topic}.
+
+    Rules:
+    1. Deduplicate stories: if multiple articles cover the same announcement, combine them into one bullet.
+    2. Select the top 5 most significant stories relevant to the topic. When stories are
+       similarly significant, prefer ★ articles, and cite a ★ article when one covers the story.
+    3. Use Slack formatting. Each bullet must be exactly one line:
+       • *Headline* — 1–2 sentences explaining why it matters. [#id]
+       (single asterisks for bold; cite one or more ids, e.g. [#3] [#7]; never write URLs or source names)
+    4. Skip fluff, generic opinion pieces, and off-topic items.
+    5. Only state facts supported by an article's title or description. For title-only articles,
+       keep the explanation general rather than inventing specifics (numbers, names, claims).
+       If fewer than 5 relevant stories exist, list only those.
+    6. Output only the bullets, with no introduction or closing remarks.
+
+    Articles:
+    {article_list}
+    """
+
+
+def make_client() -> genai.Client:
+    return genai.Client(
+        http_options=types.HttpOptions(
+            retry_options=types.HttpRetryOptions(attempts=4, initial_delay=2, max_delay=30)
+        )
+    )
+
+
+def generate(prompt: str, client=None, models: list[str] | None = None) -> str:
+    """Calls Gemini, falling back to the next model on 404 (retired) or 429 (quota)."""
+    client = client or make_client()
+    last_error = None
+    for model in models or config.MODELS:
+        try:
+            response = client.models.generate_content(
+                model=model,
+                contents=prompt,
+                config=types.GenerateContentConfig(temperature=0.2),
+            )
+            return response.text or ""
+        except errors.ClientError as e:
+            if e.code not in (404, 429):
+                raise
+            print(f"Model {model} unavailable ({e.code}); trying next model.")
+            last_error = e
+    raise last_error
+
+
+BULLET_PREFIXES = ("• ", "•", "- ", "* ")
+
+
+def normalize_bullet(line: str) -> str | None:
+    """Returns the line as '• text', or None if it isn't a bullet or bold headline."""
+    for prefix in BULLET_PREFIXES:
+        if line.startswith(prefix):
+            return "• " + line[len(prefix):].lstrip()
+    # A headline bolded with Slack's single asterisks but no bullet marker
+    if line.startswith("*") and not line.startswith("**"):
+        return "• " + line
+    return None
+
+
+def validate(digest: str, articles: list[Article]) -> tuple[str, list[Article]]:
+    """Keeps only bullets that cite at least one real article; drops invalid citations.
+
+    Returns (cleaned digest, cited articles in citation order).
+    """
+    bullets, cited = [], []
+    for raw in digest.splitlines():
+        line = normalize_bullet(raw.strip())
+        if line is None:
+            continue
+        ids = [int(i) for i in CITATION.findall(line) if int(i) < len(articles)]
+        if not ids:
+            print(f"Dropped uncited bullet: {line[:80]}")
+            continue
+        line = CITATION.sub(lambda m: m.group(0) if int(m.group(1)) < len(articles) else "", line)
+        bullets.append(" ".join(line.split()))
+        for i in ids:
+            if articles[i] not in cited:
+                cited.append(articles[i])
+
+    if not bullets:
+        raise RuntimeError(f"Model returned no valid cited bullets. Raw output:\n{digest[:500]}")
+    return "\n\n".join(bullets), cited
+
+
+def slack_escape(text: str) -> str:
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def render(digest: str, articles: list[Article], slack: bool) -> str:
+    """Replaces [#id] citations with Slack links (<url|Source>) or plain 'Source: url'."""
+    if slack:
+        digest = slack_escape(digest)
+
+    def repl(m):
+        a = articles[int(m.group(1))]
+        if slack:
+            return f"<{a.link}|{slack_escape(a.source).replace('|', '-')}>"
+        return f"\n    {a.source}: {a.link}"
+
+    return CITATION.sub(repl, digest)
