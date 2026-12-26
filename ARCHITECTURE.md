@@ -1,0 +1,108 @@
+# Architecture
+
+This document explains how the Daily News Digest Agent is put together and why. For setup,
+see the [README](README.md).
+
+## Design goals
+
+1. **Grounded output.** The model only writes about articles the agent fetched, and every
+   bullet must cite one. A digest that can't be traced to sources is worse than none.
+2. **Bounded autonomy.** The LLM decides *what* to research, but code decides *how much*:
+   fixed budgets for searches, reads and steps keep cost and runtime predictable.
+3. **Degrade, don't die.** A failing feed, model or topic must not take down the run.
+4. **Configuration over code.** Adding a topic is a data change in one file.
+5. **Testable without the network.** Every external call can be replaced in tests.
+
+## Run lifecycle
+
+```mermaid
+flowchart TD
+    Start([python digest_agent.py]) --> Topics{for each topic}
+    Topics --> Load[Load 7-day history<br/>history/slug.json]
+    Load --> Fetch[Fetch candidates<br/>outlet feeds · Google News · HN]
+    Fetch --> Select[Select: dedupe, drop seen and blocked,<br/>rank preferred first, cap per outlet, top 60]
+    Select --> Desc[Fetch page descriptions<br/>for direct links]
+    Desc --> Mode{mode}
+    Mode -- agent --> Agent[Tool-calling loop<br/>agent.py]
+    Mode -- pipeline --> Pipe[One summarisation call<br/>summarize.py]
+    Agent -- fails --> Pipe
+    Agent --> Validate[Validate citations]
+    Pipe --> Validate
+    Validate --> Render[Render Slack links]
+    Render --> Post[Post to Slack<br/>topic webhook or default]
+    Post --> Save[Save cited stories to history]
+    Save --> Topics
+    Topics -- any topic raised --> Alert[⚠️ Slack alert, continue,<br/>exit 1 at the end]
+```
+
+## Modules
+
+| Module | Responsibility | Key decisions |
+|---|---|---|
+| `config.py` | Topics and limits as plain data (`Topic` dataclass) | No YAML parser needed; typos fail at import, and a test validates every topic |
+| `sources.py` | Perceive and filter | Outlet feeds are fetched before Google News, so when both carry a headline the direct link and summary win |
+| `agent.py` | Tool-calling research loop | Manual function calling (automatic calling disabled) so the code controls budgets, validation and termination |
+| `summarize.py` | Prompt, single-call pipeline, citation validation, link rendering | The model cites `[#id]` and never writes URLs, so links can't be garbled or invented |
+| `history.py` | 7-day memory keyed by link and lowercase title | A title key catches the same story syndicated under different URLs |
+| `slack.py` | Webhook posting | Retries 429/5xx/network errors; 4xx fails fast with Slack's error text |
+| `main.py` | Orchestration | Each topic runs in isolation; history is saved only after a successful post |
+
+## The agent loop
+
+The agent is given the ranked article list as its first user turn and a system instruction
+with the topic's `focus`. Each step is one `generate_content` call:
+
+```
+contents = [articles]
+for step in 1..AGENT_MAX_STEPS:
+    response = gemini(contents, tools, force_publish = step == last)
+    contents += response.content            # kept as-is to preserve thought signatures
+    if no tool calls: nudge "call publish_digest"; continue
+    results = [dispatch(call) for call in response.function_calls]
+    if published: return
+    contents += results
+raise "did not publish"                     # main.py falls back to the pipeline
+```
+
+| Tool | Guardrails |
+|---|---|
+| `search_news(query)` | Max `AGENT_MAX_SEARCHES`. Results are deduped against the pool, already-posted stories and blocked sources, and get the next ids |
+| `read_article(id)` | Max `AGENT_MAX_READS`. Google News redirect links are refused with a hint to search for the outlet's own article. Returns paragraph text only, capped at 2,500 characters |
+| `publish_digest(bullets)` | Bullets need a headline and at least one valid id. The first invalid attempt is returned as an error so the model can fix it; on the second, invalid bullets are dropped |
+
+**Why a fallback rather than a retry?** Agent failures are usually quota or model
+behaviour, and retrying the whole loop multiplies cost. The single-call pipeline needs one
+request and still enforces citations.
+
+**Why preserve the model turn verbatim?** Gemini 3 models attach thought signatures to
+function-call turns. Rebuilding the turn from parsed calls drops them and can degrade or
+reject follow-up calls.
+
+## Failure handling
+
+| Failure | Behaviour |
+|---|---|
+| A feed is down, rate-limited or blocked | Logged and skipped |
+| Hacker News API down | Topic continues without HN |
+| Gemini 5xx / transient errors | SDK retries with exponential backoff (4 attempts) |
+| Gemini 404 (retired) or 429 (quota) | Next model in `MODELS` |
+| Agent errors or never publishes | Pipeline fallback for that topic |
+| Model output has no valid citations | Topic fails (nothing unverified is posted) |
+| Slack 429 / 5xx / network | 3 attempts with backoff |
+| Any unhandled error in a topic | ⚠️ alert to that topic's channel; other topics still run; exit code 1 |
+
+## Network notes
+
+`truststore` makes Python verify TLS with the operating system's trust store. This is
+needed behind corporate TLS-inspecting proxies, whose CA certificates fail the strict
+checks in Python 3.13+. On GitHub Actions it has no effect beyond using the system
+store.
+
+## Testing strategy
+
+- `tests/conftest.py` blocks all real HTTP calls; any test that tries one fails.
+- A `ScriptedClient` fake replays Gemini turns (tool calls, text or exceptions), so the
+  agent loop is tested end to end: self-correction, budgets, forced publishing and
+  model fallback.
+- Time, sleeps and history paths are injectable or monkeypatched, so tests are
+  deterministic and run in under a second.

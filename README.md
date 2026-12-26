@@ -105,17 +105,34 @@ sequenceDiagram
 
 The final step forces a `publish_digest` call, so the loop always ends. If the agent fails
 (errors, quota, no valid output), the topic falls back to a single summarisation call.
-Each tool call is logged:
+Each tool call is logged. From a real scheduled run (26 Dec 2026):
 
 ```text
 [ai] 🤖 agent started with 60 articles
-[ai] 📖 read_article(#7 Hacker News: 'Show HN: Rogue – Edit open-weight language mod') → 2500 chars
-[ai] 🔎 search_news('GLM 5.4 open weights') → 4 new articles
-[ai] 📤 publish_digest → 5 stories
-[ai] ✅ done in 4 steps (1 searches, 1 reads)
+[ai] 📖 read_article(#9 Hacker News: 'Show HN: Rogue – Edit open-weight language models ') → 2500 chars
+[ai] 📖 read_article(#4 Hacker News: 'Bash is the only tool a coding agent needs') → 2500 chars
+[ai] 🔎 search_news('Ant InclusionAI Ling 3.3 flash open source') → 4 new articles
+[ai] 🔎 search_news('Tencent Hy4.1 Flash open weight') → 10 new articles
+[ai] 📤 publish_digest → 4 stories
+[ai] ✅ done in 3 steps (2 searches, 2 reads)
+
+[india] 🤖 agent started with 60 articles
+[india] 📖 read_article(#40 Hindu BusinessLine: 'Vertis Infrastructure Trust files draft papers wit') → 2500 chars
+[india] 🔎 search_news('RBI digital payment rules UPI IMPS refund January 2027') → 9 new articles
+[india] 🔎 search_news('SEBI eases additional disclosure norms for Foreign Portfolio Investors') → 2 new articles
+[india] 📤 publish_digest → 4 stories
+[india] ✅ done in 4 steps (3 searches, 1 reads)
+
+[global] 🤖 agent started with 60 articles
+[global] ⚠️ publish_digest rejected: Bullet 1 ('Revolut and Monzo Account for Quarter of') has no valid article ids or headline. …
+[global] 📤 publish_digest → 3 stories
+[global] ✅ done in 2 steps (0 searches, 0 reads)
 ```
 
-*Illustrative log. Your runs will differ.* Run `python digest_agent.py --pipeline` to skip the
+The `global` run shows self-correction: the first submission cited invalid ids, the error
+went back to the agent, and it republished with valid citations.
+
+Run `python digest_agent.py --pipeline` to skip the
 agent loop and use one call per topic (fewer Gemini requests).
 
 ## 🛡️ Built to be trusted
@@ -193,6 +210,12 @@ news_digest/
 └── main.py                orchestration, per-topic isolation, failure alerts
 tests/                     offline tests, no network or API key:  python -m pytest
 ```
+
+## 📚 More
+
+- [ARCHITECTURE.md](ARCHITECTURE.md): design goals, run lifecycle, agent loop internals, failure handling
+- [CONTRIBUTING.md](CONTRIBUTING.md): dev setup and a step-by-step guide to adding a topic
+- [LICENSE](LICENSE): MIT
 
 ## 🛣️ Roadmap
 
