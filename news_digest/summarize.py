@@ -12,7 +12,8 @@ from .models import Article
 CITATION = re.compile(r"\[#(\d+)\]")
 
 
-def build_prompt(topic: str, articles: list[Article], today: date) -> str:
+def build_prompt(topic: config.Topic, articles: list[Article], today: date) -> str:
+    n = config.STORIES_PER_DIGEST
     article_list = "\n".join(
         f"[#{i}] {'★ ' if a.preferred else ''}{a.title} ({a.source})"
         + (f"\n      Description: {a.description}" if a.description else "")
@@ -22,11 +23,12 @@ def build_prompt(topic: str, articles: list[Article], today: date) -> str:
     Today is {today.strftime("%B %d, %Y")}. Below are news articles from the last
     {config.LOOKBACK_HOURS} hours, each with an id like [#3]. Articles marked ★ come from
     preferred, more reputable outlets. Some have a description; the rest have only a title.
-    Using ONLY these articles, write a digest about: {topic}.
+    Using ONLY these articles, write a digest about: {topic.name}.
+    What matters for this topic: {topic.focus}
 
     Rules:
     1. Deduplicate stories: if multiple articles cover the same announcement, combine them into one bullet.
-    2. Select the top 5 most significant stories relevant to the topic. When stories are
+    2. Select the top {n} most significant stories relevant to the topic. When stories are
        similarly significant, prefer ★ articles, and cite a ★ article when one covers the story.
     3. Use Slack formatting. Each bullet must be exactly one line:
        • *Headline* — 1–2 sentences explaining why it matters. [#id]
@@ -34,7 +36,7 @@ def build_prompt(topic: str, articles: list[Article], today: date) -> str:
     4. Skip fluff, generic opinion pieces, and off-topic items.
     5. Only state facts supported by an article's title or description. For title-only articles,
        keep the explanation general rather than inventing specifics (numbers, names, claims).
-       If fewer than 5 relevant stories exist, list only those.
+       If fewer than {n} relevant stories exist, list only those.
     6. Output only the bullets, with no introduction or closing remarks.
 
     Articles:

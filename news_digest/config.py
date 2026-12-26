@@ -1,36 +1,121 @@
-"""All tunable settings. Edit this file to change topic, sources or behaviour."""
+"""All tunable settings. Add or edit topics in TOPICS below."""
 
+from dataclasses import dataclass, field
 from pathlib import Path
 
-TOPIC = "AI agents and open-source LLMs"  # Used in the prompt and Slack header
-
-# Google News search queries. Tweak these to match TOPIC.
-QUERIES = ["AI agents", "open-source LLM", "open weights model"]
-
-# Outlets' own AI feeds: direct article links plus a summary for the model. Fetched first,
-# so when Google News carries the same headline, the outlet's version is kept.
-OUTLET_FEEDS = {
-    "TechCrunch": "https://techcrunch.com/category/artificial-intelligence/feed/",
-    "The Verge": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-    "Ars Technica": "https://arstechnica.com/ai/feed/",
-    "VentureBeat": "https://venturebeat.com/category/ai/feed/",
-    "MIT Technology Review": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
-    "The Register": "https://www.theregister.com/software/ai_ml/headlines.atom",
-    "Wired": "https://www.wired.com/feed/tag/ai/latest/rss",
-    "Hugging Face": "https://huggingface.co/blog/feed.xml",
+# Google News region settings: (hl, gl, ceid)
+REGIONS = {
+    "US": ("en-US", "US", "US:en"),
+    "IN": ("en-IN", "IN", "IN:en"),
+    "GB": ("en-GB", "GB", "GB:en"),
 }
 
-# Hacker News top stories are kept if the title contains any of these (case-insensitive).
-HN_KEYWORDS = ["agent", "llm", "open-source", "open source", "open weight", "open-weight"]
-HN_MIN_POINTS = 20
-HN_TOP_N = 200  # How many HN top stories to scan
 
-# Outlets to favour. Matched case-insensitively as a substring of the source name.
-PREFERRED_SOURCES = [
-    "Reuters", "Bloomberg", "Associated Press", "Financial Times", "The Verge",
-    "TechCrunch", "Wired", "Ars Technica", "VentureBeat", "MIT Technology Review",
-    "The Information", "Axios", "CNBC", "The New York Times", "The Register",
-    "ZDNet", "InfoWorld", "Hugging Face", "Hacker News",
+@dataclass(frozen=True)
+class Topic:
+    slug: str  # Used on the command line, in history file names and webhook env var names
+    name: str  # Shown in the Slack header and given to the model
+    focus: str  # Tells the model what counts as significant for this topic
+    queries: list[str]  # Google News search queries
+    # Outlets' own feeds: direct links plus summaries. Fetched first, so when Google News
+    # carries the same headline the outlet's version is kept.
+    outlet_feeds: dict[str, str]
+    # Outlets to favour, matched case-insensitively as a substring of the source name.
+    # Outlets in outlet_feeds are always favoured too.
+    preferred_sources: list[str]
+    region: str = "US"  # Google News region, a key of REGIONS
+    # Hacker News top stories are included if the title contains one of these.
+    # Leave empty to skip Hacker News (it is mostly relevant to tech topics).
+    hn_keywords: list[str] = field(default_factory=list)
+
+    @property
+    def webhook_env(self) -> str:
+        """Per-topic Slack webhook env var; SLACK_WEBHOOK_URL is used if it is unset."""
+        return f"SLACK_WEBHOOK_URL_{self.slug.upper()}"
+
+
+TOPICS = [
+    Topic(
+        slug="ai",
+        name="AI agents and open-source LLMs",
+        focus="Model and agent releases, open-weight models, major research, funding, "
+        "and policy affecting AI agents or open-source LLMs.",
+        queries=["AI agents", "open-source LLM", "open weights model"],
+        outlet_feeds={
+            "TechCrunch": "https://techcrunch.com/category/artificial-intelligence/feed/",
+            "The Verge": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+            "Ars Technica": "https://arstechnica.com/ai/feed/",
+            "VentureBeat": "https://venturebeat.com/category/ai/feed/",
+            "MIT Technology Review": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+            "The Register": "https://www.theregister.com/software/ai_ml/headlines.atom",
+            "Wired": "https://www.wired.com/feed/tag/ai/latest/rss",
+            "Hugging Face": "https://huggingface.co/blog/feed.xml",
+        },
+        preferred_sources=[
+            "Reuters", "Bloomberg", "Associated Press", "Financial Times", "The Verge",
+            "TechCrunch", "Wired", "Ars Technica", "VentureBeat", "MIT Technology Review",
+            "The Information", "Axios", "CNBC", "The New York Times", "The Register",
+            "ZDNet", "InfoWorld", "Hugging Face", "Hacker News",
+        ],
+        hn_keywords=["agent", "llm", "open-source", "open source", "open weight", "open-weight"],
+    ),
+    Topic(
+        slug="crypto",
+        name="Crypto",
+        focus="Significant moves in Bitcoin, Ethereum and major tokens with their causes, "
+        "regulation and enforcement, ETFs and institutional adoption, major hacks, and "
+        "protocol upgrades. Skip price predictions, sponsored and promotional content.",
+        queries=["bitcoin", "ethereum", "crypto regulation", "crypto ETF"],
+        outlet_feeds={
+            "CoinDesk": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+            "Cointelegraph": "https://cointelegraph.com/rss",
+            "Decrypt": "https://decrypt.co/feed",
+            "The Block": "https://www.theblock.co/rss.xml",
+            "Bitcoin Magazine": "https://bitcoinmagazine.com/.rss/full/",
+        },
+        preferred_sources=[
+            "Reuters", "Bloomberg", "CoinDesk", "The Block", "Decrypt", "Financial Times",
+            "Wall Street Journal", "CNBC",
+        ],
+    ),
+    Topic(
+        slug="india",
+        name="Indian markets",
+        focus="Sensex and Nifty moves with their drivers, RBI and SEBI decisions, government "
+        "economic policy, rupee, FII/DII flows, major company results, deals and IPOs. "
+        "Skip individual stock tips and buy/sell recommendations.",
+        queries=["Sensex Nifty", "RBI policy", "SEBI", "Indian stock market"],
+        outlet_feeds={
+            "Economic Times": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+            "Mint": "https://www.livemint.com/rss/markets",
+            "Business Standard": "https://www.business-standard.com/rss/markets-106.rss",
+            "Hindu BusinessLine": "https://www.thehindubusinessline.com/markets/feeder/default.rss",
+            "Moneycontrol": "https://www.moneycontrol.com/rss/marketreports.xml",
+        },
+        preferred_sources=[
+            "Reuters", "Bloomberg", "Economic Times", "Mint", "Business Standard",
+            "Hindu BusinessLine", "Moneycontrol", "Financial Express", "CNBC-TV18",
+        ],
+        region="IN",
+    ),
+    Topic(
+        slug="global",
+        name="Global finance",
+        focus="Central bank decisions and signals, major index moves, bonds and yields, "
+        "currencies, oil and commodities, key macro data (inflation, jobs, GDP), and major "
+        "corporate or banking news with market impact. Skip personal finance advice.",
+        queries=["Federal Reserve", "global markets stocks", "bond yields", "oil prices"],
+        outlet_feeds={
+            "MarketWatch": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+            "Wall Street Journal": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+            "Financial Times": "https://www.ft.com/markets?format=rss",
+            "CNBC": "https://www.cnbc.com/id/10000664/device/rss/rss.html",
+        },
+        preferred_sources=[
+            "Reuters", "Bloomberg", "Financial Times", "Wall Street Journal", "CNBC",
+            "Associated Press", "The Economist", "MarketWatch", "Barron's",
+        ],
+    ),
 ]
 
 # Tried in order; the next model is used if one is unavailable or out of quota.
@@ -38,9 +123,28 @@ MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash"]
 
 # 36h rather than 24h so a late or skipped run leaves no gap; history prevents repeats.
 LOOKBACK_HOURS = 36
-MAX_ARTICLES = 60  # Cap on articles sent to the model
+MAX_ARTICLES = 60  # Cap on articles sent to the model per topic
+MAX_PER_SOURCE = 12  # Keeps one prolific outlet from crowding out the rest
+# Sources dropped for every topic (matched case-insensitively as a substring):
+# exchange/vendor blogs, promotional and low-quality aggregators.
+BLOCKED_SOURCES = ["PrimeXBT", "OG Prediction Markets", "BigGo", "OpenTools", "news.lavx.hu"]
+STORIES_PER_DIGEST = 5
 
-HISTORY_FILE = Path(__file__).resolve().parent.parent / "sent_history.json"
+HN_MIN_POINTS = 20
+HN_TOP_N = 200  # How many HN top stories to scan
+
+HISTORY_DIR = Path(__file__).resolve().parent.parent / "history"
 HISTORY_DAYS = 7  # Stories posted within this many days are not repeated
 
 USER_AGENT = {"User-Agent": "Mozilla/5.0 (compatible; daily-news-digest/1.0)"}
+
+
+def get_topics(slugs: list[str] | None = None) -> list[Topic]:
+    """Returns the topics for the given slugs (all topics if none), in TOPICS order."""
+    if not slugs:
+        return list(TOPICS)
+    known = {t.slug: t for t in TOPICS}
+    unknown = [s for s in slugs if s not in known]
+    if unknown:
+        raise SystemExit(f"Unknown topic(s): {', '.join(unknown)}. Available: {', '.join(known)}")
+    return [t for t in TOPICS if t.slug in slugs]

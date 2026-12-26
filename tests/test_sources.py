@@ -40,9 +40,8 @@ class TestParseFeed:
         assert (a.title, a.source, a.description) == ("GLM 5.4 released", "Reuters", "")
 
 
-def test_fetch_rss_skips_failing_feeds(monkeypatch, fake_response):
-    monkeypatch.setattr(config, "OUTLET_FEEDS", {"Good": "https://good/feed", "Bad": "https://bad/feed"})
-    monkeypatch.setattr(config, "QUERIES", [])
+def test_fetch_rss_skips_failing_feeds(monkeypatch, fake_response, make_topic):
+    topic = make_topic(outlet_feeds={"Good": "https://good/feed", "Bad": "https://bad/feed"})
 
     def get(url, **kw):
         if "bad" in url:
@@ -50,7 +49,19 @@ def test_fetch_rss_skips_failing_feeds(monkeypatch, fake_response):
         return fake_response(body=rss(("Hi", "https://good/1", NOW - 60, "", "")))
 
     monkeypatch.setattr(requests, "get", get)
-    assert [a.source for a in sources.fetch_rss_articles(CUTOFF, sleep=lambda s: None)] == ["Good"]
+    assert [a.source for a in sources.fetch_rss_articles(topic, CUTOFF, sleep=lambda s: None)] == ["Good"]
+
+
+def test_feed_list_puts_outlets_first_and_uses_topic_region(make_topic):
+    topic = make_topic(outlet_feeds={"ET": "https://et/feed"}, queries=["RBI policy"], region="IN")
+    feeds = sources.feed_list(topic)
+    assert feeds[0] == ("https://et/feed", "ET")
+    url, name = feeds[1]
+    assert name is None
+    assert "q=RBI+policy+when:2d" in url and "gl=IN" in url and "ceid=IN:en" in url
+
+
+KEYWORDS = ["agent", "llm"]
 
 
 class TestHackerNews:
@@ -58,15 +69,15 @@ class TestHackerNews:
         return {"type": "story", "title": "New LLM agent", "time": NOW - 60, "score": 50, "id": 1, **kw}
 
     def test_matches_recent_popular_on_topic_stories(self):
-        assert sources.hn_matches(self.item(), CUTOFF)
+        assert sources.hn_matches(self.item(), CUTOFF, KEYWORDS)
 
     def test_rejects_off_topic_old_low_score_dead_or_missing(self):
-        assert not sources.hn_matches(self.item(title="Rust compiler news"), CUTOFF)
-        assert not sources.hn_matches(self.item(time=NOW - 40 * 3600), CUTOFF)
-        assert not sources.hn_matches(self.item(score=3), CUTOFF)
-        assert not sources.hn_matches(self.item(dead=True), CUTOFF)
-        assert not sources.hn_matches(self.item(type="comment"), CUTOFF)
-        assert not sources.hn_matches(None, CUTOFF)
+        assert not sources.hn_matches(self.item(title="Rust compiler news"), CUTOFF, KEYWORDS)
+        assert not sources.hn_matches(self.item(time=NOW - 40 * 3600), CUTOFF, KEYWORDS)
+        assert not sources.hn_matches(self.item(score=3), CUTOFF, KEYWORDS)
+        assert not sources.hn_matches(self.item(dead=True), CUTOFF, KEYWORDS)
+        assert not sources.hn_matches(self.item(type="comment"), CUTOFF, KEYWORDS)
+        assert not sources.hn_matches(None, CUTOFF, KEYWORDS)
 
     def test_fetch_builds_articles_and_falls_back_to_hn_link(self, monkeypatch, fake_response):
         items = {
@@ -84,15 +95,22 @@ class TestHackerNews:
             return fake_response(body=__import__("json").dumps(items[item_id]))
 
         monkeypatch.setattr(requests, "get", get)
-        links = [a.link for a in sources.fetch_hn_articles(CUTOFF)]
+        links = [a.link for a in sources.fetch_hn_articles(KEYWORDS, CUTOFF)]
         assert links == ["https://github.com/x", "https://news.ycombinator.com/item?id=2"]
+
+    def test_keywords_match_case_insensitively(self):
+        assert sources.hn_matches(self.item(title="Bitcoin ETF"), CUTOFF, ["bitcoin"])
+        assert sources.hn_matches(self.item(title="bitcoin etf"), CUTOFF, ["Bitcoin"])
+
+    def test_no_keywords_skips_hn_without_request(self):
+        assert sources.fetch_hn_articles([], CUTOFF) == []
 
     def test_fetch_returns_empty_when_api_down(self, monkeypatch):
         def get(url, **kw):
             raise requests.ConnectionError("down")
 
         monkeypatch.setattr(requests, "get", get)
-        assert sources.fetch_hn_articles(CUTOFF) == []
+        assert sources.fetch_hn_articles(KEYWORDS, CUTOFF) == []
 
 
 class TestDescriptions:
@@ -126,34 +144,63 @@ class TestDescriptions:
         assert sources.fetch_description("https://html") == "Hello"
 
 
+PREFERRED = ["Reuters", "The Verge"]
+
+
 class TestSelectArticles:
     def test_dedupes_by_title_and_link_keeping_first(self, make_article):
         first = make_article(0, title="Same", link="https://a")
         arts, _ = sources.select_articles(
-            [first, make_article(1, title="same", link="https://b"), make_article(2, link="https://a")], {}
+            [first, make_article(1, title="same", link="https://b"), make_article(2, link="https://a")], {}, PREFERRED
         )
         assert arts == [first]
 
     def test_skips_already_posted_and_counts_them(self, make_article):
         posted = make_article(0, title="Posted")
-        arts, repeats = sources.select_articles([posted, make_article(1)], {"posted": NOW})
+        arts, repeats = sources.select_articles([posted, make_article(1)], {"posted": NOW}, PREFERRED)
         assert [a.title for a in arts] == ["Story 1"] and repeats == 1
 
     def test_ranks_preferred_first_then_newest(self, make_article):
         old_pref = make_article(0, title="Old", source="Reuters", published=NOW - 5000)
         new_other = make_article(1, title="New", source="Blog", published=NOW - 10)
         new_pref = make_article(2, title="Newer", source="The Verge", published=NOW - 100)
-        arts, _ = sources.select_articles([new_other, old_pref, new_pref], {})
+        arts, _ = sources.select_articles([new_other, old_pref, new_pref], {}, PREFERRED)
         assert [a.title for a in arts] == ["Newer", "Old", "New"]
         assert [a.preferred for a in arts] == [True, True, False]
 
+    def test_drops_blocked_sources(self, monkeypatch, make_article):
+        monkeypatch.setattr(config, "BLOCKED_SOURCES", ["PrimeXBT"])
+        arts, _ = sources.select_articles(
+            [make_article(0, source="primexbt blog"), make_article(1, source="Decrypt")], {}, PREFERRED
+        )
+        assert [a.source for a in arts] == ["Decrypt"]
+
+    def test_caps_articles_per_source_treating_the_prefix_as_same_outlet(self, monkeypatch, make_article):
+        monkeypatch.setattr(config, "MAX_PER_SOURCE", 2)
+        cands = [make_article(i, source="Mint") for i in range(3)] + [
+            make_article(3, source="The Economic Times"),
+            make_article(4, source="Economic Times"),
+            make_article(5, source="economic times"),
+        ]
+        arts, _ = sources.select_articles(cands, {}, PREFERRED)
+        assert [a.source for a in arts] == ["Mint", "Mint", "The Economic Times", "Economic Times"]
+
     def test_caps_at_max_articles(self, monkeypatch, make_article):
         monkeypatch.setattr(config, "MAX_ARTICLES", 2)
-        arts, _ = sources.select_articles([make_article(i) for i in range(5)], {})
+        arts, _ = sources.select_articles([make_article(i) for i in range(5)], {}, PREFERRED)
         assert len(arts) == 2
 
 
 def test_is_preferred_is_case_insensitive_substring():
-    assert sources.is_preferred("reuters.com")
-    assert sources.is_preferred("TechCrunch")
-    assert not sources.is_preferred("Crypto Briefing")
+    assert sources.is_preferred("reuters.com", PREFERRED)
+    assert sources.is_preferred("The Verge", PREFERRED)
+    assert not sources.is_preferred("Crypto Briefing", PREFERRED)
+
+
+def test_collect_treats_configured_outlets_as_preferred(monkeypatch, make_topic, make_article):
+    topic = make_topic(outlet_feeds={"Cointelegraph": "https://ct/feed"}, preferred_sources=["Reuters"])
+    cands = [make_article(0, source="Blog"), make_article(1, source="Cointelegraph", published=NOW - 9000)]
+    monkeypatch.setattr(sources, "fetch_rss_articles", lambda topic, cutoff: cands)
+    monkeypatch.setattr(sources, "add_descriptions", lambda arts: None)
+    arts = sources.collect_articles(topic, {}, now=NOW)
+    assert [(a.source, a.preferred) for a in arts] == [("Cointelegraph", True), ("Blog", False)]

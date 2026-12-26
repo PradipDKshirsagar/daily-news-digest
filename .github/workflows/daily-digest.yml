@@ -14,7 +14,7 @@ concurrency:
 jobs:
   digest:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -25,25 +25,32 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      # sent_history.json (stories already posted) is carried between runs in the
-      # Actions cache. Cache keys are immutable, so each run saves under a new key
+      # history/ (stories already posted, one file per topic) is carried between runs
+      # in the Actions cache. Cache keys are immutable, so each run saves under a new key
       # and restores the most recent one.
       - name: Restore posted-story history
         uses: actions/cache/restore@v4
         with:
-          path: sent_history.json
-          key: sent-history-${{ github.run_id }}
-          restore-keys: sent-history-
+          path: history
+          key: digest-history-${{ github.run_id }}
+          restore-keys: digest-history-
 
       - name: Generate and post digest
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Default channel for every topic
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          # Optional per-topic channels; an unset secret falls back to SLACK_WEBHOOK_URL
+          SLACK_WEBHOOK_URL_AI: ${{ secrets.SLACK_WEBHOOK_URL_AI }}
+          SLACK_WEBHOOK_URL_CRYPTO: ${{ secrets.SLACK_WEBHOOK_URL_CRYPTO }}
+          SLACK_WEBHOOK_URL_INDIA: ${{ secrets.SLACK_WEBHOOK_URL_INDIA }}
+          SLACK_WEBHOOK_URL_GLOBAL: ${{ secrets.SLACK_WEBHOOK_URL_GLOBAL }}
+        # Runs all topics. To run a subset, list slugs: python digest_agent.py crypto india
         run: python digest_agent.py
 
       - name: Save posted-story history
         if: always()
         uses: actions/cache/save@v4
         with:
-          path: sent_history.json
-          key: sent-history-${{ github.run_id }}
+          path: history
+          key: digest-history-${{ github.run_id }}

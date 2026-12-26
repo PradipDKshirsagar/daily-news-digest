@@ -60,12 +60,16 @@ class TestRender:
 
 
 class TestBuildPrompt:
-    def test_includes_ids_stars_and_descriptions(self, make_article):
+    def test_includes_topic_ids_stars_and_descriptions(self, make_article, make_topic):
         arts = [
             make_article(0, title="Big launch", source="Reuters", preferred=True, description="Details"),
             make_article(1, title="Small post", source="Blog"),
         ]
-        prompt = summarize.build_prompt("AI", arts, date(2026, 12, 26))
+        topic = make_topic(name="Crypto", focus="Regulation and ETFs.")
+        prompt = summarize.build_prompt(topic, arts, date(2026, 12, 26))
+        assert "write a digest about: Crypto." in prompt
+        assert "What matters for this topic: Regulation and ETFs." in prompt
+        assert "top 5 most significant" in prompt
         assert "December 26, 2026" in prompt
         assert "[#0] ★ Big launch (Reuters)" in prompt
         assert "Description: Details" in prompt

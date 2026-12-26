@@ -4,6 +4,7 @@ import time
 import pytest
 import requests
 
+from news_digest.config import Topic
 from news_digest.models import Article
 
 
@@ -51,6 +52,22 @@ def make_article():
             published=time.time() - i * 60,
         )
         return Article(**{**defaults, **kw})
+
+    return make
+
+
+@pytest.fixture
+def make_topic():
+    def make(**kw):
+        defaults = dict(
+            slug="test",
+            name="Test topic",
+            focus="Things that matter.",
+            queries=[],
+            outlet_feeds={},
+            preferred_sources=["Reuters", "The Verge"],
+        )
+        return Topic(**{**defaults, **kw})
 
     return make
 

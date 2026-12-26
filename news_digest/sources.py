@@ -16,25 +16,32 @@ from .models import Article
 HN_API = "https://hacker-news.firebaseio.com/v0"
 
 
-def is_preferred(source: str) -> bool:
+def is_preferred(source: str, preferred: list[str]) -> bool:
     s = source.lower()
-    return any(p.lower() in s for p in config.PREFERRED_SOURCES)
+    return any(p.lower() in s for p in preferred)
+
+
+def source_key(source: str) -> str:
+    """Normalises outlet names so 'The Economic Times' and 'Economic Times' count as one."""
+    s = source.lower().strip()
+    return s[4:] if s.startswith("the ") else s
 
 
 def clean_html(text: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", text)).split())
 
 
-def feed_list() -> list[tuple[str, str | None]]:
+def feed_list(topic: config.Topic) -> list[tuple[str, str | None]]:
     """(url, source name), outlets first. None means read the source from each entry."""
-    outlets = [(url, name) for name, url in config.OUTLET_FEEDS.items()]
+    hl, gl, ceid = config.REGIONS[topic.region]
+    outlets = [(url, name) for name, url in topic.outlet_feeds.items()]
     google = [
         (
             f"https://news.google.com/rss/search?q={quote_plus(q)}+when:2d"
-            "&hl=en-US&gl=US&ceid=US:en",
+            f"&hl={hl}&gl={gl}&ceid={ceid}",
             None,
         )
-        for q in config.QUERIES
+        for q in topic.queries
     ]
     return outlets + google
 
@@ -65,9 +72,9 @@ def parse_feed(content: bytes, outlet: str | None, cutoff: float, is_google: boo
     return articles
 
 
-def fetch_rss_articles(cutoff: float, sleep=time.sleep) -> list[Article]:
+def fetch_rss_articles(topic: config.Topic, cutoff: float, sleep=time.sleep) -> list[Article]:
     articles = []
-    for url, outlet in feed_list():
+    for url, outlet in feed_list(topic):
         is_google = "news.google.com" in url
         if is_google:
             sleep(1)  # Google News rate-limits rapid back-to-back requests
@@ -81,19 +88,21 @@ def fetch_rss_articles(cutoff: float, sleep=time.sleep) -> list[Article]:
     return articles
 
 
-def hn_matches(item: dict | None, cutoff: float) -> bool:
+def hn_matches(item: dict | None, cutoff: float, keywords: list[str]) -> bool:
     if not item or item.get("type") != "story" or item.get("dead") or item.get("deleted"):
         return False
     title = item.get("title", "").lower()
     return (
         item.get("time", 0) >= cutoff
         and item.get("score", 0) >= config.HN_MIN_POINTS
-        and any(k in title for k in config.HN_KEYWORDS)
+        and any(k.lower() in title for k in keywords)
     )
 
 
-def fetch_hn_articles(cutoff: float) -> list[Article]:
+def fetch_hn_articles(keywords: list[str], cutoff: float) -> list[Article]:
     """Keyword-filters Hacker News top stories via the official Firebase API."""
+    if not keywords:
+        return []
     try:
         ids = requests.get(f"{HN_API}/topstories.json", timeout=10).json()[: config.HN_TOP_N]
     except (requests.RequestException, ValueError) as e:
@@ -117,7 +126,7 @@ def fetch_hn_articles(cutoff: float) -> list[Article]:
             published=item["time"],
         )
         for item in items
-        if hn_matches(item, cutoff)
+        if hn_matches(item, cutoff, keywords)
     ]
 
 
@@ -157,14 +166,17 @@ def add_descriptions(articles: list[Article]) -> None:
             a.description = desc
 
 
-def select_articles(candidates: list[Article], seen: dict[str, float]) -> tuple[list[Article], int]:
-    """Dedupes, drops already-posted stories, ranks preferred outlets first then newest.
+def select_articles(
+    candidates: list[Article], seen: dict[str, float], preferred: list[str]
+) -> tuple[list[Article], int]:
+    """Dedupes, drops blocked and already-posted stories, ranks preferred outlets first then
+    newest, and caps each outlet at MAX_PER_SOURCE.
 
     Returns (articles capped at MAX_ARTICLES, number skipped as already posted).
     """
     keys, articles, repeats = set(), [], 0
     for a in candidates:
-        if not a.title:
+        if not a.title or is_preferred(a.source, config.BLOCKED_SOURCES):
             continue
         if history.is_seen(seen, a):
             repeats += 1
@@ -172,17 +184,29 @@ def select_articles(candidates: list[Article], seen: dict[str, float]) -> tuple[
         if a.title.lower() in keys or a.link in keys:
             continue
         keys.update({a.title.lower(), a.link})
-        a.preferred = is_preferred(a.source)
+        a.preferred = is_preferred(a.source, preferred)
         articles.append(a)
 
     articles.sort(key=lambda a: (not a.preferred, -a.published))
-    return articles[: config.MAX_ARTICLES], repeats
+    per_source: dict[str, int] = {}
+    capped = []
+    for a in articles:
+        key = source_key(a.source)
+        per_source[key] = per_source.get(key, 0) + 1
+        if per_source[key] <= config.MAX_PER_SOURCE:
+            capped.append(a)
+    return capped[: config.MAX_ARTICLES], repeats
 
 
-def collect_articles(seen: dict[str, float], now: float | None = None) -> list[Article]:
+def collect_articles(
+    topic: config.Topic, seen: dict[str, float], now: float | None = None
+) -> list[Article]:
     now = time.time() if now is None else now
     cutoff = now - config.LOOKBACK_HOURS * 3600
-    articles, repeats = select_articles(fetch_rss_articles(cutoff) + fetch_hn_articles(cutoff), seen)
+    candidates = fetch_rss_articles(topic, cutoff) + fetch_hn_articles(topic.hn_keywords, cutoff)
+    # Outlets with a configured feed were chosen deliberately, so they count as preferred too
+    preferred = topic.preferred_sources + list(topic.outlet_feeds)
+    articles, repeats = select_articles(candidates, seen, preferred)
     if repeats:
         print(f"Skipped {repeats} articles already posted in the last {config.HISTORY_DAYS} days.")
     add_descriptions(articles)
