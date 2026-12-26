@@ -136,6 +136,7 @@ agent loop and use one call per topic (fewer Gemini requests).
 | `crypto` | Crypto | CoinDesk, Cointelegraph, Decrypt, The Block, Bitcoin Magazine | Big moves and their causes, regulation, ETFs, hacks, upgrades |
 | `india` | Indian markets | Economic Times, Mint, Business Standard, Hindu BusinessLine, Moneycontrol | Sensex/Nifty, RBI and SEBI, rupee, FII flows, results, IPOs |
 | `global` | Global finance | MarketWatch, WSJ, Financial Times, CNBC | Central banks, indices, bonds, FX, oil, macro data |
+| `mpsc` | MPSC exams | Google News Marathi (Loksatta, Lokmat, Pudhari, Saamana, NDTV Marathi…) | Recruitment notices, exam dates, admit cards, results, cut-offs; digest in English |
 
 Every topic also searches Google News. Adding a topic is a few lines in `news_digest/config.py`:
 

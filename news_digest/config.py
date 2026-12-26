@@ -7,6 +7,7 @@ from pathlib import Path
 REGIONS = {
     "US": ("en-US", "US", "US:en"),
     "IN": ("en-IN", "IN", "IN:en"),
+    "IN-MR": ("mr", "IN", "IN:mr"),  # Marathi edition: best coverage for Maharashtra news
     "GB": ("en-GB", "GB", "GB:en"),
 }
 
@@ -97,6 +98,24 @@ TOPICS = [
             "Hindu BusinessLine", "Moneycontrol", "Financial Express", "CNBC-TV18",
         ],
         region="IN",
+    ),
+    Topic(
+        slug="mpsc",
+        name="MPSC exams",
+        focus="News for MPSC (Maharashtra Public Service Commission) aspirants: recruitment "
+        "notifications and vacancies, application dates and eligibility, exam schedules and "
+        "timetable changes, admit cards, answer keys, results and cut-offs, syllabus or exam "
+        "pattern changes, and court cases, protests or government decisions affecting MPSC "
+        "exams. Skip unrelated politics, coaching-class ads, and other states' exams. Many "
+        "articles are in Marathi; write the digest in English.",
+        queries=["MPSC", "एमपीएससी", "MPSC भरती", "MPSC निकाल"],
+        outlet_feeds={},  # General education feeds are mostly off-topic; Google News is targeted
+        preferred_sources=[
+            "Loksatta", "Maharashtra Times", "Lokmat", "Sakal", "Saamana", "Pudhari",
+            "NDTV Marathi", "ABP Majha", "TV9 Marathi", "Hindustan Times", "Times of India",
+            "Indian Express", "Free Press Journal",
+        ],
+        region="IN-MR",
     ),
     Topic(
         slug="global",
