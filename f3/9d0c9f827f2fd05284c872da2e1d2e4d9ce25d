@@ -1,0 +1,23 @@
+ARCHITECTURE.md
+  s_fa870e8baa49ea::t_d926942133c585 13-15,22,34,38,46,49,52,98,100
+CONTRIBUTING.md
+  s_fa870e8baa49ea::t_d745723d4d982f 18-19,50-52,54-56
+README.md
+  s_fa870e8baa49ea::t_89c43440342abc 47,58-60,81,96,114,169-170,201-203,294,309-310,314-315,334,337,340,344,361,363
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f39d0c9f827f2fd05284c872da2e1d2e4d9ce25d",
+  "prompts": {},
+  "sessions": {
+    "s_fa870e8baa49ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_fa870e8baa49ea",
+        "model": "unknown"
+      },
+      "human_author": "Pradip Kshirsagar <pradip.kshirsagar@coupa.com>"
+    }
+  }
+}
