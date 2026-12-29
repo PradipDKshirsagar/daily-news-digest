@@ -165,7 +165,7 @@ agent loop and use one call per topic (fewer Gemini requests).
 - **No repeats.** A rolling 7-day memory per topic means each digest is genuinely new.
 - **Self-healing.** Gemini calls retry with backoff and fall back to another model on quota or retirement errors; Slack posts retry on rate limits and outages; failing feeds are skipped.
 - **Fails loudly.** If a topic can't be produced, a ⚠️ alert is posted to Slack and the scheduled job is marked failed. Other topics still run.
-- **Tested.** 133 offline tests, including a scripted fake Gemini client that exercises the agent loop. They cover tool calls, self-correction, budgets, model fallback, user configs and their error messages, email and Slack delivery, parsing, ranking, history and retries, and they run on every push.
+- **Tested.** 142 offline tests, including a scripted fake Gemini client that exercises the agent loop. They cover tool calls, self-correction, budgets, model fallback, user configs and their error messages, email and Slack delivery, parsing, ranking, history and retries, and they run on every push.
 
 ## 🗂️ Topics
 

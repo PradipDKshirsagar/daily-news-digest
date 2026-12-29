@@ -5,6 +5,12 @@ import pytest
 from news_digest import config, main, slack, sources, summarize
 
 
+
+def title(text):
+    """'📰 *Daily Digest: X* · Tue 29 Dec 2026\n...' -> '*Daily Digest: X*'"""
+    return text.split("\n")[0].removeprefix("📰 ").split(" · ")[0]
+
+
 @pytest.fixture
 def setup(monkeypatch, tmp_path, make_article, make_topic):
     """Stubs fetching, Gemini and Slack; returns a dict recording what happened."""
@@ -43,7 +49,7 @@ def test_slack_mode_posts_and_records_only_cited_articles(setup):
     main.run(setup["topic"], webhook_url="https://hook")
     [(url, text)] = setup["posts"]
     assert url == "https://hook"
-    assert text.startswith("*Daily Digest: Test topic*")
+    assert text.startswith("📰 *Daily Digest: Test topic*")
     assert "<https://example.com/0|Example>" in text
     saved = json.loads(history_file(setup["topic"]).read_text())
     assert set(saved) == {"https://example.com/0", "agent launch"}
@@ -93,7 +99,7 @@ def test_main_runs_all_topics_and_continues_after_a_failure(setup, monkeypatch, 
     assert e.value.code == 1
     texts = [t for _, t in setup["posts"]]
     assert texts[0].startswith("⚠️ Daily digest 'Other' failed: RuntimeError: feeds down")
-    assert texts[1].startswith("*Daily Digest: Test topic*")
+    assert texts[1].startswith("📰 *Daily Digest: Test topic*")
     assert history_file(good).exists() and not history_file(bad).exists()
 
 
@@ -166,7 +172,7 @@ def test_runs_every_config_file_with_its_own_webhook_and_history(setup, monkeypa
 
     main.main([])
 
-    assert [(url, text.split("\n")[0]) for url, text in setup["posts"]] == [
+    assert [(url, title(text)) for url, text in setup["posts"]] == [
         ("https://asha", "*Daily Digest: Cricket*"),
         ("https://owner", "*Daily Digest: Owner news*"),
     ]
@@ -184,7 +190,7 @@ def test_config_from_secret_runs_like_a_file(setup, monkeypatch):
 
     main.main([])
 
-    assert sorted(text.split("\n")[0] for _, text in setup["posts"]) == [
+    assert sorted(title(text) for _, text in setup["posts"]) == [
         "*Daily Digest: Cricket*", "*Daily Digest: Owner news*",
     ]
     assert (config.HISTORY_DIR / "pradip" / "cricket.json").exists()  # same key as pradip.yaml
@@ -197,7 +203,7 @@ def test_local_file_wins_over_secret_with_same_name(setup, monkeypatch):
 
     main.main([])
 
-    assert [text.split("\n")[0] for _, text in setup["posts"]] == ["*Daily Digest: From file*"]
+    assert [title(text) for _, text in setup["posts"]] == ["*Daily Digest: From file*"]
 
 
 def test_broken_secret_config_names_the_secret(setup, monkeypatch, capsys):
@@ -207,7 +213,7 @@ def test_broken_secret_config_names_the_secret(setup, monkeypatch, capsys):
     with pytest.raises(SystemExit):
         main.main([])
     assert "secret DIGEST_CONFIG_PRADIP: topic 1 (Typo): unknown key 'querys'" in capsys.readouterr().err
-    assert [text.split("\n")[0] for _, text in setup["posts"]] == ["*Daily Digest: Good*"]
+    assert [title(text) for _, text in setup["posts"]] == ["*Daily Digest: Good*"]
 
 
 def test_explicit_config_ignores_secret_configs(setup, monkeypatch, tmp_path):
@@ -217,7 +223,7 @@ def test_explicit_config_ignores_secret_configs(setup, monkeypatch, tmp_path):
 
     main.main(["-c", str(path)])
 
-    assert [text.split("\n")[0] for _, text in setup["posts"]] == ["*Daily Digest: Mine*"]
+    assert [title(text) for _, text in setup["posts"]] == ["*Daily Digest: Mine*"]
 
 
 def test_bad_config_is_reported_but_others_still_run(setup, monkeypatch, capsys):
@@ -229,7 +235,7 @@ def test_bad_config_is_reported_but_others_still_run(setup, monkeypatch, capsys)
     assert e.value.code == 1
     err = capsys.readouterr().err
     assert "unknown key 'querys'. Did you mean 'queries'?" in err
-    assert [text.split("\n")[0] for _, text in setup["posts"]] == ["*Daily Digest: Good*"]
+    assert [title(text) for _, text in setup["posts"]] == ["*Daily Digest: Good*"]
 
 
 def test_missing_named_secret_warns_and_prints_instead_of_posting(setup, capsys):

@@ -21,7 +21,7 @@ def scripted_post(monkeypatch, outcomes):
 def test_success_posts_text_once(monkeypatch, fake_response):
     calls = scripted_post(monkeypatch, [fake_response(200, "ok")])
     slack.post("https://hook", "hello", sleep=lambda s: None)
-    assert calls == [{"text": "hello"}]
+    assert calls == [{"text": "hello", "unfurl_links": False, "unfurl_media": False}]
 
 
 def test_retries_server_errors_rate_limits_and_network_errors(monkeypatch, fake_response):

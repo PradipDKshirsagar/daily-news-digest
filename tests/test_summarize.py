@@ -39,6 +39,20 @@ class TestValidate:
         text, _ = summarize.validate(line, articles)
         assert text == "• *A* — x. [#0]"
 
+    @pytest.mark.parametrize(
+        "line",
+        ["- **A** — x. [#0]", "1. *A* — x. [#0]", "2) *A* — x. [#0]", "• *A* — x. [#0]"],
+    )
+    def test_repairs_markdown_bold_and_numbered_lines(self, articles, line):
+        text, _ = summarize.validate(line, articles)
+        assert text == "• *A* — x. [#0]"
+
+    @pytest.mark.parametrize("cites", ["[#0, #1]", "[#0,1]", "[#0][#1]", "[#0] [#1]"])
+    def test_accepts_grouped_citations(self, articles, cites):
+        text, cited = summarize.validate(f"• *A* — x. {cites}", articles)
+        assert summarize.CITATION.findall(text) == ["0", "1"]
+        assert cited == articles[:2]
+
     def test_raises_when_nothing_valid(self, articles):
         with pytest.raises(RuntimeError, match="no valid cited bullets"):
             summarize.validate("I could not find any news.", articles)
@@ -54,9 +68,14 @@ class TestRender:
         out = summarize.render("• *AT&T <beta>* [#0]", arts, slack=True)
         assert out == "• *AT&amp;T &lt;beta&gt;* <https://example.com/0|R&amp;D &lt;News&gt;>"
 
+    def test_slack_joins_several_sources_and_skips_repeated_outlets(self, make_article):
+        arts = [make_article(0, source="Mint"), make_article(1, source="The Hindu"), make_article(2, source="Mint")]
+        out = summarize.render("• *A* — x. [#0] [#1][#2]", arts, slack=True)
+        assert out == "• *A* — x. <https://example.com/0|Mint> · <https://example.com/1|The Hindu>"
+
     def test_plain_text_shows_source_and_url(self, make_article):
         arts = [make_article(0, source="Wired")]
-        assert summarize.render("• *A* [#0]", arts, slack=False) == "• *A* \n    Wired: https://example.com/0"
+        assert summarize.render("• *A* [#0]", arts, slack=False) == "• *A*\n    Wired: https://example.com/0"
 
 
 class TestBuildPrompt:

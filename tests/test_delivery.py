@@ -182,5 +182,5 @@ def test_slack_target_uses_existing_slack_format(monkeypatch, articles):
     monkeypatch.setattr(slack, "post", lambda url, text, **kw: posts.append((url, text)))
     delivery.send(Target("slack", "https://hook", "slack:H"), "AI", DIGEST, articles)
     [(url, text)] = posts
-    assert url == "https://hook" and text.startswith("*Daily Digest: AI*")
+    assert url == "https://hook" and text.startswith("📰 *Daily Digest: AI*")
     assert "<https://b.com/2|Wire>" in text

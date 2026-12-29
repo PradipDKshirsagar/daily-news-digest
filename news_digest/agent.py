@@ -196,7 +196,8 @@ class AgentRun:
         for n, b in enumerate(bullets[: config.STORIES_PER_DIGEST], 1):
             ids = [i for i in b.get("article_ids", []) if isinstance(i, int) and 0 <= i < len(self.articles)]
             headline = " ".join(str(b.get("headline", "")).replace("*", "").split())
-            summary = " ".join(str(b.get("summary", "")).split())
+            # No stray Slack bold in the summary; headline bold is added below
+            summary = " ".join(str(b.get("summary", "")).replace("*", "").split())
             if not ids or not headline:
                 problems.append(f"Bullet {n} ({headline[:40]!r}) has no valid article ids or headline.")
                 continue

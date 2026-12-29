@@ -104,7 +104,7 @@ def send_email(recipients: str, subject_line: str, text: str, html_body: str) ->
 
 def send(target: Target, topic_name: str, digest: str, articles: list[Article]) -> None:
     if target.kind == "slack":
-        header = f"*Daily Digest: {summarize.slack_escape(topic_name)}*"
+        header = f"📰 *Daily Digest: {summarize.slack_escape(topic_name)}* · {date.today().strftime('%a %d %b %Y')}"
         slack.post(target.value, f"{header}\n\n{summarize.render(digest, articles, slack=True)}")
     elif target.kind == "email":
         text = f"Daily Digest: {topic_name}\n\n{summarize.render(digest, articles, slack=False)}"

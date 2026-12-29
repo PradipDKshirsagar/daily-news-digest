@@ -11,6 +11,10 @@ from . import config
 from .models import Article
 
 CITATION = re.compile(r"\[#(\d+)\]")
+# A run of citations, e.g. "[#3] [#7]" or "[#3][#7]", rendered together as one source list
+CITATION_RUN = re.compile(r"(?:\s*\[#\d+\])+")
+# Grouped citations models sometimes write: [#3, #7] or [#3, 7]
+CITATION_LIST = re.compile(r"\[#(\d+(?:\s*,\s*#?\d+)+)\]")
 
 
 def format_article(i: int, a: Article) -> str:
@@ -80,15 +84,22 @@ def generate(prompt: str, client=None, models: list[str] | None = None) -> str:
 
 
 BULLET_PREFIXES = ("• ", "•", "- ", "* ")
+NUMBERED = re.compile(r"^\d{1,2}[.)]\s+")
 
 
 def normalize_bullet(line: str) -> str | None:
-    """Returns the line as '• text', or None if it isn't a bullet or bold headline."""
+    """Returns the line as '• text', or None if it isn't a bullet or bold headline.
+    Also repairs common slips: Markdown **bold**, numbered lines and [#3, #7] citations."""
+    if line.startswith("**"):
+        return None  # a Markdown heading such as **Top stories**, not a story
+    line = line.replace("**", "*")
+    line = CITATION_LIST.sub(lambda m: " ".join(f"[#{i.strip().lstrip('#')}]" for i in m.group(1).split(",")), line)
+    line = NUMBERED.sub("• ", line)
     for prefix in BULLET_PREFIXES:
         if line.startswith(prefix):
             return "• " + line[len(prefix):].lstrip()
     # A headline bolded with Slack's single asterisks but no bullet marker
-    if line.startswith("*") and not line.startswith("**"):
+    if line.startswith("*"):
         return "• " + line
     return None
 
@@ -122,18 +133,30 @@ def slack_escape(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def cited_sources(run: str, articles: list[Article]) -> list[Article]:
+    """The articles a run of citations points to, one per source name (first wins)."""
+    seen, out = set(), []
+    for i in CITATION.findall(run):
+        a = articles[int(i)]
+        if a.source not in seen:
+            seen.add(a.source)
+            out.append(a)
+    return out
+
+
 def render(digest: str, articles: list[Article], slack: bool) -> str:
-    """Replaces [#id] citations with Slack links (<url|Source>) or plain 'Source: url'."""
+    """Replaces each run of [#id] citations with its sources: Slack links joined by ' · '
+    (<url|Source> · <url|Source>), or plain 'Source: url' lines."""
     if slack:
         digest = slack_escape(digest)
 
     def repl(m):
-        a = articles[int(m.group(1))]
+        sources = cited_sources(m.group(0), articles)
         if slack:
-            return f"<{a.link}|{slack_escape(a.source).replace('|', '-')}>"
-        return f"\n    {a.source}: {a.link}"
+            return " " + " · ".join(f"<{a.link}|{slack_escape(a.source).replace('|', '-')}>" for a in sources)
+        return "".join(f"\n    {a.source}: {a.link}" for a in sources)
 
-    return CITATION.sub(repl, digest)
+    return CITATION_RUN.sub(repl, digest)
 
 
 BULLET_LINE = re.compile(r"^•\s*\*(?P<headline>[^*]+)\*\s*(?:—|-)?\s*(?P<summary>.*)$")
