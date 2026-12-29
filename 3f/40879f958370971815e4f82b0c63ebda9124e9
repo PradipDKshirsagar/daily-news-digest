@@ -1,0 +1,39 @@
+ARCHITECTURE.md
+  s_10d2b2ec76fcdf::t_0c770066cd40aa 34,45,50
+CONTRIBUTING.md
+  s_10d2b2ec76fcdf::t_8a69b795b37066 46-49
+README.md
+  s_10d2b2ec76fcdf::t_d6ce3ae93ce8cc 5,13,26,43,168,187,221,238,243,250-251,296,313,332
+configs/default.yaml
+  s_10d2b2ec76fcdf::t_f9d1f0a6ca8e53 5-6
+configs/examples/pradip.yaml
+  s_10d2b2ec76fcdf::t_0635ef93920431 9-13,48
+news_digest/delivery.py
+  s_10d2b2ec76fcdf::t_503a6813cba99d 1,25
+news_digest/models.py
+  s_10d2b2ec76fcdf::t_f591127a443580 16-17
+news_digest/summarize.py
+  s_10d2b2ec76fcdf::t_ee708a5ae10d85 161
+news_digest/user_config.py
+  s_10d2b2ec76fcdf::t_21a730b7b9dd06 33,75
+tests/test_delivery.py
+  s_10d2b2ec76fcdf::t_b956290c2d2bbd 121-122,136-137,143-144,158,160,167,170,177
+tests/test_user_config.py
+  s_10d2b2ec76fcdf::t_ee47dfcc345332 102,109,124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3f40879f958370971815e4f82b0c63ebda9124e9",
+  "prompts": {},
+  "sessions": {
+    "s_10d2b2ec76fcdf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_10d2b2ec76fcdf",
+        "model": "unknown"
+      },
+      "human_author": "Pradip Kshirsagar <pradip.kshirsagar@coupa.com>"
+    }
+  }
+}
