@@ -1,0 +1,43 @@
+# Example: one user's digests. Copy this file to configs/<your-name>.yaml and edit it.
+# Files in configs/examples/ are never run; only top-level files in configs/ are.
+#
+# Check your file without fetching anything:   python digest_agent.py --check -c configs/asha.yaml
+# See what news each topic would get:           python digest_agent.py --dry-run -c configs/asha.yaml
+
+name: Asha's digests # optional, shown in logs
+
+# Where to post: the NAME of a secret that holds your Slack webhook URL, never the URL itself
+# (this repo is public). Add it on GitHub under Settings → Secrets and variables → Actions.
+# Without the secret, the digest is printed instead of posted.
+slack_webhook: SLACK_WEBHOOK_URL_ASHA
+
+topics:
+  # 1) Reuse a built-in topic. List them with: python digest_agent.py --list-presets
+  - preset: mpsc
+
+  # 2) A built-in topic with your own tweaks
+  - preset: india
+    name: Indian markets (short)
+    language: Hindi # write this digest in Hindi
+
+  # 3) Your own topic: only 'name' and 'queries' (Google News search words) are required
+  - name: Pune city news
+    queries: [Pune news, PMC Pune, Pune traffic]
+    region: IN # US, IN, GB, or IN-MR (Marathi edition)
+
+  # 4) Your own topic with everything spelled out
+  - name: Cricket
+    slug: cricket # short id for the command line and history (made from the name if left out)
+    queries: [India cricket, IPL, BCCI]
+    region: IN
+    # What counts as important, written like a brief to an editor
+    focus: >
+      Match results and series outcomes involving India, squad announcements, injuries,
+      BCCI decisions and upcoming fixtures. Skip fantasy-league tips and betting.
+    # Outlets to rank first (matched as part of the source name)
+    preferred_sources: [ESPNcricinfo, Cricbuzz, The Hindu, Indian Express]
+    # Optional: an outlet's own RSS feed, for direct links and summaries
+    outlet_feeds:
+      ESPNcricinfo: https://www.espncricinfo.com/rss/content/story/feeds/0.xml
+    # Optional: send just this topic to a different channel
+    slack_webhook: SLACK_WEBHOOK_URL_ASHA_SPORTS

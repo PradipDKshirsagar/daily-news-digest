@@ -17,45 +17,38 @@ To try a real run locally (prints instead of posting when no webhook is set):
 export GEMINI_API_KEY=...
 python digest_agent.py ai              # one topic, agent mode
 python digest_agent.py --pipeline ai   # one topic, single-call mode
+python digest_agent.py --help          # all options
 ```
 
-## Adding a topic
+## Adding a topic or a user
 
-Topics are data in `TOPICS` in `news_digest/config.py`; no other code changes are needed.
+Topics live in YAML, one file per user in `configs/` (see the commented
+[`configs/examples/asha.yaml`](configs/examples/asha.yaml)). No Python changes are needed.
 
-1. **Find sources.** Check that each outlet RSS feed returns recent entries:
+1. **Start the file.** Copy the example to `configs/<your-name>.yaml`. Reuse built-in topics
+   with `preset:` (list them with `python digest_agent.py --list-presets`), or write your own
+   with just `name` and `queries`.
+2. **Find good sources.** Try search words with `--dry-run` and refine them:
    ```bash
-   python -c "import feedparser,requests; f=feedparser.parse(requests.get('<url>',timeout=15).content); print(len(f.entries), f.entries[0].title)"
+   python digest_agent.py --dry-run -c configs/<your-name>.yaml
    ```
-   If outlet feeds are mostly off-topic, leave `outlet_feeds={}` and rely on Google News
-   queries. For regional news, compare Google News editions (`region`); for Maharashtra
-   topics, the Marathi edition (`IN-MR`) has far better coverage than English.
-2. **Add the entry.**
-   ```python
-   Topic(
-       slug="upsc",                        # lowercase; used on the CLI and in env var names
-       name="UPSC exams",                  # Slack header
-       focus="Notifications, exam dates, results ... Skip coaching ads.",
-       queries=["UPSC", "UPSC result"],
-       outlet_feeds={},
-       preferred_sources=["Indian Express", "The Hindu"],
-       region="IN",
-   ),
-   ```
-   Write `focus` as instructions to an editor: what counts as significant, what to skip,
-   and the output language if it isn't obvious.
-3. **Check what gets fetched** without calling Gemini:
-   ```bash
-   python -c "
-   import truststore; truststore.inject_into_ssl()
-   from news_digest import config, sources
-   for a in sources.collect_articles(config.get_topics(['upsc'])[0], {})[:15]:
-       print('★' if a.preferred else ' ', a.source, '|', a.title[:80])"
-   ```
-   If promotional sites appear, add them to `BLOCKED_SOURCES`.
-4. **Optional channel.** Add `SLACK_WEBHOOK_URL_<SLUG>` to the env list in
-   `.github/workflows/daily-digest.yml` and as a repo secret.
-5. **Update the topics table** in the README.
+   - If results are off-topic, make `queries` more specific and add a `focus` saying what to skip.
+   - For regional news, try another `region`. For Maharashtra topics, the Marathi edition
+     (`IN-MR`) has far better coverage than English.
+   - For direct links and summaries, add an outlet's RSS feed under `outlet_feeds`. Check it
+     returns entries first:
+     ```bash
+     python -c "import feedparser,requests; f=feedparser.parse(requests.get('<url>',timeout=15).content); print(len(f.entries), f.entries[0].title)"
+     ```
+   - If promotional sites appear, add them to `BLOCKED_SOURCES` in `news_digest/config.py`.
+3. **Validate:** `python digest_agent.py --check` (no network). Errors name the file, the topic
+   and the problem, and suggest the right key for typos.
+4. **Slack channel.** Set `slack_webhook:` to a secret *name* (never the URL) and add that
+   secret on GitHub. Without it, topics post to `SLACK_WEBHOOK_URL`.
+5. **Commit** the YAML file. The next scheduled run picks it up.
+
+**Changing a built-in topic** (one that every user can `preset`) is a code change in
+`TOPICS` in `news_digest/config.py`; update the README topics table too.
 
 ## Code changes
 

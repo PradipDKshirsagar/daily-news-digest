@@ -8,7 +8,8 @@ from news_digest import config, main, slack, sources, summarize
 @pytest.fixture
 def setup(monkeypatch, tmp_path, make_article, make_topic):
     """Stubs fetching, Gemini and Slack; returns a dict recording what happened."""
-    for var in ("SLACK_WEBHOOK_URL", "SLACK_WEBHOOK_URL_TEST", "SLACK_WEBHOOK_URL_OTHER"):
+    for var in ("SLACK_WEBHOOK_URL", "SLACK_WEBHOOK_URL_TEST", "SLACK_WEBHOOK_URL_OTHER",
+                "DIGEST_SECRETS", "ASHA_HOOK"):
         monkeypatch.delenv(var, raising=False)
     state = {
         "posts": [],
@@ -16,6 +17,7 @@ def setup(monkeypatch, tmp_path, make_article, make_topic):
         "topic": make_topic(),
     }
     monkeypatch.setattr(config, "HISTORY_DIR", tmp_path / "history")
+    monkeypatch.setattr(config, "CONFIG_DIR", tmp_path / "configs")  # empty: built-in topics
     monkeypatch.setattr(config, "MODE", "pipeline")
     monkeypatch.setattr(main.agent, "run_agent", lambda *a, **k: pytest.fail("agent called"))
     monkeypatch.setattr(sources, "collect_articles", lambda topic, seen: state["articles"])
@@ -99,7 +101,7 @@ def test_main_runs_only_requested_topics(setup, monkeypatch, make_topic):
     monkeypatch.setattr(config, "TOPICS", [make_topic(slug="test"), make_topic(slug="other")])
     monkeypatch.setattr(config, "MODE", "agent")
     ran = []
-    monkeypatch.setattr(main, "run", lambda topic, url, mode: ran.append((topic.slug, mode)))
+    monkeypatch.setattr(main, "run", lambda topic, url, mode, history_file: ran.append((topic.slug, mode)))
     main.main(["other"])
     main.main(["--pipeline", "other"])
     assert ran == [("other", "agent"), ("other", "pipeline")]
@@ -142,3 +144,94 @@ def test_agent_failure_falls_back_to_pipeline(setup, monkeypatch):
     monkeypatch.setattr(main.agent, "run_agent", boom)
     main.run(setup["topic"], webhook_url="https://hook", mode="agent")
     assert "Agent launch" in setup["posts"][0][1]
+
+
+# --- user configs ---
+
+
+def write_config(directory, name, text):
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / name
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def test_runs_every_config_file_with_its_own_webhook_and_history(setup, monkeypatch, tmp_path):
+    write_config(config.CONFIG_DIR, "default.yaml", "topics: [{name: Owner news, queries: [x]}]\n")
+    write_config(config.CONFIG_DIR, "asha.yaml",
+                 "slack_webhook: ASHA_HOOK\ntopics: [{name: Cricket, queries: [IPL]}]\n")
+    write_config(config.CONFIG_DIR / "examples", "ignored.yaml", "topics: [{name: Nope, queries: [x]}]\n")
+    monkeypatch.setenv("SLACK_WEBHOOK_URL", "https://owner")
+    monkeypatch.setenv("DIGEST_SECRETS", json.dumps({"ASHA_HOOK": "https://asha"}))
+
+    main.main([])
+
+    assert [(url, text.split("\n")[0]) for url, text in setup["posts"]] == [
+        ("https://asha", "*Daily Digest: Cricket*"),
+        ("https://owner", "*Daily Digest: Owner news*"),
+    ]
+    assert (config.HISTORY_DIR / "asha" / "cricket.json").exists()
+    assert (config.HISTORY_DIR / "owner-news.json").exists()  # default profile: original layout
+
+
+def test_bad_config_is_reported_but_others_still_run(setup, monkeypatch, capsys):
+    write_config(config.CONFIG_DIR, "bad.yaml", "topics: [{name: Typo, querys: [x]}]\n")
+    write_config(config.CONFIG_DIR, "good.yaml", "topics: [{name: Good, queries: [x]}]\n")
+    monkeypatch.setenv("SLACK_WEBHOOK_URL", "https://owner")
+    with pytest.raises(SystemExit) as e:
+        main.main([])
+    assert e.value.code == 1
+    err = capsys.readouterr().err
+    assert "unknown key 'querys'. Did you mean 'queries'?" in err
+    assert [text.split("\n")[0] for _, text in setup["posts"]] == ["*Daily Digest: Good*"]
+
+
+def test_missing_named_secret_warns_and_prints_instead_of_posting(setup, capsys):
+    write_config(config.CONFIG_DIR, "asha.yaml", "slack_webhook: ASHA_HOOK\ntopics: [{name: C, queries: [x]}]\n")
+    main.main([])
+    out = capsys.readouterr()
+    assert "secret ASHA_HOOK" in out.err and "not set" in out.err
+    assert setup["posts"] == []
+    assert "Daily Digest: C" in out.out
+
+
+def test_config_flag_uses_only_that_file(setup, monkeypatch, tmp_path):
+    write_config(config.CONFIG_DIR, "default.yaml", "topics: [{name: Skipped, queries: [x]}]\n")
+    other = write_config(tmp_path, "mine.yaml", "topics: [{name: Mine, queries: [x]}]\n")
+    ran = []
+    monkeypatch.setattr(main, "run", lambda topic, url, mode, history_file: ran.append(topic.slug))
+    main.main(["--config", str(other)])
+    assert ran == ["mine"]
+
+
+def test_check_validates_without_running(setup, monkeypatch, capsys):
+    write_config(config.CONFIG_DIR, "asha.yaml", "topics: [preset_typo]\n")
+    monkeypatch.setattr(main, "run", lambda *a, **k: pytest.fail("ran"))
+    with pytest.raises(SystemExit):
+        main.main(["--check"])
+    assert "unknown preset 'preset_typo'" in capsys.readouterr().err
+
+    write_config(config.CONFIG_DIR, "asha.yaml", "topics: [crypto, {name: Cricket, queries: [IPL]}]\n")
+    main.main(["--check"])
+    out = capsys.readouterr().out
+    assert "crypto: Crypto" in out and "cricket: Cricket" in out and "All configs are valid." in out
+
+
+def test_dry_run_lists_articles_without_gemini_or_slack(setup, monkeypatch, capsys):
+    monkeypatch.setattr(summarize, "generate", lambda *a, **k: pytest.fail("model called"))
+    write_config(config.CONFIG_DIR, "a.yaml", "topics: [{name: Cricket, queries: [IPL]}]\n")
+    monkeypatch.setenv("SLACK_WEBHOOK_URL", "https://owner")
+    with pytest.raises(SystemExit) as e:
+        main.main(["--dry-run"])
+    assert e.value.code == 0
+    assert "Cricket [cricket]: 2 articles" in capsys.readouterr().out
+    assert setup["posts"] == []
+
+
+def test_shipped_configs_are_valid():
+    from news_digest import user_config
+
+    files = user_config.config_files(config.CONFIG_DIR) + user_config.config_files(config.CONFIG_DIR / "examples")
+    assert files, "expected configs/default.yaml and an example"
+    for f in files:
+        assert user_config.load_file(f).topics

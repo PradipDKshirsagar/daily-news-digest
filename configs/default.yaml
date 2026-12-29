@@ -1,0 +1,13 @@
+# The repo owner's digests. Every top-level .yaml file in configs/ is one user's set of
+# digests and runs on each scheduled run. See configs/examples/ to write your own.
+#
+# No slack_webhook here, so each topic posts to the SLACK_WEBHOOK_URL_<ID> secret if it
+# exists (e.g. SLACK_WEBHOOK_URL_CRYPTO), otherwise to SLACK_WEBHOOK_URL.
+
+name: Default digests
+topics:
+  - preset: ai
+  - preset: crypto
+  - preset: india
+  - preset: global
+  - preset: mpsc

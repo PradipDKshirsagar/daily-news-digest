@@ -1,4 +1,7 @@
-"""All tunable settings. Add or edit topics in TOPICS below."""
+"""Built-in topics (usable as presets in user configs) and global settings.
+
+Users choose their own topics in configs/<name>.yaml; see news_digest/user_config.py.
+"""
 
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -158,6 +161,16 @@ STORIES_PER_DIGEST = 5
 
 HN_MIN_POINTS = 20
 HN_TOP_N = 200  # How many HN top stories to scan
+
+# Each top-level *.yaml file here is one user's digests (configs/examples/ is never run).
+CONFIG_DIR = Path(__file__).resolve().parent.parent / "configs"
+
+# Preferred outlets for custom topics that don't list their own.
+DEFAULT_PREFERRED_SOURCES = [
+    "Reuters", "Bloomberg", "Associated Press", "BBC", "The Guardian", "Financial Times",
+    "The New York Times", "Wall Street Journal", "CNBC", "Al Jazeera", "The Hindu",
+    "Indian Express", "Hindustan Times", "Times of India", "Economic Times", "Mint",
+]
 
 HISTORY_DIR = Path(__file__).resolve().parent.parent / "history"
 HISTORY_DAYS = 7  # Stories posted within this many days are not repeated

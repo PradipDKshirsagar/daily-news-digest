@@ -38,16 +38,16 @@ jobs:
       - name: Generate and post digest
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          # Default channel for every topic
+          # Default channel for topics whose config names no secret
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-          # Optional per-topic channels; an unset secret falls back to SLACK_WEBHOOK_URL
-          SLACK_WEBHOOK_URL_AI: ${{ secrets.SLACK_WEBHOOK_URL_AI }}
-          SLACK_WEBHOOK_URL_CRYPTO: ${{ secrets.SLACK_WEBHOOK_URL_CRYPTO }}
-          SLACK_WEBHOOK_URL_INDIA: ${{ secrets.SLACK_WEBHOOK_URL_INDIA }}
-          SLACK_WEBHOOK_URL_GLOBAL: ${{ secrets.SLACK_WEBHOOK_URL_GLOBAL }}
-          SLACK_WEBHOOK_URL_MPSC: ${{ secrets.SLACK_WEBHOOK_URL_MPSC }}
-        # Runs all topics. To run a subset, list slugs: python digest_agent.py crypto india
-        run: python digest_agent.py
+          # Every repo secret as JSON, so a config can name any webhook secret
+          # (e.g. slack_webhook: SLACK_WEBHOOK_URL_ASHA) without editing this workflow.
+          # The script only reads the secrets that configs name; GitHub masks them in logs.
+          DIGEST_SECRETS: ${{ toJSON(secrets) }}
+        # Validate every config first so a typo shows up clearly in the log
+        run: |
+          python digest_agent.py --check || true
+          python digest_agent.py
 
       - name: Save posted-story history
         if: always()

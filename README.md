@@ -4,7 +4,7 @@
 
 **An autonomous AI research agent that reads the news every morning, decides what matters, checks its sources, and briefs you in Slack.**
 
-AI · Crypto · Indian markets · Global finance · MPSC exams, or any topic you configure
+AI · Crypto · Indian markets · Global finance · MPSC exams, or any topic each user configures in YAML
 
 [![Tests](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/tests.yml/badge.svg)](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/tests.yml)
 [![Daily digest](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/daily-digest.yml/badge.svg)](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/daily-digest.yml)
@@ -165,7 +165,7 @@ agent loop and use one call per topic (fewer Gemini requests).
 - **No repeats.** A rolling 7-day memory per topic means each digest is genuinely new.
 - **Self-healing.** Gemini calls retry with backoff and fall back to another model on quota or retirement errors; Slack posts retry on rate limits and outages; failing feeds are skipped.
 - **Fails loudly.** If a topic can't be produced, a ⚠️ alert is posted to Slack and the scheduled job is marked failed. Other topics still run.
-- **Tested.** 74 offline tests, including a scripted fake Gemini client that exercises the agent loop. They cover tool calls, self-correction, budgets, model fallback, parsing, ranking, history and retries, and they run on every push.
+- **Tested.** 106 offline tests, including a scripted fake Gemini client that exercises the agent loop. They cover tool calls, self-correction, budgets, model fallback, user configs and their error messages, parsing, ranking, history and retries, and they run on every push.
 
 ## 🗂️ Topics
 
@@ -177,18 +177,63 @@ agent loop and use one call per topic (fewer Gemini requests).
 | `global` | Global finance | MarketWatch, WSJ, Financial Times, CNBC | Central banks, indices, bonds, FX, oil, macro data |
 | `mpsc` | MPSC exams | Google News Marathi (Loksatta, Lokmat, Pudhari, Saamana, NDTV Marathi…) | Recruitment notices, exam dates, admit cards, results, cut-offs; digest in English |
 
-Every topic also searches Google News. Adding a topic is a few lines in `news_digest/config.py`:
+Every topic also searches Google News. These five are built in; anyone can use them as
+**presets** or create their own.
 
-```python
-Topic(
-    slug="climate",
-    name="Climate tech",
-    focus="Policy, funding rounds, and breakthroughs in clean energy and carbon removal.",
-    queries=["climate tech", "carbon capture", "renewable energy"],
-    outlet_feeds={"Canary Media": "https://www.canarymedia.com/rss.rss"},
-    preferred_sources=["Reuters", "Bloomberg", "Canary Media"],
-),
+## 🧑‍💻 Your own topics, per user
+
+Each user writes one YAML file in `configs/`. No Python needed: a topic only needs a
+`name` and some search words. The agent researches and posts each user's digests to that
+user's own Slack channel.
+
+```yaml
+# configs/asha.yaml
+name: Asha's digests
+slack_webhook: SLACK_WEBHOOK_URL_ASHA   # the NAME of a secret, never the URL itself
+
+topics:
+  - preset: mpsc                         # a built-in topic, as is
+  - preset: india                        # a built-in topic, tweaked
+    language: Hindi
+  - name: Pune city news                 # your own topic: name + queries is enough
+    queries: [Pune news, PMC Pune]
+    region: IN
+  - name: Cricket
+    queries: [India cricket, IPL, BCCI]
+    region: IN
+    focus: Match results, squads, injuries and fixtures. Skip fantasy tips and betting.
+    preferred_sources: [ESPNcricinfo, Cricbuzz]
+    outlet_feeds:
+      ESPNcricinfo: https://www.espncricinfo.com/rss/content/story/feeds/0.xml
 ```
+
+| Key | Required | What it does |
+|---|---|---|
+| `name` | yes (unless `preset`) | Topic name, shown in Slack |
+| `queries` | yes (or `outlet_feeds`) | Google News search words |
+| `preset` | | Start from a built-in topic: `ai`, `crypto`, `india`, `global`, `mpsc` |
+| `region` | | Google News edition: `US` (default), `IN`, `GB`, `IN-MR` (Marathi) |
+| `focus` | | What counts as important, written like a brief to an editor |
+| `language` | | Write this digest in another language, e.g. `Hindi`, `Marathi` |
+| `preferred_sources` | | Outlets to rank first |
+| `outlet_feeds` | | `Outlet: RSS URL` pairs, for direct links and summaries |
+| `slack_webhook` | | Secret name for this topic's channel (overrides the file-level one) |
+| `slug` | | Short id for the command line and history; made from the name if left out |
+
+Check a config before committing it:
+
+```bash
+python digest_agent.py --check -c configs/asha.yaml      # validate; no network
+python digest_agent.py --dry-run -c configs/asha.yaml    # see what news each topic finds
+```
+
+Mistakes get specific messages, e.g. `configs/asha.yaml: topic 3 (Cricket): unknown key
+'querys'. Did you mean 'queries'?`. A broken file never stops other users' digests.
+The fully commented example is in [`configs/examples/asha.yaml`](configs/examples/asha.yaml).
+
+**Add a user on GitHub:** commit `configs/<name>.yaml`, then add the Slack webhook as a repo
+secret with the name the file uses. The workflow reads every config and secret
+automatically.
 
 ## 🚀 Quickstart
 
@@ -198,12 +243,14 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 
 export GEMINI_API_KEY=...            # get one at https://aistudio.google.com/apikey
-python3 digest_agent.py              # all topics, printed locally
-python3 digest_agent.py crypto india # only these topics
-python3 digest_agent.py --pipeline   # one Gemini call per topic, no research loop
+python3 digest_agent.py                    # every config in configs/, printed locally
+python3 digest_agent.py crypto india       # only these topics
+python3 digest_agent.py -c configs/me.yaml # only your config
+python3 digest_agent.py --pipeline         # one Gemini call per topic, no research loop
+python3 digest_agent.py --list-presets     # the built-in topics
 
-export SLACK_WEBHOOK_URL=...         # post to Slack instead of printing
-export SLACK_WEBHOOK_URL_CRYPTO=...  # optional: a separate channel per topic
+export SLACK_WEBHOOK_URL=...               # post to Slack instead of printing
+export SLACK_WEBHOOK_URL_ASHA=...          # any secret a config names
 ```
 
 ## ⏰ Run it every day (GitHub Actions)
@@ -211,7 +258,7 @@ export SLACK_WEBHOOK_URL_CRYPTO=...  # optional: a separate channel per topic
 The included workflow runs all topics daily at 03:00 UTC, with no server needed.
 
 1. Add repo secrets under **Settings → Secrets and variables → Actions**:
-   `GEMINI_API_KEY`, `SLACK_WEBHOOK_URL`, and optionally `SLACK_WEBHOOK_URL_<SLUG>` per topic.
+   `GEMINI_API_KEY`, `SLACK_WEBHOOK_URL`, and any webhook secret a config in `configs/` names.
 2. Push. Trigger a first run from **Actions → Daily news digest → Run workflow**.
 3. Change the time with the `cron` line in `.github/workflows/daily-digest.yml`.
 
@@ -230,9 +277,13 @@ Posted-story memory persists between runs in the Actions cache.
 ## 🏗️ Project structure
 
 ```
-digest_agent.py            entry point:  python digest_agent.py [--pipeline] [topic ...]
+digest_agent.py            entry point:  python digest_agent.py --help
+configs/
+├── default.yaml           the owner's digests (the five built-in topics)
+└── examples/asha.yaml     a commented per-user example (never run)
 news_digest/
-├── config.py              topics, sources, models, limits
+├── config.py              built-in topics (presets), models, limits
+├── user_config.py         load and validate per-user YAML configs
 ├── sources.py             perceive + filter: feeds, Google News, Hacker News, ranking
 ├── agent.py               reason: tool-calling research loop (search, read, publish)
 ├── summarize.py           verify + pipeline fallback: prompt, citation checks, links
