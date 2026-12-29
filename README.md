@@ -4,7 +4,7 @@
 
 **An autonomous AI research agent that reads the news every morning, decides what matters, checks its sources, and briefs you by email or Slack.**
 
-AI · Crypto · Indian markets · Global finance · MPSC exams, or any topic each user configures in YAML
+India news · Economy · Tech · Sports · Education & jobs out of the box, plus AI, crypto, markets and MPSC presets, or any topic each user configures in YAML
 
 [![Tests](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/tests.yml/badge.svg)](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/tests.yml)
 [![Daily digest](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/daily-digest.yml/badge.svg)](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/daily-digest.yml)
@@ -25,7 +25,7 @@ for better sources using tools**, and publishes the top 5 per topic. Every bulle
 **cite a real article**, or the agent is told to fix it. The digest lands in each user's
 inbox or Slack. No human in the loop.
 
-### 📊 One real run (26 Dec 2026)
+### 📊 One real run (26 Dec 2026, the five built-in presets)
 
 | Topics | Articles screened | Agent tool calls | Stories published | Fallbacks |
 |:---:|:---:|:---:|:---:|:---:|
@@ -165,9 +165,23 @@ agent loop and use one call per topic (fewer Gemini requests).
 - **No repeats.** A rolling 7-day memory per topic means each digest is genuinely new.
 - **Self-healing.** Gemini calls retry with backoff and fall back to another model on quota or retirement errors; Slack posts retry on rate limits and outages; failing feeds are skipped.
 - **Fails loudly.** If a topic can't be produced, a ⚠️ alert is posted to Slack and the scheduled job is marked failed. Other topics still run.
-- **Tested.** 129 offline tests, including a scripted fake Gemini client that exercises the agent loop. They cover tool calls, self-correction, budgets, model fallback, user configs and their error messages, email and Slack delivery, parsing, ranking, history and retries, and they run on every push.
+- **Tested.** 133 offline tests, including a scripted fake Gemini client that exercises the agent loop. They cover tool calls, self-correction, budgets, model fallback, user configs and their error messages, email and Slack delivery, parsing, ranking, history and retries, and they run on every push.
 
 ## 🗂️ Topics
+
+**Out of the box** ([`configs/default.yaml`](configs/default.yaml)), five generic India-focused digests, each
+built from outlet RSS feeds plus Google News India:
+
+| Slug | Digest | Outlet feeds | Focus |
+|---|---|---|---|
+| `india-news` | India news | The Hindu, Indian Express, NDTV, Hindustan Times | Government, Parliament and courts, states, security, disasters |
+| `economy` | Indian economy & business | Economic Times, Mint, Business Standard, Hindu BusinessLine | GDP and inflation, RBI and budget, trade, results, startup funding |
+| `tech` | Technology | ET Tech, Mint, Inc42, MediaNama, YourStory | AI, telecom, UPI and fintech, startups, tech policy |
+| `sports` | Sports | ESPNcricinfo, Indian Express, The Hindu | Cricket first, plus football, hockey, badminton, chess, athletics |
+| `education` | Education & jobs | Indian Express, Times of India | UPSC/SSC/PSC notices, NEET/JEE and boards, results, recruitment |
+
+**Built-in presets**, specialised topics anyone can reuse with `preset: <slug>` (the owner's
+private config runs all five):
 
 | Slug | Digest | Sources | Focus |
 |---|---|---|---|
@@ -177,8 +191,7 @@ agent loop and use one call per topic (fewer Gemini requests).
 | `global` | Global finance | MarketWatch, WSJ, Financial Times, CNBC | Central banks, indices, bonds, FX, oil, macro data |
 | `mpsc` | MPSC exams | Google News Marathi (Loksatta, Lokmat, Pudhari, Saamana, NDTV Marathi…) | Recruitment notices, exam dates, admit cards, results, cut-offs; digest in English |
 
-Every topic also searches Google News. These five are built in; anyone can use them as
-**presets** or create their own.
+Every topic also searches Google News. Use the presets as they are, tweak them, or create your own.
 
 ## 🧑‍💻 Your own topics, per user
 
@@ -187,7 +200,7 @@ Each user writes one YAML file in `configs/`. No Python needed: a topic only nee
 wherever that user wants: email, Slack, or both.
 
 ```yaml
-# configs/pradip.yaml
+# configs/<your-name>.yaml  (a shortened copy of configs/examples/pradip.yaml)
 name: Pradip's digests
 deliver:                               # names of secrets, never raw addresses
   - email: PRADIP_EMAIL
@@ -224,16 +237,26 @@ topics:
 Check a config before committing it:
 
 ```bash
-python digest_agent.py --check -c configs/pradip.yaml      # validate; no network
-python digest_agent.py --dry-run -c configs/pradip.yaml    # see what news each topic finds
+python digest_agent.py --check -c configs/<your-name>.yaml    # validate; no network
+python digest_agent.py --dry-run -c configs/<your-name>.yaml  # see what news each topic finds
 ```
 
-Mistakes get specific messages, e.g. `configs/pradip.yaml: topic 3 (Cricket): unknown key
+Mistakes get specific messages, e.g. `configs/me.yaml: topic 3 (Cricket): unknown key
 'querys'. Did you mean 'queries'?`. A broken file never stops other users' digests.
 The fully commented example is in [`configs/examples/pradip.yaml`](configs/examples/pradip.yaml).
 
 **Add a user on GitHub:** commit `configs/<name>.yaml`, then add the secrets its `deliver`
 list names. The workflow reads every config and secret automatically.
+
+**Keep a config private:** the repo is public, so instead of committing the file, store the
+whole YAML in a repo secret named `DIGEST_CONFIG_<NAME>`. It runs exactly like
+`configs/<name>.yaml` (same history, same checks; errors name the secret). Keep your copy in
+`configs/local/`, which git ignores:
+
+```bash
+python digest_agent.py --check -c configs/local/me.yaml   # test it locally
+gh secret set DIGEST_CONFIG_ME < configs/local/me.yaml     # store it on GitHub; re-run after edits
+```
 
 ## 📬 Delivery: email or Slack
 
@@ -302,7 +325,8 @@ Posted-story memory persists between runs in the Actions cache.
 ```
 digest_agent.py            entry point:  python digest_agent.py --help
 configs/
-├── default.yaml           the owner's digests (the five built-in topics)
+├── default.yaml           generic India digests: news, economy, tech, sports, education
+├── local/                 your private configs (git-ignored; store them as DIGEST_CONFIG_<NAME> secrets)
 └── examples/pradip.yaml     a commented per-user example (never run)
 news_digest/
 ├── config.py              built-in topics (presets), models, limits

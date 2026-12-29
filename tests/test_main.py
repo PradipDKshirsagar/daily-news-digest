@@ -174,6 +174,52 @@ def test_runs_every_config_file_with_its_own_webhook_and_history(setup, monkeypa
     assert (config.HISTORY_DIR / "owner-news.json").exists()  # default profile: original layout
 
 
+def test_config_from_secret_runs_like_a_file(setup, monkeypatch):
+    write_config(config.CONFIG_DIR, "default.yaml", "topics: [{name: Owner news, queries: [x]}]\n")
+    monkeypatch.setenv("SLACK_WEBHOOK_URL", "https://owner")
+    monkeypatch.setenv("DIGEST_SECRETS", json.dumps({
+        "DIGEST_CONFIG_PRADIP": "topics: [{name: Cricket, queries: [IPL]}]\n",
+        "DIGEST_CONFIG_EMPTY": "",
+    }))
+
+    main.main([])
+
+    assert sorted(text.split("\n")[0] for _, text in setup["posts"]) == [
+        "*Daily Digest: Cricket*", "*Daily Digest: Owner news*",
+    ]
+    assert (config.HISTORY_DIR / "pradip" / "cricket.json").exists()  # same key as pradip.yaml
+
+
+def test_local_file_wins_over_secret_with_same_name(setup, monkeypatch):
+    write_config(config.CONFIG_DIR, "pradip.yaml", "topics: [{name: From file, queries: [x]}]\n")
+    monkeypatch.setenv("SLACK_WEBHOOK_URL", "https://owner")
+    monkeypatch.setenv("DIGEST_CONFIG_PRADIP", "topics: [{name: From secret, queries: [x]}]\n")
+
+    main.main([])
+
+    assert [text.split("\n")[0] for _, text in setup["posts"]] == ["*Daily Digest: From file*"]
+
+
+def test_broken_secret_config_names_the_secret(setup, monkeypatch, capsys):
+    write_config(config.CONFIG_DIR, "good.yaml", "topics: [{name: Good, queries: [x]}]\n")
+    monkeypatch.setenv("SLACK_WEBHOOK_URL", "https://owner")
+    monkeypatch.setenv("DIGEST_CONFIG_PRADIP", "topics: [{name: Typo, querys: [x]}]\n")
+    with pytest.raises(SystemExit):
+        main.main([])
+    assert "secret DIGEST_CONFIG_PRADIP: topic 1 (Typo): unknown key 'querys'" in capsys.readouterr().err
+    assert [text.split("\n")[0] for _, text in setup["posts"]] == ["*Daily Digest: Good*"]
+
+
+def test_explicit_config_ignores_secret_configs(setup, monkeypatch, tmp_path):
+    path = write_config(tmp_path, "mine.yaml", "topics: [{name: Mine, queries: [x]}]\n")
+    monkeypatch.setenv("SLACK_WEBHOOK_URL", "https://owner")
+    monkeypatch.setenv("DIGEST_CONFIG_PRADIP", "topics: [{name: Secret, queries: [x]}]\n")
+
+    main.main(["-c", str(path)])
+
+    assert [text.split("\n")[0] for _, text in setup["posts"]] == ["*Daily Digest: Mine*"]
+
+
 def test_bad_config_is_reported_but_others_still_run(setup, monkeypatch, capsys):
     write_config(config.CONFIG_DIR, "bad.yaml", "topics: [{name: Typo, querys: [x]}]\n")
     write_config(config.CONFIG_DIR, "good.yaml", "topics: [{name: Good, queries: [x]}]\n")

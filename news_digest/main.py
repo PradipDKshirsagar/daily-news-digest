@@ -123,15 +123,27 @@ def report_failure(topic: config.Topic, targets: list[Target] | str | None, erro
 
 
 def load_profiles(paths: list[Path] | None) -> tuple[list[Profile], list[str]]:
-    """Loads the given config files, or every file in configs/. With no config files at all,
-    falls back to the built-in topics. Returns (profiles, error messages)."""
-    files = paths if paths else user_config.config_files(config.CONFIG_DIR)
-    if not files:
+    """Loads the given config files, or every file in configs/ plus every DIGEST_CONFIG_<NAME>
+    secret (a file with the same key wins). With no configs at all, falls back to the built-in
+    topics. Returns (profiles, error messages)."""
+    if paths:
+        files, secrets = paths, {}
+    else:
+        files = user_config.config_files(config.CONFIG_DIR)
+        file_keys = {user_config.slugify(f.stem) or "config" for f in files}
+        secrets = {name: text for name, text in user_config.secret_configs().items()
+                   if user_config.secret_key(name) not in file_keys}
+    if not files and not secrets:
         return [user_config.builtin_profile()], []
     profiles, errors = [], []
     for f in files:
         try:
             profiles.append(user_config.load_file(f))
+        except ConfigError as e:
+            errors.append(str(e))
+    for name, text in secrets.items():
+        try:
+            profiles.append(user_config.load_text(text, user_config.secret_key(name), f"secret {name}"))
         except ConfigError as e:
             errors.append(str(e))
     return profiles, errors

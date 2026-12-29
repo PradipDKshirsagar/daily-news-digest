@@ -1,4 +1,5 @@
-"""Loads per-user YAML configs: each file in configs/ is one user's set of digests.
+"""Loads per-user YAML configs: each file in configs/ is one user's set of digests. A config
+can also live in a DIGEST_CONFIG_<NAME> secret instead, to keep it out of the public repo.
 
 A minimal config:
 
@@ -230,17 +231,46 @@ def parse_profile(data, key: str, source: str = "") -> Profile:
     )
 
 
-def load_file(path: Path) -> Profile:
+def load_text(text: str, key: str, source: str) -> Profile:
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = yaml.safe_load(text)
     except yaml.YAMLError as e:
         mark = getattr(e, "problem_mark", None)
         where = f" (line {mark.line + 1})" if mark else ""
-        raise ConfigError(f"{path}: not valid YAML{where}: {getattr(e, 'problem', e)}") from None
+        raise ConfigError(f"{source}: not valid YAML{where}: {getattr(e, 'problem', e)}") from None
+    return parse_profile(data, key, source)
+
+
+def load_file(path: Path) -> Profile:
+    try:
+        text = path.read_text(encoding="utf-8")
     except OSError as e:
         raise ConfigError(f"{path}: {e.strerror}") from None
-    key = slugify(path.stem) or "config"
-    return parse_profile(data, key, str(path))
+    return load_text(text, slugify(path.stem) or "config", str(path))
+
+
+SECRET_CONFIG_PREFIX = "DIGEST_CONFIG_"
+
+
+def secret_configs() -> dict[str, str]:
+    """Configs kept out of the repo: each DIGEST_CONFIG_<NAME> secret (environment variable or
+    DIGEST_SECRETS entry) holds a whole YAML config. Returns {secret name: YAML text}."""
+    found = {}
+    try:
+        secrets = json.loads(os.getenv("DIGEST_SECRETS") or "{}")
+    except ValueError:
+        secrets = {}
+    sources = [secrets.items() if isinstance(secrets, dict) else [], os.environ.items()]
+    for items in sources:  # environment last, so it wins
+        for name, value in items:
+            if name.startswith(SECRET_CONFIG_PREFIX) and isinstance(value, str) and value.strip():
+                found[name] = value
+    return dict(sorted(found.items()))
+
+
+def secret_key(secret: str) -> str:
+    """DIGEST_CONFIG_PRADIP -> pradip, the same key a configs/pradip.yaml file would get."""
+    return slugify(secret[len(SECRET_CONFIG_PREFIX):]) or "config"
 
 
 def config_files(directory: Path) -> list[Path]:

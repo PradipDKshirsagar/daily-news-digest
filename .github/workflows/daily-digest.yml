@@ -42,6 +42,7 @@ jobs:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           # Every repo secret as JSON, so a config can name any webhook secret
           # (e.g. slack_webhook: SLACK_WEBHOOK_URL_PRADIP) without editing this workflow.
+          # Also carries private configs: a DIGEST_CONFIG_<NAME> secret holds a whole YAML config.
           # The script only reads the secrets that configs name; GitHub masks them in logs.
           DIGEST_SECRETS: ${{ toJSON(secrets) }}
         # Validate every config first so a typo shows up clearly in the log

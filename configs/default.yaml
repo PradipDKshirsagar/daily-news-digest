@@ -1,17 +1,84 @@
-# The repo owner's digests. Every top-level .yaml file in configs/ is one user's set of
-# digests and runs on each scheduled run. See configs/examples/ to write your own.
+# Generic, India-focused daily news. Every top-level .yaml file in configs/ is one user's set
+# of digests and runs on each scheduled run; see configs/examples/ to write your own.
 #
 # No 'deliver' list here, so each topic posts to Slack: the SLACK_WEBHOOK_URL_<ID> secret if
-# it exists (e.g. SLACK_WEBHOOK_URL_CRYPTO), otherwise SLACK_WEBHOOK_URL. To also get email,
+# it exists (e.g. SLACK_WEBHOOK_URL_SPORTS), otherwise SLACK_WEBHOOK_URL. To also get email,
 # add for example:
 #   deliver:
 #     - slack: SLACK_WEBHOOK_URL
 #     - email: OWNER_EMAIL
 
-name: Default digests
+name: India daily news
 topics:
-  - preset: ai
-  - preset: crypto
-  - preset: india
-  - preset: global
-  - preset: mpsc
+  - name: India news
+    slug: india-news
+    region: IN
+    focus: >
+      The most important national news in India: government decisions and new laws,
+      Parliament and courts, major state developments, security, infrastructure, weather
+      and disasters. Skip celebrity gossip, horoscopes and minor local crime.
+    queries: [India news today, Supreme Court India, Lok Sabha]
+    outlet_feeds:
+      The Hindu: https://www.thehindu.com/news/national/feeder/default.rss
+      Indian Express: https://indianexpress.com/section/india/feed/
+      NDTV: https://feeds.feedburner.com/ndtvnews-top-stories
+      Hindustan Times: https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml
+    preferred_sources: [PTI, Reuters, The Hindu, Indian Express, Hindustan Times, NDTV]
+
+  - name: Indian economy & business
+    slug: economy
+    region: IN
+    focus: >
+      India's economy and companies: GDP, inflation and jobs data, RBI and budget policy,
+      trade, big company results, deals, layoffs and startup funding. Skip daily stock tips
+      and individual share price calls.
+    queries: [Indian economy, RBI, Indian companies results]
+    outlet_feeds:
+      Economic Times: https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms
+      Mint: https://www.livemint.com/rss/economy
+      Business Standard: https://www.business-standard.com/rss/economy-102.rss
+      Hindu BusinessLine: https://www.thehindubusinessline.com/economy/feeder/default.rss
+    preferred_sources: [Reuters, Bloomberg, Economic Times, Mint, Business Standard, Hindu BusinessLine]
+
+  - name: Technology
+    slug: tech
+    region: IN
+    focus: >
+      Technology that matters in India: AI, smartphones and telecom, digital payments and UPI,
+      startups, big tech companies and tech policy or regulation. Skip gadget deal listings
+      and sponsored reviews.
+    queries: [India technology, Indian startups, UPI digital payments]
+    outlet_feeds:
+      ET Tech: https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms
+      Mint: https://www.livemint.com/rss/technology
+      Inc42: https://inc42.com/feed/
+      MediaNama: https://www.medianama.com/feed/
+      YourStory: https://yourstory.com/feed
+    preferred_sources: [Reuters, ET Tech, Mint, Inc42, MediaNama, YourStory, The Hindu]
+
+  - name: Sports
+    slug: sports
+    region: IN
+    focus: >
+      Indian sport, cricket first: match and series results, squads, injuries and upcoming
+      fixtures, plus major results in football, hockey, badminton, chess and athletics.
+      Skip fantasy-league tips and betting.
+    queries: [India cricket, Indian sports news]
+    outlet_feeds:
+      ESPNcricinfo: https://www.espncricinfo.com/rss/content/story/feeds/0.xml
+      Indian Express: https://indianexpress.com/section/sports/feed/
+      The Hindu: https://www.thehindu.com/sport/feeder/default.rss
+    preferred_sources: [ESPNcricinfo, Cricbuzz, The Hindu, Indian Express, PTI]
+
+  - name: Education & jobs
+    slug: education
+    region: IN
+    focus: >
+      Exams and careers in India: UPSC, SSC, banking and state PSC notifications, NEET, JEE
+      and board exam dates, results and cut-offs, government recruitment drives, and
+      education policy. Skip coaching ads and generic study tips.
+    queries: [UPSC, government jobs India, NEET JEE exam]
+    outlet_feeds:
+      Indian Express: https://indianexpress.com/section/education/feed/
+      Times of India: https://timesofindia.indiatimes.com/rssfeeds/913168846.cms
+    preferred_sources: [Indian Express, Times of India, Hindustan Times, The Hindu, NDTV]

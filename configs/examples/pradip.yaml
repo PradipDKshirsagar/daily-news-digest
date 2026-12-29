@@ -1,8 +1,8 @@
 # Example: one user's digests. Copy this file to configs/<your-name>.yaml and edit it.
 # Files in configs/examples/ are never run; only top-level files in configs/ are.
 #
-# Check your file without fetching anything:   python digest_agent.py --check -c configs/pradip.yaml
-# See what news each topic would get:           python digest_agent.py --dry-run -c configs/pradip.yaml
+# Check your file without fetching anything:   python digest_agent.py --check -c configs/<your-name>.yaml
+# See what news each topic would get:           python digest_agent.py --dry-run -c configs/<your-name>.yaml
 
 name: Pradip's digests # optional, shown in logs
 
@@ -11,7 +11,7 @@ name: Pradip's digests # optional, shown in logs
 # GitHub under Settings → Secrets and variables → Actions.
 #   email: the secret holds one or more addresses, comma-separated
 #   slack: the secret holds a Slack incoming-webhook URL
-# Send a test message to all of them:  python digest_agent.py --send-test -c configs/pradip.yaml
+# Send a test message to all of them:  python digest_agent.py --send-test -c configs/<your-name>.yaml
 deliver:
   - email: PRADIP_EMAIL
 

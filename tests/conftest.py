@@ -1,4 +1,5 @@
 import json
+import os
 import time
 
 import pytest
@@ -81,3 +82,6 @@ def no_network(monkeypatch):
 
     monkeypatch.setattr(requests, "get", blocked)
     monkeypatch.setattr(requests, "post", blocked)
+    for var in list(os.environ):
+        if var.startswith("DIGEST_CONFIG_"):
+            monkeypatch.delenv(var)
