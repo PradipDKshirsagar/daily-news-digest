@@ -10,15 +10,16 @@ see the [README](README.md).
 2. **Bounded autonomy.** The LLM decides *what* to research, but code decides *how much*:
    fixed budgets for searches, reads and steps keep cost and runtime predictable.
 3. **Degrade, don't die.** A failing feed, model or topic must not take down the run.
-4. **Configuration over code.** Each user's topics are a YAML file in `configs/`; built-in
-   topics are reusable presets. Config mistakes get precise messages and never stop other users.
+4. **Configuration over code.** Each user's topics are a YAML file in `configs/`, or a
+   `DIGEST_CONFIG_<NAME>` secret for configs that shouldn't be public; built-in topics are
+   reusable presets. Config mistakes get precise messages and never stop other users.
 5. **Testable without the network.** Every external call can be replaced in tests.
 
 ## Run lifecycle
 
 ```mermaid
 flowchart TD
-    Start([python digest_agent.py]) --> Configs[Load configs/*.yaml<br/>validate, resolve presets]
+    Start([python digest_agent.py]) --> Configs[Load configs/*.yaml and<br/>DIGEST_CONFIG_* secrets<br/>validate, resolve presets]
     Configs --> Topics{for each user's topic}
     Topics --> Load[Load 7-day history<br/>history/slug.json]
     Load --> Fetch[Fetch candidates<br/>outlet feeds · Google News · HN]
@@ -30,11 +31,11 @@ flowchart TD
     Agent -- fails --> Pipe
     Agent --> Validate[Validate citations]
     Pipe --> Validate
-    Validate --> Render[Render Slack links]
+    Validate --> Render[Render per channel<br/>Slack links · email HTML]
     Render --> Post[Deliver: email · Slack<br/>to each destination the config names]
     Post --> Save[Save cited stories to history]
     Save --> Topics
-    Topics -- any topic raised --> Alert[⚠️ Slack alert, continue,<br/>exit 1 at the end]
+    Topics -- any topic raised --> Alert[⚠️ alert to its destinations,<br/>continue, exit 1 at the end]
 ```
 
 ## Modules
@@ -42,13 +43,13 @@ flowchart TD
 | Module | Responsibility | Key decisions |
 |---|---|---|
 | `config.py` | Built-in topics (presets) and limits as plain data (`Topic` dataclass) | A test validates every built-in topic |
-| `user_config.py` | Per-user YAML configs → `Profile` (topics + webhook secret names) | `yaml.safe_load`; unknown keys get "did you mean" hints; raw webhook URLs and email addresses are refused so they stay out of the public repo; secrets resolve from env or `DIGEST_SECRETS` (`toJSON(secrets)` in Actions), so adding a user needs no workflow edit |
+| `user_config.py` | Per-user YAML configs → `Profile` (topics + destination secret names) | `yaml.safe_load`; unknown keys get "did you mean" hints; raw webhook URLs and email addresses are refused so they stay out of the public repo; secrets resolve from env or `DIGEST_SECRETS` (`toJSON(secrets)` in Actions), so adding a user needs no workflow edit. A `DIGEST_CONFIG_<NAME>` secret holds a whole config and gets the same key as `configs/<name>.yaml` (a file with that name wins) |
 | `sources.py` | Perceive and filter | Outlet feeds are fetched before Google News, so when both carry a headline the direct link and summary win |
 | `agent.py` | Tool-calling research loop | Manual function calling (automatic calling disabled) so the code controls budgets, validation and termination |
-| `summarize.py` | Prompt, single-call pipeline, citation validation, link rendering | The model cites `[#id]` and never writes URLs, so links can't be garbled or invented |
+| `summarize.py` | Prompt, single-call pipeline, citation validation, link rendering | The model cites `[#id]` and never writes URLs, so links can't be garbled or invented. Common slips (`**bold**`, numbered lines, `[#3, #7]`) are repaired; a run of citations renders as `Source · Source`, one link per outlet |
 | `history.py` | 7-day memory keyed by link and lowercase title, per user and topic (`history/<user>/<topic>.json`; the default config keeps `history/<topic>.json`) | A title key catches the same story syndicated under different URLs |
 | `delivery.py` | Email (SMTP, HTML + text, recipients in Bcc) and Slack | One digest format, rendered per channel from parsed bullets |
-| `slack.py` | Webhook posting | Retries 429/5xx/network errors; 4xx fails fast with Slack's error text |
+| `slack.py` | Webhook posting | Link previews off; retries 429/5xx/network errors; 4xx fails fast with Slack's error text |
 | `main.py` | Orchestration | Each topic runs in isolation; history is saved only after a successful post |
 
 ## The agent loop
@@ -94,9 +95,9 @@ reject follow-up calls.
 | Model output has no valid citations | Topic fails (nothing unverified is posted) |
 | Slack 429 / 5xx / network | 3 attempts with backoff |
 | One destination fails, others succeed | The others still get the digest; history is saved; the failure is reported and alerted |
-| Invalid config file | Reported with file, topic and fix; other users' configs still run; exit code 1 |
+| Invalid config file or `DIGEST_CONFIG_*` secret | Reported with file (or secret name), topic and fix; other users' configs still run; exit code 1 |
 | Config names a secret that isn't set | Warning; the digest is printed instead of posted |
-| Any unhandled error in a topic | ⚠️ alert to that topic's channel; other topics still run; exit code 1 |
+| Any unhandled error in a topic | ⚠️ alert to that topic's destinations; other topics still run; exit code 1 |
 
 ## Network notes
 

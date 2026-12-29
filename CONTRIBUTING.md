@@ -15,8 +15,8 @@ To try a real run locally (prints instead of posting when no webhook is set):
 
 ```bash
 export GEMINI_API_KEY=...
-python digest_agent.py ai              # one topic, agent mode
-python digest_agent.py --pipeline ai   # one topic, single-call mode
+python digest_agent.py tech              # one topic from configs/default.yaml, agent mode
+python digest_agent.py --pipeline tech   # one topic, single-call mode
 python digest_agent.py --help          # all options
 ```
 
@@ -47,10 +47,13 @@ Topics live in YAML, one file per user in `configs/` (see the commented
    secret (never the address itself), and add those secrets on GitHub. Without it, topics
    post to `SLACK_WEBHOOK_URL`. Check with `python digest_agent.py --send-test -c
    configs/<your-name>.yaml`.
-5. **Commit** the YAML file. The next scheduled run picks it up.
+5. **Commit** the YAML file, or keep it private: save it in `configs/local/` (git-ignored) and
+   store it as a secret with `gh secret set DIGEST_CONFIG_<NAME> < configs/local/<name>.yaml`.
+   The next scheduled run picks it up either way.
 
-**Changing a built-in topic** (one that every user can `preset`) is a code change in
-`TOPICS` in `news_digest/config.py`; update the README topics table too.
+**Changing the default digests** (India news, economy, tech, sports, education) means editing
+`configs/default.yaml`. **Changing a built-in preset** (one that every user can `preset`) is a
+code change in `TOPICS` in `news_digest/config.py`. Update the README topics tables for either.
 
 ## Code changes
 

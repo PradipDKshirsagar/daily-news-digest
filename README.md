@@ -44,7 +44,7 @@ inbox or Slack. No human in the loop.
 
 ## ✨ What you get
 
-> **Daily Digest: AI agents and open-source LLMs**
+> 📰 **Daily Digest: AI agents and open-source LLMs** · Sat 26 Dec 2026
 >
 > • **GLM 5.4 Open Weights Released** — A new open-weight model gives developers another
 > high-quality option for self-hosted LLM applications. [App Developer Magazine](#)
@@ -55,7 +55,9 @@ inbox or Slack. No human in the loop.
 > • **Tencent Releases Hy4.1 Flash** — Tencent's office-focused open-weight model claims
 > near-DeepSeek performance at a much lower cost. [Crypto Briefing](#)
 
-*Sample digest. In Slack, each source name links to the article.*
+*Stories from the 26 Dec 2026 run. Each source name links to the article; a story backed by
+several outlets lists them all (e.g. `Mint · The Hindu`). Slack link previews are off, so the
+digest stays compact. By email it arrives as the same list in a formatted HTML message.*
 
 ## 🧠 How the agent works
 
@@ -76,7 +78,7 @@ flowchart LR
         D[Drop any bullet<br/>without a valid<br/>citation]
     end
     subgraph Act
-        E[Post to Slack<br/>per topic channel]
+        E[Deliver<br/>email · Slack]
     end
     subgraph Remember
         F[(Posted-story<br/>history · 7 days)]
@@ -91,7 +93,7 @@ flowchart LR
 | **Filter** | Dedupes by title and link, skips stories posted in the last 7 days, blocks promotional sites, caps any one outlet, ranks trusted outlets first | `sources.py`, `history.py` |
 | **Reason** | Gemini, as a tool-calling agent, gets numbered articles plus a topic-specific *focus*, reads and searches to check stories, and picks the ones that matter, citing each by id | `agent.py` |
 | **Verify** | Bullets that cite nothing, or cite an article that doesn't exist, are dropped; if nothing valid remains the run fails instead of posting | `summarize.py` |
-| **Act** | Citations become clickable source links; each topic posts to its own Slack channel | `slack.py` |
+| **Act** | Citations become clickable source links; each topic goes to the email addresses and Slack channels its config names | `delivery.py`, `slack.py` |
 | **Remember** | Cited stories are saved so tomorrow's digest only has new news | `history.py` |
 
 ## 🔁 The research loop (tool calling)
@@ -109,7 +111,7 @@ sequenceDiagram
     participant P as Pipeline
     participant G as Gemini agent
     participant T as Tools
-    participant S as Slack
+    participant S as Email / Slack
     P->>G: 60 ranked articles + topic focus
     loop up to 8 steps (3 searches, 6 reads)
         G->>T: read_article(#4)
@@ -164,7 +166,8 @@ agent loop and use one call per topic (fewer Gemini requests).
 - **Bounded autonomy.** Search, read and step budgets cap cost and runtime; the last step forces publishing.
 - **No repeats.** A rolling 7-day memory per topic means each digest is genuinely new.
 - **Self-healing.** Gemini calls retry with backoff and fall back to another model on quota or retirement errors; Slack posts retry on rate limits and outages; failing feeds are skipped.
-- **Fails loudly.** If a topic can't be produced, a ⚠️ alert is posted to Slack and the scheduled job is marked failed. Other topics still run.
+- **Fails loudly.** If a topic can't be produced, a ⚠️ alert goes to that topic's destinations and the scheduled job is marked failed. Other topics still run.
+- **Tolerant of model slips.** If the model writes Markdown `**bold**`, numbered lines or grouped citations like `[#3, #7]`, the output is repaired rather than losing the story.
 - **Tested.** 142 offline tests, including a scripted fake Gemini client that exercises the agent loop. They cover tool calls, self-correction, budgets, model fallback, user configs and their error messages, email and Slack delivery, parsing, ranking, history and retries, and they run on every push.
 
 ## 🗂️ Topics
@@ -195,9 +198,9 @@ Every topic also searches Google News. Use the presets as they are, tweak them, 
 
 ## 🧑‍💻 Your own topics, per user
 
-Each user writes one YAML file in `configs/`. No Python needed: a topic only needs a
-`name` and some search words. The agent researches each user's topics and delivers them
-wherever that user wants: email, Slack, or both.
+Each user writes one YAML file: committed in `configs/`, or kept private in a GitHub secret
+(see below). No Python needed: a topic only needs a `name` and some search words. The agent
+researches each user's topics and delivers them wherever that user wants: email, Slack, or both.
 
 ```yaml
 # configs/<your-name>.yaml  (a shortened copy of configs/examples/pradip.yaml)
@@ -288,7 +291,7 @@ pip install -r requirements-dev.txt
 
 export GEMINI_API_KEY=...            # get one at https://aistudio.google.com/apikey
 python3 digest_agent.py                    # every config in configs/, printed locally
-python3 digest_agent.py crypto india       # only these topics
+python3 digest_agent.py tech sports        # only these topics
 python3 digest_agent.py -c configs/me.yaml # only your config
 python3 digest_agent.py --pipeline         # one Gemini call per topic, no research loop
 python3 digest_agent.py --list-presets     # the built-in topics
@@ -303,12 +306,13 @@ python3 digest_agent.py --send-test        # test every destination
 The included workflow runs all topics daily at 03:00 UTC, with no server needed.
 
 1. Add repo secrets under **Settings → Secrets and variables → Actions**:
-   `GEMINI_API_KEY`, the sender settings for the channels you use (see Delivery), and every
-   secret the configs in `configs/` name.
+   `GEMINI_API_KEY`, the sender settings for the channels you use (see Delivery), every
+   secret the configs name, and any private `DIGEST_CONFIG_<NAME>` configs.
 2. Push. Trigger a first run from **Actions → Daily news digest → Run workflow**.
 3. Change the time with the `cron` line in `.github/workflows/daily-digest.yml`.
 
-Posted-story memory persists between runs in the Actions cache.
+Posted-story memory persists between runs in the Actions cache. Every config runs each day,
+so the number of digests (and Gemini requests) grows with the topics configured.
 
 ## 🧰 Tech stack
 
@@ -327,17 +331,17 @@ digest_agent.py            entry point:  python digest_agent.py --help
 configs/
 ├── default.yaml           generic India digests: news, economy, tech, sports, education
 ├── local/                 your private configs (git-ignored; store them as DIGEST_CONFIG_<NAME> secrets)
-└── examples/pradip.yaml     a commented per-user example (never run)
+└── examples/pradip.yaml   a commented per-user example (never run)
 news_digest/
 ├── config.py              built-in topics (presets), models, limits
-├── user_config.py         load and validate per-user YAML configs
+├── user_config.py         load and validate per-user YAML configs (files and secrets)
 ├── sources.py             perceive + filter: feeds, Google News, Hacker News, ranking
 ├── agent.py               reason: tool-calling research loop (search, read, publish)
-├── summarize.py           verify + pipeline fallback: prompt, citation checks, links
+├── summarize.py           verify + pipeline fallback: prompt, citation checks, rendering
 ├── delivery.py            act: email and Slack delivery, test messages
 ├── slack.py               Slack webhook posting with retries
 ├── history.py             remember: 7-day posted-story memory
-├── models.py              Article dataclass
+├── models.py              Article and Destination dataclasses
 └── main.py                orchestration, per-topic isolation, failure alerts
 tests/                     offline tests, no network or API key:  python -m pytest
 ```
@@ -354,6 +358,7 @@ tests/                     offline tests, no network or API key:  python -m pyte
 - [ ] Slack Block Kit layout with header, dividers and article counts
 - [ ] Weekly "top stories" roll-up per topic
 - [x] Email delivery
+- [x] Per-user configs, public in `configs/` or private in `DIGEST_CONFIG_<NAME>` secrets
 - [ ] WhatsApp via the official Business API (templates and per-message fees)
-- [ ] Digest language per topic (e.g. Marathi or Hindi output)
+- [x] Digest language per topic (`language: Hindi`, `language: Marathi`)
 - [ ] Per-topic schedules (e.g. Indian markets before market open)
