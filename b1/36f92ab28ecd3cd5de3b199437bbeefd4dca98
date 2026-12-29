@@ -1,0 +1,35 @@
+README.md
+  s_7eaef57b2af9ee::t_bfecc2a6efbfdc 168
+news_digest/agent.py
+  s_7eaef57b2af9ee::t_b55a295a3fadfd 199-200
+news_digest/delivery.py
+  s_7eaef57b2af9ee::t_d7e579c85e93bc 107
+news_digest/slack.py
+  s_7eaef57b2af9ee::t_5c1d3f2fa1dbc7 7-8,12
+news_digest/summarize.py
+  s_7eaef57b2af9ee::t_ac41c2bb80bf48 14-17,87,91-97,102,136-146,148-149,154,156-157,159
+tests/test_delivery.py
+  s_7eaef57b2af9ee::t_3183d903675b52 185
+tests/test_main.py
+  s_7eaef57b2af9ee::t_55046ff6df4ea5 8-13,52,102,175,193,206,216,226,238
+tests/test_slack.py
+  s_7eaef57b2af9ee::t_196f9db3388be3 24
+tests/test_summarize.py
+  s_7eaef57b2af9ee::t_e56907b9fd67ed 42-55,71-75,78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b136f92ab28ecd3cd5de3b199437bbeefd4dca98",
+  "prompts": {},
+  "sessions": {
+    "s_7eaef57b2af9ee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_7eaef57b2af9ee",
+        "model": "unknown"
+      },
+      "human_author": "Pradip Kshirsagar <pradip.kshirsagar@coupa.com>"
+    }
+  }
+}
