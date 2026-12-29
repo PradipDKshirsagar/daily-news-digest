@@ -4,7 +4,9 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from . import agent, config, history, slack, sources, summarize, user_config
+from . import agent, config, delivery, history, sources, summarize, user_config
+from .delivery import Target
+from .models import Destination
 from .user_config import ConfigError, Profile
 
 
@@ -16,11 +18,20 @@ def history_path(topic: config.Topic, profile_key: str = "default") -> Path:
 
 
 def webhook_for(topic: config.Topic, secret: str | None = None) -> str | None:
-    """Resolves the Slack webhook: the config's secret if it names one, otherwise
-    SLACK_WEBHOOK_URL_<SLUG>, then SLACK_WEBHOOK_URL."""
+    """Resolves a Slack webhook: the named secret, otherwise SLACK_WEBHOOK_URL_<SLUG>,
+    then SLACK_WEBHOOK_URL."""
     if secret:
         return user_config.resolve_secret(secret)
     return user_config.resolve_secret(topic.webhook_env) or user_config.resolve_secret("SLACK_WEBHOOK_URL")
+
+
+def targets_for(topic: config.Topic, destinations: list[Destination]) -> tuple[list[Target], list[str]]:
+    """Resolves configured destinations to (targets, missing secret names). With none
+    configured, uses the default Slack chain."""
+    if destinations:
+        return delivery.resolve(destinations)
+    url = webhook_for(topic)
+    return ([Target("slack", url, "slack:default")] if url else []), []
 
 
 def write_digest(topic, articles, seen, mode: str, client=None):
@@ -38,11 +49,17 @@ def write_digest(topic, articles, seen, mode: str, client=None):
 
 def run(
     topic: config.Topic,
-    webhook_url: str | None,
+    webhook_url: str | None = None,
     client=None,
     mode: str | None = None,
     history_file: Path | None = None,
+    targets: list[Target] | None = None,
 ) -> None:
+    """Researches one topic and delivers it to every target (a bare webhook_url means one
+    Slack target). History is saved if at least one delivery succeeds; failed deliveries
+    are raised afterwards so they get reported."""
+    if targets is None:
+        targets = [Target("slack", webhook_url, "slack")] if webhook_url else []
     mode = mode or config.MODE
     path = history_file or history_path(topic)
     seen = history.load(path, config.HISTORY_DAYS)
@@ -59,18 +76,26 @@ def run(
     else:
         digest, cited = f"No new relevant news in the last {config.LOOKBACK_HOURS} hours.", []
 
-    if not webhook_url:
-        print("\n[LOCAL TEST MODE - no Slack webhook configured; history not saved]\n")
+    if not targets:
+        print("\n[LOCAL TEST MODE - no delivery configured; history not saved]\n")
         print(f"=== Daily Digest: {topic.name} ===\n")
         print(summarize.render(digest, articles, slack=False))
         print()
         return
 
-    header = f"*Daily Digest: {summarize.slack_escape(topic.name)}*"
-    slack.post(webhook_url, f"{header}\n\n{summarize.render(digest, articles, slack=True)}")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    history.save(path, seen, cited)
-    print(f"[{topic.slug}] Digest sent to Slack ({len(cited)} articles recorded in history).")
+    sent, errors = [], []
+    for target in targets:
+        try:
+            delivery.send(target, topic.name, digest, articles)
+            sent.append(target.label)
+        except Exception as e:
+            errors.append(f"{target.label}: {type(e).__name__}: {e}")
+    if sent:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        history.save(path, seen, cited)
+        print(f"[{topic.slug}] Digest sent via {', '.join(sent)} ({len(cited)} articles recorded in history).")
+    if errors:
+        raise RuntimeError("Delivery failed: " + "; ".join(errors))
 
 
 def dry_run(topic: config.Topic) -> None:
@@ -84,19 +109,17 @@ def dry_run(topic: config.Topic) -> None:
         print("  (nothing found: try broader 'queries', another 'region', or add 'outlet_feeds')")
 
 
-def report_failure(topic: config.Topic, webhook_url: str | None, error: Exception) -> None:
+def report_failure(topic: config.Topic, targets: list[Target] | str | None, error: Exception) -> None:
+    """Prints the error and sends a best-effort alert to each target."""
     print(f"[{topic.slug}] Digest failed: {type(error).__name__}: {error}", file=sys.stderr)
-    if not webhook_url:
-        return
-    try:
-        slack.post(
-            webhook_url,
-            f":warning: Daily digest *{summarize.slack_escape(topic.name)}* failed: "
-            f"{type(error).__name__}: {summarize.slack_escape(str(error)[:300])}",
-            attempts=1,
-        )
-    except Exception:
-        pass  # Slack itself is failing; the error is already printed
+    if isinstance(targets, str):
+        targets = [Target("slack", targets, "slack")]
+    text = f"⚠️ Daily digest '{topic.name}' failed: {type(error).__name__}: {str(error)[:300]}"
+    for target in targets or []:
+        try:
+            delivery.send_alert(target, text)
+        except Exception:
+            pass  # that channel itself is failing; the error is already printed
 
 
 def load_profiles(paths: list[Path] | None) -> tuple[list[Profile], list[str]]:
@@ -129,6 +152,10 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--dry-run", action="store_true",
                         help="fetch and list articles per topic; no Gemini or Slack")
     parser.add_argument("--list-presets", action="store_true", help="list the built-in topics")
+    parser.add_argument("--send-test", action="store_true",
+                        help="send a short test message to every configured destination")
+    parser.add_argument("--telegram-chat-ids", action="store_true",
+                        help="list chats that messaged your bot (needs TELEGRAM_BOT_TOKEN)")
     return parser.parse_args(argv)
 
 
@@ -143,6 +170,16 @@ def main(argv: list[str] | None = None) -> None:
         for t in config.TOPICS:
             print(f"{t.slug:8} {t.name}  (region {t.region})")
         return
+    if args.telegram_chat_ids:
+        import truststore
+
+        truststore.inject_into_ssl()
+        chats = delivery.telegram_chat_ids()
+        if not chats:
+            print("No chats yet. Open your bot in Telegram, press Start (or send any message), then rerun.")
+        for chat_id, name in chats:
+            print(f"{chat_id}\t{name}")
+        return
 
     profiles, errors = load_profiles(args.config)
     for e in errors:
@@ -155,11 +192,14 @@ def main(argv: list[str] | None = None) -> None:
         raise SystemExit(f"Unknown topic(s): {', '.join(sorted(unknown))}. Available: {', '.join(known)}")
 
     if args.check:
+        def describe(dests):
+            return ", ".join(f"{d.kind}:{d.secret}" for d in dests) or "slack:(default)"
+
         for p in profiles:
-            print(f"{p.name} ({p.key}): {len(p.topics)} topics, webhook secret: {p.webhook_secret or '(default)'}")
+            print(f"{p.name} ({p.key}): {len(p.topics)} topics, delivers to {describe(p.destinations)}")
             for t in p.topics:
                 print(f"  - {t.slug}: {t.name} | region {t.region} | {len(t.queries)} queries, "
-                      f"{len(t.outlet_feeds)} feeds | slack: {p.secret_for(t) or '(default)'}")
+                      f"{len(t.outlet_feeds)} feeds | delivers to {describe(p.destinations_for(t))}")
         if errors:
             sys.exit(1)
         print("All configs are valid.")
@@ -176,18 +216,36 @@ def main(argv: list[str] | None = None) -> None:
             dry_run(topic)
         sys.exit(1 if errors else 0)
 
+    if args.send_test:
+        ok = True
+        for profile, topic in selected:
+            targets, missing = targets_for(topic, profile.destinations_for(topic))
+            for secret in missing:
+                ok = False
+                print(f"[{profile.key}/{topic.slug}] MISSING secret {secret}", file=sys.stderr)
+            for target in targets:
+                try:
+                    delivery.send_alert(target, f"✅ Test message from Daily News Digest for '{topic.name}'.")
+                    print(f"[{profile.key}/{topic.slug}] sent test via {target.label}")
+                except Exception as e:
+                    ok = False
+                    print(f"[{profile.key}/{topic.slug}] FAILED via {target.label}: {e}", file=sys.stderr)
+        sys.exit(0 if ok and not errors else 1)
+
     mode = "pipeline" if args.pipeline else config.MODE
     failed = [f"config: {e.split(':', 1)[0]}" for e in errors]
     for profile, topic in selected:
-        secret = profile.secret_for(topic)
-        webhook_url = webhook_for(topic, secret)
-        if secret and not webhook_url:
+        targets, missing = targets_for(topic, profile.destinations_for(topic))
+        for secret in missing:
             print(f"[{topic.slug}] WARNING: secret {secret} (from {profile.key}'s config) is not set; "
-                  "the digest will be printed instead of posted.", file=sys.stderr)
+                  "skipping that destination.", file=sys.stderr)
+        if missing and not targets:
+            print(f"[{topic.slug}] No destination is set up, so the digest will be printed instead.",
+                  file=sys.stderr)
         try:
-            run(topic, webhook_url, mode=mode, history_file=history_path(topic, profile.key))
+            run(topic, mode=mode, history_file=history_path(topic, profile.key), targets=targets)
         except Exception as e:
-            report_failure(topic, webhook_url, e)
+            report_failure(topic, targets, e)
             failed.append(f"{profile.key}/{topic.slug}")
 
     if failed:

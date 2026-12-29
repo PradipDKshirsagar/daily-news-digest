@@ -1,5 +1,6 @@
 """Builds the prompt, calls Gemini, validates citations and renders links."""
 
+import html
 import re
 from datetime import date
 
@@ -133,3 +134,44 @@ def render(digest: str, articles: list[Article], slack: bool) -> str:
         return f"\n    {a.source}: {a.link}"
 
     return CITATION.sub(repl, digest)
+
+
+BULLET_LINE = re.compile(r"^•\s*\*(?P<headline>[^*]+)\*\s*(?:—|-)?\s*(?P<summary>.*)$")
+
+
+def parse_bullets(digest: str) -> list[tuple[str, str, list[int]]]:
+    """Splits a validated digest into (headline, summary, cited ids). Lines that are not
+    bullets (e.g. "No new relevant news...") come back as ("", text, [])."""
+    items = []
+    for line in digest.split("\n\n"):
+        line = line.strip()
+        if not line:
+            continue
+        ids = [int(i) for i in CITATION.findall(line)]
+        text = " ".join(CITATION.sub("", line).split())
+        m = BULLET_LINE.match(text)
+        if m:
+            items.append((m["headline"].strip(), m["summary"].strip(), ids))
+        else:
+            items.append(("", text, ids))
+    return items
+
+
+def render_html_items(digest: str, articles: list[Article]) -> list[str]:
+    """One HTML fragment per story: <b>headline</b> — summary <a>Source</a>. Uses only tags
+    that both email clients and Telegram's HTML mode support."""
+    out = []
+    for headline, summary, ids in parse_bullets(digest):
+        links = " · ".join(
+            f'<a href="{html.escape(articles[i].link, quote=True)}">{html.escape(articles[i].source)}</a>'
+            for i in dict.fromkeys(ids)
+            if i < len(articles)
+        )
+        if headline:
+            body = f"• <b>{html.escape(headline)}</b>"
+            if summary:
+                body += f" — {html.escape(summary)}"
+        else:
+            body = html.escape(summary)
+        out.append(f"{body} {links}" if links else body)
+    return out

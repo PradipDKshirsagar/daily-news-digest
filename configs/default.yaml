@@ -1,8 +1,12 @@
 # The repo owner's digests. Every top-level .yaml file in configs/ is one user's set of
 # digests and runs on each scheduled run. See configs/examples/ to write your own.
 #
-# No slack_webhook here, so each topic posts to the SLACK_WEBHOOK_URL_<ID> secret if it
-# exists (e.g. SLACK_WEBHOOK_URL_CRYPTO), otherwise to SLACK_WEBHOOK_URL.
+# No 'deliver' list here, so each topic posts to Slack: the SLACK_WEBHOOK_URL_<ID> secret if
+# it exists (e.g. SLACK_WEBHOOK_URL_CRYPTO), otherwise SLACK_WEBHOOK_URL. To also get email or
+# Telegram, add for example:
+#   deliver:
+#     - slack: SLACK_WEBHOOK_URL
+#     - email: OWNER_EMAIL
 
 name: Default digests
 topics:

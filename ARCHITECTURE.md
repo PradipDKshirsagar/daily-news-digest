@@ -31,7 +31,7 @@ flowchart TD
     Agent --> Validate[Validate citations]
     Pipe --> Validate
     Validate --> Render[Render Slack links]
-    Render --> Post[Post to Slack<br/>the secret the config names, or default]
+    Render --> Post[Deliver: email · Telegram · Slack<br/>to each destination the config names]
     Post --> Save[Save cited stories to history]
     Save --> Topics
     Topics -- any topic raised --> Alert[⚠️ Slack alert, continue,<br/>exit 1 at the end]
@@ -42,11 +42,12 @@ flowchart TD
 | Module | Responsibility | Key decisions |
 |---|---|---|
 | `config.py` | Built-in topics (presets) and limits as plain data (`Topic` dataclass) | A test validates every built-in topic |
-| `user_config.py` | Per-user YAML configs → `Profile` (topics + webhook secret names) | `yaml.safe_load`; unknown keys get "did you mean" hints; webhook URLs are refused so secrets stay out of the public repo; secrets resolve from env or `DIGEST_SECRETS` (`toJSON(secrets)` in Actions), so adding a user needs no workflow edit |
+| `user_config.py` | Per-user YAML configs → `Profile` (topics + webhook secret names) | `yaml.safe_load`; unknown keys get "did you mean" hints; raw webhook URLs, email addresses and chat ids are refused so they stay out of the public repo; secrets resolve from env or `DIGEST_SECRETS` (`toJSON(secrets)` in Actions), so adding a user needs no workflow edit |
 | `sources.py` | Perceive and filter | Outlet feeds are fetched before Google News, so when both carry a headline the direct link and summary win |
 | `agent.py` | Tool-calling research loop | Manual function calling (automatic calling disabled) so the code controls budgets, validation and termination |
 | `summarize.py` | Prompt, single-call pipeline, citation validation, link rendering | The model cites `[#id]` and never writes URLs, so links can't be garbled or invented |
 | `history.py` | 7-day memory keyed by link and lowercase title, per user and topic (`history/<user>/<topic>.json`; the default config keeps `history/<topic>.json`) | A title key catches the same story syndicated under different URLs |
+| `delivery.py` | Email (SMTP, HTML + text, recipients in Bcc), Telegram (HTML mode, split at story boundaries under 4,096 chars) and Slack | One digest format, rendered per channel from parsed bullets; Telegram errors never include the bot-token URL |
 | `slack.py` | Webhook posting | Retries 429/5xx/network errors; 4xx fails fast with Slack's error text |
 | `main.py` | Orchestration | Each topic runs in isolation; history is saved only after a successful post |
 
@@ -92,6 +93,8 @@ reject follow-up calls.
 | Agent errors or never publishes | Pipeline fallback for that topic |
 | Model output has no valid citations | Topic fails (nothing unverified is posted) |
 | Slack 429 / 5xx / network | 3 attempts with backoff |
+| Telegram 429 | Waits Telegram's `retry_after`, then retries |
+| One destination fails, others succeed | The others still get the digest; history is saved; the failure is reported and alerted |
 | Invalid config file | Reported with file, topic and fix; other users' configs still run; exit code 1 |
 | Config names a secret that isn't set | Warning; the digest is printed instead of posted |
 | Any unhandled error in a topic | ⚠️ alert to that topic's channel; other topics still run; exit code 1 |

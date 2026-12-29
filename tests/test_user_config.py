@@ -4,6 +4,7 @@ import pytest
 import yaml
 
 from news_digest import config, user_config
+from news_digest.models import Destination
 from news_digest.user_config import ConfigError, parse_profile
 
 
@@ -92,24 +93,53 @@ class TestErrors:
             profile("topics: [{name: A, queries: [x]}, {name: Cricket, querys: [x]}]")
 
 
-class TestWebhooks:
-    def test_profile_and_topic_secrets(self):
+class TestDelivery:
+    def test_profile_and_topic_destinations(self):
         p = profile(
-            "slack_webhook: HOOK_ASHA\n"
-            "topics: [{name: A, queries: [x]}, {name: B, queries: [x], slack_webhook: HOOK_B}]"
+            """
+deliver:
+  - email: ASHA_EMAIL
+  - telegram: ASHA_TG
+topics:
+  - {name: A, queries: [x]}
+  - {name: B, queries: [x], deliver: [{slack: HOOK_B}]}
+"""
         )
         a, b = p.topics
-        assert p.secret_for(a) == "HOOK_ASHA" and p.secret_for(b) == "HOOK_B"
+        assert p.destinations_for(a) == [Destination("email", "ASHA_EMAIL"), Destination("telegram", "ASHA_TG")]
+        assert p.destinations_for(b) == [Destination("slack", "HOOK_B")]  # replaces the profile's
 
-    def test_no_secret_means_default_chain(self):
+    def test_slack_webhook_shorthand_combines_with_deliver(self):
+        p = profile("slack_webhook: HOOK\ndeliver: {email: MAIL}\ntopics: [{name: A, queries: [x]}]")
+        assert p.destinations == [Destination("slack", "HOOK"), Destination("email", "MAIL")]
+
+    def test_no_destinations_means_default_chain(self):
         p = profile("topics: [{name: A, queries: [x]}]")
-        assert p.secret_for(p.topics[0]) is None
+        assert p.destinations_for(p.topics[0]) == []
 
-    def test_rejects_pasted_urls_and_bad_names(self):
+    @pytest.mark.parametrize(
+        "deliver, message",
+        [
+            ("- email: asha@example.com", "looks like an email address"),
+            ("- telegram: '123456789'", "looks like a chat id"),
+            ("- telegram: -100123", "looks like a chat id"),
+            ("- slack: https://hooks.slack.com/services/T/B/x", "looks like a URL"),
+            ("- whatsapp: X", "unknown key 'whatsapp'"),
+            ("- emial: X", "Did you mean 'email'"),
+            ("- {email: A, slack: B}", "each 'deliver' entry must be one of"),
+            ("[]", "'deliver' must be a list"),
+            ("- email: my mail", "not a valid secret name"),
+        ],
+    )
+    def test_rejects_raw_addresses_and_bad_entries(self, deliver, message):
+        text = f"deliver:\n  {deliver}\ntopics: [{{name: A, queries: [x]}}]" if deliver.startswith("-") \
+            else f"deliver: {deliver}\ntopics: [{{name: A, queries: [x]}}]"
+        with pytest.raises(ConfigError, match=message):
+            profile(text)
+
+    def test_rejects_pasted_slack_url_in_shorthand(self):
         with pytest.raises(ConfigError, match="looks like a URL"):
             profile("slack_webhook: https://hooks.slack.com/services/T/B/x\ntopics: [{name: A, queries: [x]}]")
-        with pytest.raises(ConfigError, match="not a valid secret name"):
-            profile("slack_webhook: my hook\ntopics: [{name: A, queries: [x]}]")
 
     def test_resolve_secret_from_env_then_digest_secrets(self, monkeypatch):
         monkeypatch.delenv("HOOK_X", raising=False)

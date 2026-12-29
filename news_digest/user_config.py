@@ -2,7 +2,9 @@
 
 A minimal config:
 
-    slack_webhook: SLACK_WEBHOOK_URL_ASHA   # name of a secret, never the URL itself
+    deliver:                                 # names of secrets, never raw addresses
+      - email: PRADIP_EMAIL
+      - telegram: PRADIP_TELEGRAM_CHAT_ID
     topics:
       - preset: mpsc                         # a built-in topic
       - name: Cricket                        # a custom topic
@@ -22,12 +24,14 @@ import yaml
 
 from . import config
 from .config import Topic
+from .models import Destination
 
-PROFILE_KEYS = {"name", "slack_webhook", "topics"}
+PROFILE_KEYS = {"name", "slack_webhook", "deliver", "topics"}
 TOPIC_KEYS = {
     "preset", "name", "slug", "focus", "queries", "region", "language",
-    "outlet_feeds", "preferred_sources", "hn_keywords", "slack_webhook",
+    "outlet_feeds", "preferred_sources", "hn_keywords", "slack_webhook", "deliver",
 }
+DELIVERY_KINDS = ("slack", "email", "telegram")
 SECRET_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 
@@ -39,14 +43,16 @@ class ConfigError(ValueError):
 class Profile:
     """One user's digests, loaded from one config file."""
 
-    key: str  # file stem, e.g. "asha"; "default" keeps the original history layout
+    key: str  # file stem, e.g. "pradip"; "default" keeps the original history layout
     name: str  # display name
     topics: list[Topic]
-    webhook_secret: str | None = None  # profile-wide secret name
-    topic_webhooks: dict[str, str] = field(default_factory=dict)  # slug -> secret name
+    destinations: list[Destination] = field(default_factory=list)  # profile-wide
+    topic_destinations: dict[str, list[Destination]] = field(default_factory=dict)  # per slug
 
-    def secret_for(self, topic: Topic) -> str | None:
-        return self.topic_webhooks.get(topic.slug) or self.webhook_secret
+    def destinations_for(self, topic: Topic) -> list[Destination]:
+        """A topic's own destinations replace the profile's. Empty means the default
+        Slack chain (SLACK_WEBHOOK_URL_<SLUG>, then SLACK_WEBHOOK_URL)."""
+        return self.topic_destinations.get(topic.slug) or self.destinations
 
 
 def slugify(name: str) -> str:
@@ -67,23 +73,57 @@ def string_list(where: str, key: str, value) -> list[str]:
     return [v.strip() for v in value]
 
 
-def secret_name(where: str, value) -> str:
+SECRET_EXAMPLES = {"slack": "SLACK_WEBHOOK_URL_PRADIP", "email": "PRADIP_EMAIL", "telegram": "PRADIP_TELEGRAM_CHAT_ID"}
+
+
+def secret_name(where: str, value, kind: str = "slack") -> str:
+    example = SECRET_EXAMPLES[kind]
+    if isinstance(value, int) and not isinstance(value, bool):  # unquoted YAML number, e.g. a chat id
+        value = str(value)
     if not isinstance(value, str) or not value.strip():
-        raise ConfigError(f"{where}: 'slack_webhook' must be the name of a secret.")
+        raise ConfigError(f"{where}: '{kind}' must be the name of a secret, e.g. {example}.")
     value = value.strip()
-    if value.startswith("http"):
+    raw = (
+        value.startswith("http") and "a URL"
+        or "@" in value and "an email address"
+        or value.lstrip("-").isdigit() and "a chat id"
+    )
+    if raw:
         raise ConfigError(
-            f"{where}: 'slack_webhook' looks like a URL. Never put the webhook URL in a config "
-            "file (it is a password). Store it as a secret, e.g. SLACK_WEBHOOK_URL_ASHA, and "
-            "put that name here."
+            f"{where}: '{kind}' looks like {raw}. This repo is public, so never put addresses "
+            f"in a config file. Store it as a secret, e.g. {example}, and put that name here."
         )
     if not SECRET_NAME.match(value):
         raise ConfigError(f"{where}: '{value}' is not a valid secret name (letters, digits, _).")
     return value
 
 
-def parse_topic(raw, where: str) -> tuple[Topic, str | None]:
-    """Builds a Topic from one YAML entry. Returns (topic, topic-level secret name)."""
+def parse_destinations(where: str, raw: dict) -> list[Destination]:
+    """Reads 'deliver' (a list of {kind: SECRET}) plus the 'slack_webhook' shorthand."""
+    out = []
+    if "slack_webhook" in raw:
+        out.append(Destination("slack", secret_name(where, raw["slack_webhook"], "slack")))
+    if "deliver" in raw:
+        items = raw["deliver"]
+        if isinstance(items, dict):
+            items = [items]
+        if not isinstance(items, list) or not items:
+            raise ConfigError(f"{where}: 'deliver' must be a list like '- email: PRADIP_EMAIL'.")
+        for item in items:
+            if not isinstance(item, dict) or len(item) != 1:
+                raise ConfigError(
+                    f"{where}: each 'deliver' entry must be one of "
+                    f"{', '.join(f'{k}: SECRET_NAME' for k in DELIVERY_KINDS)}."
+                )
+            [(kind, value)] = item.items()
+            if kind not in DELIVERY_KINDS:
+                raise unknown_key_error(f"{where}: deliver", str(kind), set(DELIVERY_KINDS))
+            out.append(Destination(kind, secret_name(where, value, kind)))
+    return list(dict.fromkeys(out))
+
+
+def parse_topic(raw, where: str) -> tuple[Topic, list[Destination]]:
+    """Builds a Topic from one YAML entry. Returns (topic, topic-level destinations)."""
     if isinstance(raw, str):  # "- crypto" is shorthand for "- preset: crypto"
         raw = {"preset": raw}
     if not isinstance(raw, dict):
@@ -163,8 +203,7 @@ def parse_topic(raw, where: str) -> tuple[Topic, str | None]:
     if not topic.queries and not topic.outlet_feeds:
         raise ConfigError(f"{where}: add 'queries' (search words) or 'outlet_feeds' so the agent has news to read.")
 
-    secret = secret_name(where, raw["slack_webhook"]) if "slack_webhook" in raw else None
-    return topic, secret
+    return topic, parse_destinations(where, raw)
 
 
 def parse_profile(data, key: str, source: str = "") -> Profile:
@@ -178,19 +217,21 @@ def parse_profile(data, key: str, source: str = "") -> Profile:
     if not isinstance(raw_topics, list) or not raw_topics:
         raise ConfigError(f"{source}: 'topics' must be a non-empty list.")
 
-    topics, topic_webhooks = [], {}
+    topics, topic_destinations = [], {}
     for n, raw in enumerate(raw_topics, 1):
         label = raw.get("name") or raw.get("preset") if isinstance(raw, dict) else raw
-        topic, secret = parse_topic(raw, f"{source}: topic {n}" + (f" ({label})" if label else ""))
+        topic, dests = parse_topic(raw, f"{source}: topic {n}" + (f" ({label})" if label else ""))
         if any(t.slug == topic.slug for t in topics):
             raise ConfigError(f"{source}: two topics share the id '{topic.slug}'. Give one a different 'slug'.")
         topics.append(topic)
-        if secret:
-            topic_webhooks[topic.slug] = secret
+        if dests:
+            topic_destinations[topic.slug] = dests
 
-    webhook = secret_name(source, data["slack_webhook"]) if "slack_webhook" in data else None
     name = data.get("name") if isinstance(data.get("name"), str) else key
-    return Profile(key=key, name=name, topics=topics, webhook_secret=webhook, topic_webhooks=topic_webhooks)
+    return Profile(
+        key=key, name=name, topics=topics,
+        destinations=parse_destinations(source, data), topic_destinations=topic_destinations,
+    )
 
 
 def load_file(path: Path) -> Profile:

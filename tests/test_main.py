@@ -92,7 +92,7 @@ def test_main_runs_all_topics_and_continues_after_a_failure(setup, monkeypatch, 
         main.main([])
     assert e.value.code == 1
     texts = [t for _, t in setup["posts"]]
-    assert texts[0].startswith(":warning: Daily digest *Other* failed: RuntimeError: feeds down")
+    assert texts[0].startswith("⚠️ Daily digest 'Other' failed: RuntimeError: feeds down")
     assert texts[1].startswith("*Daily Digest: Test topic*")
     assert history_file(good).exists() and not history_file(bad).exists()
 
@@ -101,7 +101,7 @@ def test_main_runs_only_requested_topics(setup, monkeypatch, make_topic):
     monkeypatch.setattr(config, "TOPICS", [make_topic(slug="test"), make_topic(slug="other")])
     monkeypatch.setattr(config, "MODE", "agent")
     ran = []
-    monkeypatch.setattr(main, "run", lambda topic, url, mode, history_file: ran.append((topic.slug, mode)))
+    monkeypatch.setattr(main, "run", lambda topic, mode, history_file, targets: ran.append((topic.slug, mode)))
     main.main(["other"])
     main.main(["--pipeline", "other"])
     assert ran == [("other", "agent"), ("other", "pipeline")]
@@ -199,7 +199,7 @@ def test_config_flag_uses_only_that_file(setup, monkeypatch, tmp_path):
     write_config(config.CONFIG_DIR, "default.yaml", "topics: [{name: Skipped, queries: [x]}]\n")
     other = write_config(tmp_path, "mine.yaml", "topics: [{name: Mine, queries: [x]}]\n")
     ran = []
-    monkeypatch.setattr(main, "run", lambda topic, url, mode, history_file: ran.append(topic.slug))
+    monkeypatch.setattr(main, "run", lambda topic, mode, history_file, targets: ran.append(topic.slug))
     main.main(["--config", str(other)])
     assert ran == ["mine"]
 

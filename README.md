@@ -2,7 +2,7 @@
 
 # 📰 Daily News Digest Agent
 
-**An autonomous AI research agent that reads the news every morning, decides what matters, checks its sources, and briefs you in Slack.**
+**An autonomous AI research agent that reads the news every morning, decides what matters, checks its sources, and briefs you by email, Telegram or Slack.**
 
 AI · Crypto · Indian markets · Global finance · MPSC exams, or any topic each user configures in YAML
 
@@ -10,7 +10,7 @@ AI · Crypto · Indian markets · Global finance · MPSC exams, or any topic eac
 [![Daily digest](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/daily-digest.yml/badge.svg)](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/daily-digest.yml)
 ![Python](https://img.shields.io/badge/python-3.15-3776AB?logo=python&logoColor=white)
 ![Gemini](https://img.shields.io/badge/LLM-Gemini-8E75B2?logo=googlegemini&logoColor=white)
-![Slack](https://img.shields.io/badge/output-Slack-4A154B?logo=slack&logoColor=white)
+![Delivery](https://img.shields.io/badge/delivers_to-Email_·_Telegram_·_Slack-26A5E4?logo=telegram&logoColor=white)
 ![Agent](https://img.shields.io/badge/agent-tool--calling-FF6F00)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -22,8 +22,8 @@ Every day the agent scans hundreds of articles from trusted outlets, Google News
 and Marathi editions) and Hacker News, and filters out noise and repeats. Then **Gemini
 works as a research agent**: it decides which stories matter, **reads articles and searches
 for better sources using tools**, and publishes the top 5 per topic. Every bullet must
-**cite a real article**, or the agent is told to fix it. The digest lands in Slack. No human
-in the loop.
+**cite a real article**, or the agent is told to fix it. The digest lands in each user's
+inbox, Telegram or Slack. No human in the loop.
 
 ### 📊 One real run (26 Dec 2026)
 
@@ -40,7 +40,7 @@ in the loop.
 | **Plans within a budget** | It gets at most 3 searches, 6 reads and 8 steps, and decides where to spend them |
 | **Self-corrects** | An invalid submission comes back as an error, and the agent fixes it and republishes |
 | **Has memory** | A 7-day history per topic means it never repeats a story |
-| **Acts autonomously** | Runs on a schedule, posts to Slack, alerts on failure. No human in the loop |
+| **Acts autonomously** | Runs on a schedule, delivers by email, Telegram or Slack, alerts on failure. No human in the loop |
 
 ## ✨ What you get
 
@@ -165,7 +165,7 @@ agent loop and use one call per topic (fewer Gemini requests).
 - **No repeats.** A rolling 7-day memory per topic means each digest is genuinely new.
 - **Self-healing.** Gemini calls retry with backoff and fall back to another model on quota or retirement errors; Slack posts retry on rate limits and outages; failing feeds are skipped.
 - **Fails loudly.** If a topic can't be produced, a ⚠️ alert is posted to Slack and the scheduled job is marked failed. Other topics still run.
-- **Tested.** 106 offline tests, including a scripted fake Gemini client that exercises the agent loop. They cover tool calls, self-correction, budgets, model fallback, user configs and their error messages, parsing, ranking, history and retries, and they run on every push.
+- **Tested.** 137 offline tests, including a scripted fake Gemini client that exercises the agent loop. They cover tool calls, self-correction, budgets, model fallback, user configs and their error messages, email and Telegram delivery, parsing, ranking, history and retries, and they run on every push.
 
 ## 🗂️ Topics
 
@@ -183,13 +183,15 @@ Every topic also searches Google News. These five are built in; anyone can use t
 ## 🧑‍💻 Your own topics, per user
 
 Each user writes one YAML file in `configs/`. No Python needed: a topic only needs a
-`name` and some search words. The agent researches and posts each user's digests to that
-user's own Slack channel.
+`name` and some search words. The agent researches each user's topics and delivers them
+wherever that user wants: email, Telegram or Slack.
 
 ```yaml
-# configs/asha.yaml
-name: Asha's digests
-slack_webhook: SLACK_WEBHOOK_URL_ASHA   # the NAME of a secret, never the URL itself
+# configs/pradip.yaml
+name: Pradip's digests
+deliver:                               # names of secrets, never raw addresses
+  - email: PRADIP_EMAIL
+  - telegram: PRADIP_TELEGRAM_CHAT_ID
 
 topics:
   - preset: mpsc                         # a built-in topic, as is
@@ -217,23 +219,48 @@ topics:
 | `language` | | Write this digest in another language, e.g. `Hindi`, `Marathi` |
 | `preferred_sources` | | Outlets to rank first |
 | `outlet_feeds` | | `Outlet: RSS URL` pairs, for direct links and summaries |
-| `slack_webhook` | | Secret name for this topic's channel (overrides the file-level one) |
+| `deliver` | | Where to send it: a list of `email:` / `telegram:` / `slack:` secret names. At file level for all topics, or per topic to override |
 | `slug` | | Short id for the command line and history; made from the name if left out |
 
 Check a config before committing it:
 
 ```bash
-python digest_agent.py --check -c configs/asha.yaml      # validate; no network
-python digest_agent.py --dry-run -c configs/asha.yaml    # see what news each topic finds
+python digest_agent.py --check -c configs/pradip.yaml      # validate; no network
+python digest_agent.py --dry-run -c configs/pradip.yaml    # see what news each topic finds
 ```
 
-Mistakes get specific messages, e.g. `configs/asha.yaml: topic 3 (Cricket): unknown key
+Mistakes get specific messages, e.g. `configs/pradip.yaml: topic 3 (Cricket): unknown key
 'querys'. Did you mean 'queries'?`. A broken file never stops other users' digests.
-The fully commented example is in [`configs/examples/asha.yaml`](configs/examples/asha.yaml).
+The fully commented example is in [`configs/examples/pradip.yaml`](configs/examples/pradip.yaml).
 
-**Add a user on GitHub:** commit `configs/<name>.yaml`, then add the Slack webhook as a repo
-secret with the name the file uses. The workflow reads every config and secret
-automatically.
+**Add a user on GitHub:** commit `configs/<name>.yaml`, then add the secrets its `deliver`
+list names. The workflow reads every config and secret automatically.
+
+## 📬 Delivery: email, Telegram or Slack
+
+| Channel | Best for | Secret the config names holds | One-time sender setup (repo secrets) |
+|---|---|---|---|
+| ✉️ **Email** | Everyone | One or more addresses, comma-separated | `SMTP_USER`, `SMTP_PASSWORD`; optional `SMTP_HOST`, `SMTP_PORT`, `EMAIL_FROM` |
+| ✈️ **Telegram** | Phone alerts; popular with exam aspirants | The user's chat id | `TELEGRAM_BOT_TOKEN` |
+| 💬 **Slack** | Teams | An incoming-webhook URL | — |
+
+- **Email** goes out as a formatted HTML email with a plain-text copy. Recipients are in Bcc,
+  so they never see each other's addresses. With Gmail, turn on 2-step verification and
+  create an [app password](https://myaccount.google.com/apppasswords) for `SMTP_PASSWORD`
+  (defaults: `smtp.gmail.com`, port 465). Any SMTP provider works, e.g. Brevo
+  (`smtp-relay.brevo.com`, port 587).
+- **Telegram:** create a bot with [@BotFather](https://t.me/BotFather) and save its token
+  as `TELEGRAM_BOT_TOKEN`. Each user opens the bot and presses **Start**; then
+  `python digest_agent.py --telegram-chat-ids` shows their chat id. A group or channel
+  works too, once the bot has been added to it. Long digests are split at story boundaries.
+- **Privacy:** configs only *name* secrets. A raw email address, chat id or webhook URL
+  in a config is rejected, because the repo is public.
+- **Check it works:** `python digest_agent.py --send-test -c configs/<name>.yaml` sends a
+  test message to every destination and reports any missing secret.
+- If one destination fails, the others still get the digest, and the failure is reported.
+
+WhatsApp isn't supported: the official API needs a Meta Business account, pre-approved
+message templates and per-message fees, and unofficial tools break WhatsApp's terms.
 
 ## 🚀 Quickstart
 
@@ -249,8 +276,9 @@ python3 digest_agent.py -c configs/me.yaml # only your config
 python3 digest_agent.py --pipeline         # one Gemini call per topic, no research loop
 python3 digest_agent.py --list-presets     # the built-in topics
 
-export SLACK_WEBHOOK_URL=...               # post to Slack instead of printing
-export SLACK_WEBHOOK_URL_ASHA=...          # any secret a config names
+export SLACK_WEBHOOK_URL=...               # deliver instead of printing
+export PRADIP_EMAIL=... SMTP_USER=... SMTP_PASSWORD=...   # any secret a config names
+python3 digest_agent.py --send-test        # test every destination
 ```
 
 ## ⏰ Run it every day (GitHub Actions)
@@ -258,7 +286,8 @@ export SLACK_WEBHOOK_URL_ASHA=...          # any secret a config names
 The included workflow runs all topics daily at 03:00 UTC, with no server needed.
 
 1. Add repo secrets under **Settings → Secrets and variables → Actions**:
-   `GEMINI_API_KEY`, `SLACK_WEBHOOK_URL`, and any webhook secret a config in `configs/` names.
+   `GEMINI_API_KEY`, the sender settings for the channels you use (see Delivery), and every
+   secret the configs in `configs/` name.
 2. Push. Trigger a first run from **Actions → Daily news digest → Run workflow**.
 3. Change the time with the `cron` line in `.github/workflows/daily-digest.yml`.
 
@@ -270,7 +299,7 @@ Posted-story memory persists between runs in the Actions cache.
 |---|---|
 | LLM and agent | Google Gemini (`google-genai`), manual function calling, model fallback |
 | Data sources | RSS/Atom via `feedparser`, Google News RSS (multi-region, multilingual), Hacker News Firebase API |
-| Delivery | Slack Incoming Webhooks |
+| Delivery | SMTP email (`smtplib`, HTML + text), Telegram Bot API, Slack Incoming Webhooks |
 | Scheduling and CI | GitHub Actions (cron, Actions cache for memory), pytest on every push |
 | Runtime | Python 3.15, `requests`, `truststore` |
 
@@ -280,14 +309,15 @@ Posted-story memory persists between runs in the Actions cache.
 digest_agent.py            entry point:  python digest_agent.py --help
 configs/
 ├── default.yaml           the owner's digests (the five built-in topics)
-└── examples/asha.yaml     a commented per-user example (never run)
+└── examples/pradip.yaml     a commented per-user example (never run)
 news_digest/
 ├── config.py              built-in topics (presets), models, limits
 ├── user_config.py         load and validate per-user YAML configs
 ├── sources.py             perceive + filter: feeds, Google News, Hacker News, ranking
 ├── agent.py               reason: tool-calling research loop (search, read, publish)
 ├── summarize.py           verify + pipeline fallback: prompt, citation checks, links
-├── slack.py               act: webhook posting with retries
+├── delivery.py            act: email, Telegram and Slack delivery, test messages
+├── slack.py               Slack webhook posting with retries
 ├── history.py             remember: 7-day posted-story memory
 ├── models.py              Article dataclass
 └── main.py                orchestration, per-topic isolation, failure alerts
@@ -305,6 +335,7 @@ tests/                     offline tests, no network or API key:  python -m pyte
 - [x] Tool-calling research agent: Gemini decides what to search and read before publishing
 - [ ] Slack Block Kit layout with header, dividers and article counts
 - [ ] Weekly "top stories" roll-up per topic
-- [ ] Email and Telegram delivery
+- [x] Email and Telegram delivery
+- [ ] WhatsApp via the official Business API (templates and per-message fees)
 - [ ] Digest language per topic (e.g. Marathi or Hindi output)
 - [ ] Per-topic schedules (e.g. Indian markets before market open)

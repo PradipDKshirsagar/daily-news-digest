@@ -1,15 +1,22 @@
 # Example: one user's digests. Copy this file to configs/<your-name>.yaml and edit it.
 # Files in configs/examples/ are never run; only top-level files in configs/ are.
 #
-# Check your file without fetching anything:   python digest_agent.py --check -c configs/asha.yaml
-# See what news each topic would get:           python digest_agent.py --dry-run -c configs/asha.yaml
+# Check your file without fetching anything:   python digest_agent.py --check -c configs/pradip.yaml
+# See what news each topic would get:           python digest_agent.py --dry-run -c configs/pradip.yaml
 
-name: Asha's digests # optional, shown in logs
+name: Pradip's digests # optional, shown in logs
 
-# Where to post: the NAME of a secret that holds your Slack webhook URL, never the URL itself
-# (this repo is public). Add it on GitHub under Settings → Secrets and variables → Actions.
-# Without the secret, the digest is printed instead of posted.
-slack_webhook: SLACK_WEBHOOK_URL_ASHA
+# Where to send the digests: one or more of email, telegram, slack. Each value is the NAME
+# of a secret holding the address, never the address itself (this repo is public). Add the
+# secrets on GitHub under Settings → Secrets and variables → Actions.
+#   email:    the secret holds one or more addresses, comma-separated
+#   telegram: the secret holds your chat id (open the bot, press Start, then run
+#             python digest_agent.py --telegram-chat-ids to see it)
+#   slack:    the secret holds a Slack incoming-webhook URL
+# Send a test message to all of them:  python digest_agent.py --send-test -c configs/pradip.yaml
+deliver:
+  - email: PRADIP_EMAIL
+  - telegram: PRADIP_TELEGRAM_CHAT_ID
 
 topics:
   # 1) Reuse a built-in topic. List them with: python digest_agent.py --list-presets
@@ -39,5 +46,7 @@ topics:
     # Optional: an outlet's own RSS feed, for direct links and summaries
     outlet_feeds:
       ESPNcricinfo: https://www.espncricinfo.com/rss/content/story/feeds/0.xml
-    # Optional: send just this topic to a different channel
-    slack_webhook: SLACK_WEBHOOK_URL_ASHA_SPORTS
+    # Optional: send just this topic somewhere else (replaces the list above for this topic)
+    deliver:
+      - telegram: PRADIP_TELEGRAM_CHAT_ID
+      - slack: SLACK_WEBHOOK_URL_PRADIP_SPORTS
