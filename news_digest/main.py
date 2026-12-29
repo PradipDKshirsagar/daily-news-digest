@@ -154,8 +154,6 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--list-presets", action="store_true", help="list the built-in topics")
     parser.add_argument("--send-test", action="store_true",
                         help="send a short test message to every configured destination")
-    parser.add_argument("--telegram-chat-ids", action="store_true",
-                        help="list chats that messaged your bot (needs TELEGRAM_BOT_TOKEN)")
     return parser.parse_args(argv)
 
 
@@ -169,16 +167,6 @@ def main(argv: list[str] | None = None) -> None:
     if args.list_presets:
         for t in config.TOPICS:
             print(f"{t.slug:8} {t.name}  (region {t.region})")
-        return
-    if args.telegram_chat_ids:
-        import truststore
-
-        truststore.inject_into_ssl()
-        chats = delivery.telegram_chat_ids()
-        if not chats:
-            print("No chats yet. Open your bot in Telegram, press Start (or send any message), then rerun.")
-        for chat_id, name in chats:
-            print(f"{chat_id}\t{name}")
         return
 
     profiles, errors = load_profiles(args.config)

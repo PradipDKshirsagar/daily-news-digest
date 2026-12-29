@@ -158,8 +158,7 @@ def parse_bullets(digest: str) -> list[tuple[str, str, list[int]]]:
 
 
 def render_html_items(digest: str, articles: list[Article]) -> list[str]:
-    """One HTML fragment per story: <b>headline</b> — summary <a>Source</a>. Uses only tags
-    that both email clients and Telegram's HTML mode support."""
+    """One HTML fragment per story: <b>headline</b> — summary <a>Source</a>, for email."""
     out = []
     for headline, summary, ids in parse_bullets(digest):
         links = " · ".join(

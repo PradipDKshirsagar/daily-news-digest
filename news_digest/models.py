@@ -13,8 +13,8 @@ class Article:
 
 @dataclass(frozen=True)
 class Destination:
-    """Where to deliver a digest: kind (slack, email, telegram) and the name of the secret
-    holding the webhook URL, email address(es) or Telegram chat id."""
+    """Where to deliver a digest: kind (slack or email) and the name of the secret holding
+    the webhook URL or email address(es)."""
 
     kind: str
     secret: str

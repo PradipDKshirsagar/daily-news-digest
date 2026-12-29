@@ -99,14 +99,14 @@ class TestDelivery:
             """
 deliver:
   - email: ASHA_EMAIL
-  - telegram: ASHA_TG
+  - slack: ASHA_HOOK
 topics:
   - {name: A, queries: [x]}
   - {name: B, queries: [x], deliver: [{slack: HOOK_B}]}
 """
         )
         a, b = p.topics
-        assert p.destinations_for(a) == [Destination("email", "ASHA_EMAIL"), Destination("telegram", "ASHA_TG")]
+        assert p.destinations_for(a) == [Destination("email", "ASHA_EMAIL"), Destination("slack", "ASHA_HOOK")]
         assert p.destinations_for(b) == [Destination("slack", "HOOK_B")]  # replaces the profile's
 
     def test_slack_webhook_shorthand_combines_with_deliver(self):
@@ -121,8 +121,7 @@ topics:
         "deliver, message",
         [
             ("- email: asha@example.com", "looks like an email address"),
-            ("- telegram: '123456789'", "looks like a chat id"),
-            ("- telegram: -100123", "looks like a chat id"),
+            ("- telegram: X", "unknown key 'telegram'"),
             ("- slack: https://hooks.slack.com/services/T/B/x", "looks like a URL"),
             ("- whatsapp: X", "unknown key 'whatsapp'"),
             ("- emial: X", "Did you mean 'email'"),

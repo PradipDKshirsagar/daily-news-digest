@@ -6,17 +6,14 @@
 
 name: Pradip's digests # optional, shown in logs
 
-# Where to send the digests: one or more of email, telegram, slack. Each value is the NAME
-# of a secret holding the address, never the address itself (this repo is public). Add the
-# secrets on GitHub under Settings → Secrets and variables → Actions.
-#   email:    the secret holds one or more addresses, comma-separated
-#   telegram: the secret holds your chat id (open the bot, press Start, then run
-#             python digest_agent.py --telegram-chat-ids to see it)
-#   slack:    the secret holds a Slack incoming-webhook URL
+# Where to send the digests: email, slack, or both. Each value is the NAME of a secret
+# holding the address, never the address itself (this repo is public). Add the secrets on
+# GitHub under Settings → Secrets and variables → Actions.
+#   email: the secret holds one or more addresses, comma-separated
+#   slack: the secret holds a Slack incoming-webhook URL
 # Send a test message to all of them:  python digest_agent.py --send-test -c configs/pradip.yaml
 deliver:
   - email: PRADIP_EMAIL
-  - telegram: PRADIP_TELEGRAM_CHAT_ID
 
 topics:
   # 1) Reuse a built-in topic. List them with: python digest_agent.py --list-presets
@@ -48,5 +45,5 @@ topics:
       ESPNcricinfo: https://www.espncricinfo.com/rss/content/story/feeds/0.xml
     # Optional: send just this topic somewhere else (replaces the list above for this topic)
     deliver:
-      - telegram: PRADIP_TELEGRAM_CHAT_ID
+      - email: PRADIP_EMAIL
       - slack: SLACK_WEBHOOK_URL_PRADIP_SPORTS

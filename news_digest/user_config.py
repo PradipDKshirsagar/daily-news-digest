@@ -4,7 +4,6 @@ A minimal config:
 
     deliver:                                 # names of secrets, never raw addresses
       - email: PRADIP_EMAIL
-      - telegram: PRADIP_TELEGRAM_CHAT_ID
     topics:
       - preset: mpsc                         # a built-in topic
       - name: Cricket                        # a custom topic
@@ -31,7 +30,7 @@ TOPIC_KEYS = {
     "preset", "name", "slug", "focus", "queries", "region", "language",
     "outlet_feeds", "preferred_sources", "hn_keywords", "slack_webhook", "deliver",
 }
-DELIVERY_KINDS = ("slack", "email", "telegram")
+DELIVERY_KINDS = ("slack", "email")
 SECRET_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 
@@ -73,20 +72,17 @@ def string_list(where: str, key: str, value) -> list[str]:
     return [v.strip() for v in value]
 
 
-SECRET_EXAMPLES = {"slack": "SLACK_WEBHOOK_URL_PRADIP", "email": "PRADIP_EMAIL", "telegram": "PRADIP_TELEGRAM_CHAT_ID"}
+SECRET_EXAMPLES = {"slack": "SLACK_WEBHOOK_URL_PRADIP", "email": "PRADIP_EMAIL"}
 
 
 def secret_name(where: str, value, kind: str = "slack") -> str:
     example = SECRET_EXAMPLES[kind]
-    if isinstance(value, int) and not isinstance(value, bool):  # unquoted YAML number, e.g. a chat id
-        value = str(value)
     if not isinstance(value, str) or not value.strip():
         raise ConfigError(f"{where}: '{kind}' must be the name of a secret, e.g. {example}.")
     value = value.strip()
     raw = (
         value.startswith("http") and "a URL"
         or "@" in value and "an email address"
-        or value.lstrip("-").isdigit() and "a chat id"
     )
     if raw:
         raise ConfigError(

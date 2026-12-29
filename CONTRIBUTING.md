@@ -43,11 +43,10 @@ Topics live in YAML, one file per user in `configs/` (see the commented
    - If promotional sites appear, add them to `BLOCKED_SOURCES` in `news_digest/config.py`.
 3. **Validate:** `python digest_agent.py --check` (no network). Errors name the file, the topic
    and the problem, and suggest the right key for typos.
-4. **Delivery.** Add a `deliver:` list of `email:`, `telegram:` or `slack:` entries, each the
-   *name* of a secret (never the address itself), and add those secrets on GitHub. Without
-   it, topics post to `SLACK_WEBHOOK_URL`. Check with `python digest_agent.py --send-test -c
-   configs/<your-name>.yaml`. For Telegram, open the bot, press Start, then run
-   `python digest_agent.py --telegram-chat-ids` to find your chat id.
+4. **Delivery.** Add a `deliver:` list of `email:` or `slack:` entries, each the *name* of a
+   secret (never the address itself), and add those secrets on GitHub. Without it, topics
+   post to `SLACK_WEBHOOK_URL`. Check with `python digest_agent.py --send-test -c
+   configs/<your-name>.yaml`.
 5. **Commit** the YAML file. The next scheduled run picks it up.
 
 **Changing a built-in topic** (one that every user can `preset`) is a code change in

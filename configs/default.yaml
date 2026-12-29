@@ -2,8 +2,8 @@
 # digests and runs on each scheduled run. See configs/examples/ to write your own.
 #
 # No 'deliver' list here, so each topic posts to Slack: the SLACK_WEBHOOK_URL_<ID> secret if
-# it exists (e.g. SLACK_WEBHOOK_URL_CRYPTO), otherwise SLACK_WEBHOOK_URL. To also get email or
-# Telegram, add for example:
+# it exists (e.g. SLACK_WEBHOOK_URL_CRYPTO), otherwise SLACK_WEBHOOK_URL. To also get email,
+# add for example:
 #   deliver:
 #     - slack: SLACK_WEBHOOK_URL
 #     - email: OWNER_EMAIL
