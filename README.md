@@ -4,7 +4,7 @@
 
 **An autonomous AI research agent that reads the news every morning, decides what matters, checks its sources, and briefs you by email or Slack.**
 
-India news · Economy · Tech · Sports · Education & jobs out of the box, plus AI, crypto, markets and MPSC presets, or any topic each user configures in YAML
+India news · Economy & business · Technology · Sports · Education & jobs, or any topic each user configures in YAML
 
 [![Tests](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/tests.yml/badge.svg)](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/tests.yml)
 [![Daily digest](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/daily-digest.yml/badge.svg)](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/daily-digest.yml)
@@ -18,24 +18,24 @@ India news · Economy · Tech · Sports · Education & jobs out of the box, plus
 
 ---
 
-Every day the agent scans hundreds of articles from trusted outlets, Google News (English
-and Marathi editions) and Hacker News, and filters out noise and repeats. Then **Gemini
+Every day the agent scans hundreds of articles from trusted Indian outlets and Google News
+India, and filters out noise and repeats. Then **Gemini
 works as a research agent**: it decides which stories matter, **reads articles and searches
 for better sources using tools**, and publishes the top 5 per topic. Every bullet must
 **cite a real article**, or the agent is told to fix it. The digest lands in each user's
 inbox or Slack. No human in the loop.
 
-### 📊 One real run (26 Dec 2026, the five built-in presets)
+### 📊 One real run (29 Dec 2026, the five topics in `configs/default.yaml`)
 
 | Topics | Articles screened | Agent tool calls | Stories published | Fallbacks |
 |:---:|:---:|:---:|:---:|:---:|
-| 5 | 255 | 15 (11 searches, 4 reads) | 18 | 0 |
+| 5 | 300 | 14 (4 searches, 10 reads) | 24 | 0 |
 
 ## 🤖 Why it's an agent, not just a prompt
 
 | Agent trait | How this project does it |
 |---|---|
-| **Goal-driven** | Each topic has a *focus* written as an editor's brief, e.g. "results and cut-offs; skip coaching ads" |
+| **Goal-driven** | Each topic has a *focus* written as an editor's brief, e.g. "UPSC, NEET and board exam results; skip coaching ads" |
 | **Uses tools** | Gemini calls `search_news`, `read_article` and `publish_digest`, and chooses which to use and when |
 | **Plans within a budget** | It gets at most 3 searches, 6 reads and 8 steps, and decides where to spend them |
 | **Self-corrects** | An invalid submission comes back as an error, and the agent fixes it and republishes |
@@ -44,18 +44,18 @@ inbox or Slack. No human in the loop.
 
 ## ✨ What you get
 
-> 📰 **Daily Digest: AI agents and open-source LLMs** · Sat 26 Dec 2026
+> 📰 **Daily Digest: Indian economy & business** · Tue 29 Dec 2026
 >
-> • **GLM 5.4 Open Weights Released** — A new open-weight model gives developers another
-> high-quality option for self-hosted LLM applications. [App Developer Magazine](#)
+> • **India's FY27 GDP growth seen at 7.3%** — Industrial growth is expected to stay weak in
+> the coming months. [Hindu BusinessLine](#)
 >
-> • **Rogue Tool Edits Open-Weight Models** — An open-source tool lets developers modify
-> refusal behaviour in open-weight LLMs by rotating MLP neurons. [Hacker News](#)
+> • **Complaints to RBI Ombudsman up 24%** — Credit cards and loans drove most of the rise
+> in complaints. [Economic Times](#)
 >
-> • **Tencent Releases Hy4.1 Flash** — Tencent's office-focused open-weight model claims
-> near-DeepSeek performance at a much lower cost. [Crypto Briefing](#)
+> • **Credit card spends slip 10% in November** — Spending fell to ₹2.19 trillion from the
+> previous month. [Business Standard](#)
 
-*Stories from the 26 Dec 2026 run. Each source name links to the article; a story backed by
+*Format example built from real 29 Dec 2026 headlines; the agent's own wording varies. Each source name links to the article; a story backed by
 several outlets lists them all (e.g. `Mint · The Hindu`). Slack link previews are off, so the
 digest stays compact. By email it arrives as the same list in a formatted HTML message.*
 
@@ -66,7 +66,7 @@ flowchart LR
     subgraph Perceive
         A1[Outlet RSS feeds]
         A2[Google News<br/>per region]
-        A3[Hacker News API]
+        A3[Hacker News API<br/>optional]
     end
     subgraph Filter
         B[Dedupe · drop repeats<br/>block spam · rank<br/>trusted outlets first]
@@ -89,7 +89,7 @@ flowchart LR
 
 | Stage | What happens | Code |
 |---|---|---|
-| **Perceive** | Pulls the last 36h from each topic's outlet feeds, Google News (region-aware, e.g. India) and Hacker News, plus page descriptions where available | `sources.py` |
+| **Perceive** | Pulls the last 36h from each topic's outlet feeds, Google News (region-aware, e.g. India) and optionally Hacker News, plus page descriptions where available | `sources.py` |
 | **Filter** | Dedupes by title and link, skips stories posted in the last 7 days, blocks promotional sites, caps any one outlet, ranks trusted outlets first | `sources.py`, `history.py` |
 | **Reason** | Gemini, as a tool-calling agent, gets numbered articles plus a topic-specific *focus*, reads and searches to check stories, and picks the ones that matter, citing each by id | `agent.py` |
 | **Verify** | Bullets that cite nothing, or cite an article that doesn't exist, are dropped; if nothing valid remains the run fails instead of posting | `summarize.py` |
@@ -116,7 +116,7 @@ sequenceDiagram
     loop up to 8 steps (3 searches, 6 reads)
         G->>T: read_article(#4)
         T-->>G: article text
-        G->>T: search_news("GLM 5.4 Reuters")
+        G->>T: search_news("RBI bad loans multi-decade low")
         T-->>G: new articles #61–#63
     end
     G->>T: publish_digest(bullets)
@@ -129,31 +129,31 @@ sequenceDiagram
 
 The final step forces a `publish_digest` call, so the loop always ends. If the agent fails
 (errors, quota, no valid output), the topic falls back to a single summarisation call.
-Each tool call is logged. From a real scheduled run (26 Dec 2026):
+Each tool call is logged. From a real scheduled run (29 Dec 2026):
 
 ```text
-[ai] 🤖 agent started with 60 articles
-[ai] 📖 read_article(#9 Hacker News: 'Show HN: Rogue – Edit open-weight language models ') → 2500 chars
-[ai] 📖 read_article(#4 Hacker News: 'Bash is the only tool a coding agent needs') → 2500 chars
-[ai] 🔎 search_news('Ant InclusionAI Ling 3.3 flash open source') → 4 new articles
-[ai] 🔎 search_news('Tencent Hy4.1 Flash open weight') → 10 new articles
-[ai] 📤 publish_digest → 4 stories
-[ai] ✅ done in 3 steps (2 searches, 2 reads)
+[economy] 🤖 agent started with 60 articles
+[economy] 📖 read_article(#45 Economic Times: "RBI's SACHET portal gets 8,936 complaints between ") → 2500 chars
+[economy] 🔎 search_news('RBI bad loans multi-decade low sensitive sector exposure') → 2 new articles
+[economy] 🔎 search_news('India industrial output growth November 2.8% mint economic times') → 1 new articles
+[economy] 🔎 search_news('RBI AI quantum risk cyber framework banks') → 10 new articles
+[economy] 📤 publish_digest → 5 stories
+[economy] ✅ done in 4 steps (3 searches, 2 reads)
 
-[india] 🤖 agent started with 60 articles
-[india] 📖 read_article(#40 Hindu BusinessLine: 'Vertis Infrastructure Trust files draft papers wit') → 2500 chars
-[india] 🔎 search_news('RBI digital payment rules UPI IMPS refund January 2027') → 9 new articles
-[india] 🔎 search_news('SEBI eases additional disclosure norms for Foreign Portfolio Investors') → 2 new articles
-[india] 📤 publish_digest → 4 stories
-[india] ✅ done in 4 steps (3 searches, 1 reads)
+[tech] 🤖 agent started with 60 articles
+[tech] 📖 read_article(#1 MediaNama: 'What could India’s AI regulation look like? Answer') → 2500 chars
+[tech] 📖 read_article(#2 YourStory: 'FarEye Technologies files IPO papers') → 2500 chars
+[tech] 📖 read_article(#12 Inc42: 'L&T Sets Sights On Gigawatt-Scale AI Facility With') → 2500 chars
+[tech] 📤 publish_digest → 4 stories
+[tech] ✅ done in 6 steps (0 searches, 5 reads)
 
-[global] 🤖 agent started with 60 articles
-[global] ⚠️ publish_digest rejected: Bullet 1 ('Revolut and Monzo Account for Quarter of') has no valid article ids or headline. …
-[global] 📤 publish_digest → 3 stories
-[global] ✅ done in 2 steps (0 searches, 0 reads)
+[sports] 🤖 agent started with 60 articles
+[sports] ⚠️ publish_digest rejected: Bullet 1 ('Pranav Venkatesh wins World Rapid Chess ') has no valid article ids or headline. …
+[sports] 📤 publish_digest → 5 stories
+[sports] ✅ done in 2 steps (0 searches, 0 reads)
 ```
 
-The `global` run shows self-correction: the first submission cited invalid ids, the error
+The `sports` run shows self-correction: the first submission cited invalid ids, the error
 went back to the agent, and it republished with valid citations.
 
 Run `python digest_agent.py --pipeline` to skip the
@@ -172,8 +172,7 @@ agent loop and use one call per topic (fewer Gemini requests).
 
 ## 🗂️ Topics
 
-**Out of the box** ([`configs/default.yaml`](configs/default.yaml)), five generic India-focused digests, each
-built from outlet RSS feeds plus Google News India:
+Five India-focused digests run out of the box, defined in [`configs/default.yaml`](configs/default.yaml):
 
 | Slug | Digest | Outlet feeds | Focus |
 |---|---|---|---|
@@ -183,18 +182,7 @@ built from outlet RSS feeds plus Google News India:
 | `sports` | Sports | ESPNcricinfo, Indian Express, The Hindu | Cricket first, plus football, hockey, badminton, chess, athletics |
 | `education` | Education & jobs | Indian Express, Times of India | UPSC/SSC/PSC notices, NEET/JEE and boards, results, recruitment |
 
-**Built-in presets**, specialised topics anyone can reuse with `preset: <slug>` (the owner's
-private config runs all five):
-
-| Slug | Digest | Sources | Focus |
-|---|---|---|---|
-| `ai` | AI agents and open-source LLMs | TechCrunch, The Verge, Ars Technica, Wired, MIT Tech Review, Hugging Face, Hacker News | Model and agent releases, open weights, research, funding |
-| `crypto` | Crypto | CoinDesk, Cointelegraph, Decrypt, The Block, Bitcoin Magazine | Big moves and their causes, regulation, ETFs, hacks, upgrades |
-| `india` | Indian markets | Economic Times, Mint, Business Standard, Hindu BusinessLine, Moneycontrol | Sensex/Nifty, RBI and SEBI, rupee, FII flows, results, IPOs |
-| `global` | Global finance | MarketWatch, WSJ, Financial Times, CNBC | Central banks, indices, bonds, FX, oil, macro data |
-| `mpsc` | MPSC exams | Google News Marathi (Loksatta, Lokmat, Pudhari, Saamana, NDTV Marathi…) | Recruitment notices, exam dates, admit cards, results, cut-offs; digest in English |
-
-Every topic also searches Google News. Use the presets as they are, tweak them, or create your own.
+Every topic also searches Google News India. Edit `configs/default.yaml` to change them, or add your own (below).
 
 ## 🧑‍💻 Your own topics, per user
 
@@ -209,12 +197,10 @@ deliver:                               # names of secrets, never raw addresses
   - email: PRADIP_EMAIL
 
 topics:
-  - preset: mpsc                         # a built-in topic, as is
-  - preset: india                        # a built-in topic, tweaked
-    language: Hindi
-  - name: Pune city news                 # your own topic: name + queries is enough
+  - name: Pune city news                 # name + queries is enough
     queries: [Pune news, PMC Pune]
     region: IN
+    language: Marathi                    # optional: write this digest in Marathi
   - name: Cricket
     queries: [India cricket, IPL, BCCI]
     region: IN
@@ -228,7 +214,7 @@ topics:
 |---|---|---|
 | `name` | yes (unless `preset`) | Topic name, shown in Slack |
 | `queries` | yes (or `outlet_feeds`) | Google News search words |
-| `preset` | | Start from a built-in topic: `ai`, `crypto`, `india`, `global`, `mpsc` |
+| `preset` | | Start from a built-in topic (list them with `--list-presets`) and override any key |
 | `region` | | Google News edition: `US` (default), `IN`, `GB`, `IN-MR` (Marathi) |
 | `focus` | | What counts as important, written like a brief to an editor |
 | `language` | | Write this digest in another language, e.g. `Hindi`, `Marathi` |
@@ -260,6 +246,9 @@ whole YAML in a repo secret named `DIGEST_CONFIG_<NAME>`. It runs exactly like
 python digest_agent.py --check -c configs/local/me.yaml   # test it locally
 gh secret set DIGEST_CONFIG_ME < configs/local/me.yaml     # store it on GitHub; re-run after edits
 ```
+
+GitHub hides every line of a secret in the run log, so avoid very short lines in a private
+config (a bare `#`, for example, would hide every `#` in the log).
 
 ## 📬 Delivery: email or Slack
 
@@ -361,4 +350,4 @@ tests/                     offline tests, no network or API key:  python -m pyte
 - [x] Per-user configs, public in `configs/` or private in `DIGEST_CONFIG_<NAME>` secrets
 - [ ] WhatsApp via the official Business API (templates and per-message fees)
 - [x] Digest language per topic (`language: Hindi`, `language: Marathi`)
-- [ ] Per-topic schedules (e.g. Indian markets before market open)
+- [ ] Per-topic schedules (e.g. the economy digest before market open)

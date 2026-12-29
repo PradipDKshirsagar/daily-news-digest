@@ -15,21 +15,16 @@ name: Pradip's digests # optional, shown in logs
 deliver:
   - email: PRADIP_EMAIL
 
+# Built-in topics can also be reused with 'preset: <id>' and tweaked; list them with
+#   python digest_agent.py --list-presets
 topics:
-  # 1) Reuse a built-in topic. List them with: python digest_agent.py --list-presets
-  - preset: mpsc
-
-  # 2) A built-in topic with your own tweaks
-  - preset: india
-    name: Indian markets (short)
-    language: Hindi # write this digest in Hindi
-
-  # 3) Your own topic: only 'name' and 'queries' (Google News search words) are required
+  # 1) The minimum: only 'name' and 'queries' (Google News search words) are required
   - name: Pune city news
     queries: [Pune news, PMC Pune, Pune traffic]
     region: IN # US, IN, GB, or IN-MR (Marathi edition)
+    language: Marathi # optional: write this digest in Marathi
 
-  # 4) Your own topic with everything spelled out
+  # 2) A topic with everything spelled out
   - name: Cricket
     slug: cricket # short id for the command line and history (made from the name if left out)
     queries: [India cricket, IPL, BCCI]
