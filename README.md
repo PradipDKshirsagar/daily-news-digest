@@ -189,30 +189,34 @@ same inputs:
    citations on the first try, tool calls, tokens and time.
 
 <!-- EVAL-RESULTS -->
-**First run** ([30 Dec 2026](evals/results/2026-12-30.md), 5 default topics, 48 stories;
-[Actions run 52715852466](https://github.com/PradipDKshirsagar/daily-news-digest/actions/runs/52715852466)):
+Two runs on 30 Dec 2026, 5 default topics each, before and after a fix the first run pointed to
+([run 1](evals/results/2026-12-30.md), [run 2](evals/results/2026-12-30-after-fix.md)):
 
-| Metric | Research agent | Single-call pipeline |
-|---|--:|--:|
-| Relevance (judge, 1–5) | **4.35** | 4.28 |
-| Fully grounded stories (judge) | **100%** | 96% |
-| Unsupported stories (judge) | 0% | 0% |
-| Duplicate stories (judge) | 0 | 0 |
-| Stories citing a trusted outlet | 91% | **96%** |
-| Distinct outlets per digest | 3.8 | **4.4** |
-| Valid citations on the first try | 40% | **100%** |
-| Tool calls per digest | 1.6 | 0 |
-| Tokens per digest | 10,461 | **3,722** |
-| Seconds per digest | 10.2 | **6.2** |
+| Metric | Agent, run 1 | Agent, run 2 (after fix) | Single call, run 1 | Single call, run 2 |
+|---|--:|--:|--:|--:|
+| Valid citations on the first try | 40% | **80%** | 100% | 100% |
+| Relevance (judge, 1–5) | **4.35** | **4.26** | 4.28 | 4.08 |
+| Fully grounded stories (judge) | 100% | 87% | 96% | 96% |
+| Unsupported stories (judge) | 0% | 0% | 0% | 0% |
+| Stories citing a trusted outlet | 91% | 100% | 96% | 96% |
+| Distinct outlets per digest | 3.8 | 3.2 | 4.4 | 4.0 |
+| Tool calls per digest | 1.6 | 2.2 | 0 | 0 |
+| Tokens per digest | 10,461 | 11,645 | 3,722 | 3,712 |
 
-**What it shows:** every story the agent published was fully supported by its sources, against
-96% for one call, and relevance was slightly higher. That cost about 2.8× the tokens. The
-pipeline cited a slightly wider spread of outlets. The biggest finding is the 40%: in 3 of 5
-topics the agent's first `publish_digest` call was rejected for invalid article ids and only
-passed after self-correction. That is a reliability problem to fix, not a feature.
-**Caveats:** one day and 48 stories is a small sample, and the stronger judge model hit its
-quota, so `gemini-3.5-flash-lite` (the same model that writes the digests) judged 9 of the
-10 digests.
+**What the evaluation found and fixed.** In run 1, only 40% of the agent's first
+`publish_digest` calls had valid citations: in 3 of 5 topics every bullet was rejected. The
+article list shows ids as `[#12]`, and the agent only accepted plain integers, so ids sent as
+`"#12"` or `"12"` were thrown away. After accepting those forms (and logging what the model
+sent on any rejection), run 2 reached 80%. The one remaining rejection was an empty bullet.
+
+**What it didn't settle.** The judge rated the agent's stories more relevant in both runs,
+but grounding went one way in run 1 (100% vs 96%) and the other in run 2 (87% vs 96%), so there
+is no clear winner on grounding yet. No story was judged unsupported in either mode. The agent
+costs about 3× the tokens of one call.
+
+**Caveats:** each run takes its own snapshot, so the two runs saw slightly different news; 48
+stories per run is a small sample; and the judge is from the same model family as the writer
+(run 2: `gemini-3.5-flash` judged 5 digests and `gemini-3.5-flash-lite` 5, after quota limits).
 <!-- /EVAL-RESULTS -->
 
 ```bash
