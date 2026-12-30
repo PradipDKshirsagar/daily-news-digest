@@ -1,0 +1,23 @@
+data/evals/2026-12-30-52715852466.json
+  s_44f4cd96dea033::t_1bfbdfc4678972 1-1336
+data/evals/2026-12-30-after-fix-52717186296.json
+  s_44f4cd96dea033::t_589b6967689c5a 1-1389
+index.html
+  s_44f4cd96dea033::t_cb46a20d5cae4c 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "948d747c2d7ca35d62bade8f8a17798be1d2ca20",
+  "prompts": {},
+  "sessions": {
+    "s_44f4cd96dea033": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_44f4cd96dea033",
+        "model": "unknown"
+      },
+      "human_author": "Pradip Kshirsagar <pradip.kshirsagar@coupa.com>"
+    }
+  }
+}
