@@ -1,0 +1,81 @@
+.dockerignore
+  s_f8686437bd0c57::t_7eadaf3679d13e 1-12
+.github/workflows/daily-digest.yml
+  s_f8686437bd0c57::t_0c4be6aeb2960c 78
+.github/workflows/evals.yml
+  s_f8686437bd0c57::t_d6f25dca716c4c 3-6,9-10,18,29-34,50,57-71
+.github/workflows/tests.yml
+  s_f8686437bd0c57::t_7f6bbcc26d4563 11-36,54-121
+.gitignore
+  s_f8686437bd0c57::t_12d8ead852f8df 9-14
+ARCHITECTURE.md
+  s_f8686437bd0c57::t_973868b6b8bb40 124-163
+CHANGELOG.md
+  s_f8686437bd0c57::t_50db9253ac0fe5 1-52
+CONTRIBUTING.md
+  s_f8686437bd0c57::t_e60c4210dea7e5 10,14-22,74-75
+Dockerfile
+  s_f8686437bd0c57::t_733a196ab3c311 1-16
+README.md
+  s_f8686437bd0c57::t_1e4beada769cdd 10-12,33-40,184,238-240,359,371-378,406,432-434,439,441
+evals/__main__.py
+  s_f8686437bd0c57::t_6791e2e570bc95 18-20,27,45-47,49
+evals/harness.py
+  s_f8686437bd0c57::t_7ddf64104234c3 22,40,56,101-103,122,144-159,168,172,246-250,257,324,334,364-367
+news_digest/agent.py
+  s_f8686437bd0c57::t_fda311c2e310c3 16,170,222-225,245,264,321
+news_digest/config.py
+  s_f8686437bd0c57::t_5158f3343f10ca 59-77,96-103,121-129,145-157,175-183,215-230
+news_digest/delivery.py
+  s_f8686437bd0c57::t_5f9f5295f590ae 51,69,75
+news_digest/main.py
+  s_f8686437bd0c57::t_0a038c2149b8e8 2,7,126-129,143,156-160,183-195,197-199,226,233-236,273,279-283,285
+news_digest/metrics.py
+  s_f8686437bd0c57::t_6fdd82ffd64e3e 115
+news_digest/site.py
+  s_f8686437bd0c57::t_08c2ec03f9121e 7,27,34-40,60,67,81-88,119-129,140,169,176-209,220,226-228,235,245,247-251
+news_digest/slack.py
+  s_f8686437bd0c57::t_de740c4c349299 12-14,24
+news_digest/sources.py
+  s_f8686437bd0c57::t_a310f13228d991 37-38,40,132,162,198
+news_digest/summarize.py
+  s_f8686437bd0c57::t_0add08e0275aa6 60,67,99
+news_digest/user_config.py
+  s_f8686437bd0c57::t_03285245a2a3cc 31-42,95,175,225-226,236,241-245,289
+pyproject.toml
+  s_f8686437bd0c57::t_276f47b5b01003 1-61
+requirements-dev.txt
+  s_f8686437bd0c57::t_e42edf65438c45 2,4-5,7,11-14
+tests/test_agent.py
+  s_f8686437bd0c57::t_ce82c7aa5bc038 75-81,192,226-228
+tests/test_delivery.py
+  s_f8686437bd0c57::t_979c543e9b85a3 40,53,96-102,176-178
+tests/test_evals.py
+  s_f8686437bd0c57::t_cecd7810f4c2d5 32-34,39-44,50-53,59-63,126-138,154-170,199-227
+tests/test_main.py
+  s_f8686437bd0c57::t_b9b655236a80da 16-22,140-141,172-174,192-200,205-206,306-310,321-327
+tests/test_metrics.py
+  s_f8686437bd0c57::t_838a030cba0954 8-12,39-53
+tests/test_site.py
+  s_f8686437bd0c57::t_e9bc716dbef4cc 24-36,64-86
+tests/test_sources.py
+  s_f8686437bd0c57::t_c53bc600c127b7 36-42
+tests/test_user_config.py
+  s_f8686437bd0c57::t_ed8f7cbb3cfa02 134-136,138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6a01259b142688cea4e098728b45ff30dec5d8ea",
+  "prompts": {},
+  "sessions": {
+    "s_f8686437bd0c57": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_f8686437bd0c57",
+        "model": "unknown"
+      },
+      "human_author": "Pradip Kshirsagar <pradip.kshirsagar@coupa.com>"
+    }
+  }
+}
