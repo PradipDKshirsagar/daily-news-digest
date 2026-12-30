@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-30",
+  "slug": "india-news",
+  "name": "India news",
+  "stories": [
+    {
+      "headline": "Parliament Winter Session Adjourns Sine Die",
+      "summary": "The short Winter Session of Parliament concluded with both the Lok Sabha and Rajya Sabha adjourning sine die, with the Lower House recording 141% productivity and passing seven bills, including the Anti-Doping Amendment Bill and Railways (Amendment) Bill.",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/parliament-winter-session-2026-lok-sabha-rajya-sabha-bjp-congress-debate-live-updates-december-30-2026/article71871175.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/lok-sabha-rajya-sabha-adjourn-sine-die-om-birla-says-lower-house-saw-141-productivity-101798619581619.html"
+        },
+        {
+          "name": "The Indian Express",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQY3hQczhvcFl2MTRkWktYSU1TY25faUhGQTcxTDZtSXF0SVl3TFVtUkJUc2w2eXFvU0g0SHJjOVgzSURPbzJTWHo0OFJ6c2FkQW96RUVIc2JYZW5QQ0p2XzRwd1JpcXFaY2VkcDFIUXloYmd5ZHpzaDRTSXpGd0NDQjdaTmg5TG10bXBhalJqZVpTR1BVRlZiUWFYdUFrVzVIWmJoZFNsb3TSAa8BQVVfeXFMTkRxMlJQNGVwUWctWnB6LXNHTGpjRFh5RHVqWWRUV0Jad0xJUlR2aU91dGx1M1YwRGszMGVLVFJ3T1plTzlIOEJ1dFAzWU9IWGZnaTJIVFFkdzZobEVKakZqU3gwNV9NXzg2YmV0c2l3TWk3Q1d2QXJJSGMxWThNRVEwUjQzN3RaTml1blppM3NpTVlURkFSZmQ2RTUySFpTUTBKUERPOTczdl9RdVE3dw?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "Tamil Nadu Appeals Madras HC Order on BC Quota",
+      "summary": "The Tamil Nadu government moved the Supreme Court challenging the Madras High Court order that struck down backward class quota entries for Christian communities and converts.",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/tamil-nadu/tamil-nadu-moves-supreme-court-against-madras-hc-order-scrapping-bc-quota-for-christian-communities-converts/article71871883.ece"
+        },
+        {
+          "name": "The New Indian Express",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTjZ3NjlyTnY3YXVjRzI3QUVlajJrd0xxdHJzLU15NVVEWElIdnFZRGxDQkFBR2dYMGhWTXpGNnU2YXdVaDF4SzZQTkY3N3I2MmluYkVfUGpNR1BuVlRqMFRlbWhiUDhjbmRPbDBrSUt2enAyREVsVmpXb2RTNDk1NTJfOGxlMmFKZ1ZuRVZQRDNZMHNsbF92Q3ZrNFJGaWFMcndjTC1WbEY3bUxkQjVfa9IBvgFBVV95cUxQMDAydzZ6MnFmVHRNY241MG96dFhwVW1QWFFuYVZmUl81Q3FBOHVibGpaR1JLeVRxN1IwbDc1bXhUcmJsQlJtZnpDTjBDVENOSGlpWXk0ZDV6aV9vMTJkUXJxN21NOVluOElJTFpxcUxIeHZsM21hM2tiRW5qNVVCeXhGRXJqaU1WRDIyZDRFQkJmT0Exa2s4dnhqUzdJcTZCSXFyTDRXOEZTRXVmbW9PVUtmNDhuTGwtX2h3Zkh3?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "Gujarat High Court Cautions Police Over Demolitions",
+      "summary": "The Gujarat High Court cautioned the state government against police acting as an 'extrajudicial' authority by recommending the demolition of homes of individuals booked for alleged crimes.",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/gujarat-high-court-cautions-state-government-against-police-becoming-extrajudicial-authority-by-recommending-demolition/article71871853.ece"
+        }
+      ]
+    },
+    {
+      "headline": "Karnataka Cop Suspended for Singing Devotional Song on Duty",
+      "summary": "A head constable attached to the City Armed Reserve in Mysuru was suspended after recording himself singing a devotional song during Hanuman Jayanti duty, sparking a political row.",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/karnataka-cop-suspended-for-singing-devotional-song-on-hanuman-jayanti-duty-bjp-alleges-anti-hindu-bias-101798619379666.html"
+        },
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/karnataka-cop-on-duty-sings-hymn-at-hanuman-jayanti-procession-suspended-12529144#publisher=newsstand"
+        }
+      ]
+    },
+    {
+      "headline": "Heavy Snowfall Disrupts Normal Life in Kashmir",
+      "summary": "Heavy snowfall and avalanches caused blackouts and disrupted drinking water supplies in remote areas of Kashmir, prompting deployment of repair teams by the Jal Shakti Department.",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/heavy-snowfall-disrupts-water-supply-in-kashmir-repair-teams-deployed/article71871812.ece"
+        },
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/kashmir-snowfall-chillai-i-kalan-in-kashmir-kashmir-winter-blackouts-avalanches-frozen-lives-dark-reality-of-kashmirs-bright-snow-12529646#publisher=newsstand"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-30",
+  "slug": "economy",
+  "name": "Indian economy & business",
+  "stories": [
+    {
+      "headline": "India announces ₹2,814-crore critical mineral push",
+      "summary": "The government is rolling out guidelines for a ₹2,814-crore capital subsidy scheme to encourage domestic exploration, processing, and recycling of critical minerals to curb heavy import dependence.",
+      "sources": [
+        {
+          "name": "Hindu BusinessLine",
+          "url": "https://www.thehindubusinessline.com/economy/policy/india-plans-2814-crore-push-to-boost-critical-mineral-processing-and-recycling/article71871783.ece"
+        }
+      ]
+    },
+    {
+      "headline": "Cybersecurity incidents at RBI-regulated entities double in 2026",
+      "summary": "Government data reveals that cyber incidents at RBI-regulated entities more than doubled to 384 in 2026, with financial losses surging fivefold to ₹419 crore amid rising AI-powered threats.",
+      "sources": [
+        {
+          "name": "The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQeW5GdUVMQ3h3NmhqalNhcHVmeUE2Y3NhTWFJMUtxY01JUXQ5TTdDd25ud0NYUDg0WTNLRE9ZQ2VNb1dKMFVrdTBnOGFkRnZpSm9sVC1ORGFpVTdveXlqRVpaRTV6T2JFVWRhZ21iMXd3ZGtDT0M0aDZqMmxXWmdTRm9XeHo5anFvQXprRGdYOW5Qdjl1a1pqRmlXRzQtRFNYczFvdVdyMDZ3dGlBNGlpX1JJdUtMalZYWV9Oam5iaHhkTXBzNEt0WEJldm90dE9MTzhpNjZ6OHpRRGRMNnB0NE90eWVlbG5oNjdITFE2Q2h5T0w5TmJUNlJOSnNqX19hOE9R0gGIAkFVX3lxTE5NZkVncjlQSUUteUlqazg5XzBSNHM1Y2RmMkRJRVFTTmNkUzlHUHhubDBpSjZIY20yVWR0THVSSE5ubVhoMUFyZEF0QTYtdm1xb3hIZWcwZ1dqcnN2ZGhzYjZNeTM3YXhQZ0RscDkwWWN5OV9mdkxLQi1QT2otdEFvckJXeUFYam5PZlV4ckpSRUVYbGdpbVdjQTU0QlpmY3NjYW9vQzJhT2NpemxkRENweHZ0eUxwUVAyTGxNYWpmWVBsNlA0Y2lDUGlaazFzM01fRXNETkl2VjdIVzU0NF9YRkhyQzl3WDBocWxfc3VOcEJxLWF1X1hUTzNyNDNISUlMcWp6cVpYUw?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "Government plans bigger disinvestment and PSU stake sales for 2027",
+      "summary": "Following a strong performance in fiscal 2027 where nearly 80% of targets were met, the Centre is preparing a new round of strategic sales, anchored by the proposed privatization of IDBI Bank.",
+      "sources": [
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/economy/disinvestment-a-policy-framework-born-under-vajpayee-govt-gains-momentum-under-modi-centre-eyes-bigger-deals-in-2027-11796402842242.html"
+        }
+      ]
+    },
+    {
+      "headline": "Budget 2027 may feature a new high-speed rail corridor",
+      "summary": "The government is considering announcing work on one of seven proposed bullet train corridors spanning roughly 4,000 kilometres in the upcoming Union Budget.",
+      "sources": [
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/economy/railways-budget-2027-india-next-bullet-train-corridor-11798604974118.html"
+        }
+      ]
+    },
+    {
+      "headline": "Centre revisits bringing jet fuel and electricity under GST",
+      "summary": "Global energy market uncertainty has revived official discussions to include aviation turbine fuel and electricity under the GST framework to ease cost pressures for airlines and manufacturers.",
+      "sources": [
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/economy/centre-atf-electricity-gst-framework-states-inflation-global-energy-shock-11798536617879.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-30",
+  "slug": "sports",
+  "name": "Sports",
+  "stories": [
+    {
+      "headline": "Rain Denies New Zealand Historic Series Win Against Australia",
+      "summary": "Rain forced a draw in the third Test at the MCG after Nathan Smith took six wickets, leaving New Zealand 1-0 up heading to Sydney while ensuring they retain second place behind South Africa in the WTC standings.",
+      "sources": [
+        {
+          "name": "The Indian Express",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPXzNZWUJGYWZhaEJWWkQ2aFVnQjVKb204Z1g2dk42aGk5STZPbFdpNWpVNUo3X1RTMllXdXNTcnQwZnVhYzN6d2k0Z0FlUnJDdGlkbzkzVFhMRUp2QkNJSFdWVUVqM0k3RzBjY1FnUE8yQ3UtWW9fbzJiRUtxdzdJV2hKUGpXREdSb2NxU0RWcUphNE4wMjEtM1pXWUdCTEpybWVsWlpvaGdqWUp0bXRMdlFnUTJ0MnZGQkgwNNIBwwFBVV95cUxON3FabDg0b3B6UF9MM0xZZjhsaE1QN2ZTQWl5QlAtbDE5T2VUa09nMWRSQlZ0Q2JyNWdiZXlORVpyRkNiSy1ZUTNtV0treWMteTJXM0V3bEJOWVJXMkFQNG1RbkMzeC1LbExxQlhpZ0gwY2xVRlo2SlZtelNMSzVYTWp2YWZIQU5mSGotazZfcGlxa2hjRUdadTFjZVFWVXBKNjhpNUZWZGZZTVhxbS1FLXBrSmtjOW9sRU5hTzhNaDZHTUk?oc=5"
+        },
+        {
+          "name": "ESPNcricinfo",
+          "url": "https://www.cricinfo.com/ci/content/story/1568814.html?ex_cid=OTC-RSS"
+        },
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/sport/cricket/australia-vs-new-zealand-third-test-day-5-updates/article71871293.ece"
+        }
+      ]
+    },
+    {
+      "headline": "Mohammed Shami Questions Omission and India's Selection Culture",
+      "summary": "Mohammed Shami has spoken out about being left out of the Indian team, stating selection depends on coach Gautam Gambhir's preferences and questioning India's farewell culture for cricketers.",
+      "sources": [
+        {
+          "name": "The Indian Express",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPS0tQSzM1V0Y0RG9qYUxLSDRDV2F3dFgtZHlzaWRlRlJHbUNYSmxBRW5rS2lZY3Q5R0xicGpTZDRRS3pIZ3JvelY2ZVo4VV9WT0ZXbm9RRHlqZnM3ZGxjdDNDUjhxRTNEZ0M3enQwbXMxSnRwU00wZFVuaDl6dXE5eXpoNXVGdktJZHQ0aVM4THZsTF9fNWNtZk1tLUIyWGhZMnZlU05Kb3VLSTVGZ2JsYldLTVJXVE3SAb4BQVVfeXFMTmdkUDRQWjdNb2xuOU15dEdTRkpuV2ZNTVo4cGs5R0liazNGVlFEc0JHaTJHb2FGWi0wUTJEWlg5SnVOVUZQWm9tVjJ2NFBaVWZucl9CdzB4M0FraXNYRjNXM1VUOTBFSFA2MGlpRUUyZFBUUU9SVkkyVXJWZVVtSFVTTFpRdXF4eS1rdXppSFpjZzVmcVNJZVk3UThBaTY5Z2t1MUdiZFhhYWZQaUdrN3k2RV9xRG9uM251SkNuZw?oc=5"
+        },
+        {
+          "name": "The Times of India",
+          "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQWEJHa3VaLWxvNFJVLVpUQjlnbG84NHBTT2txM0djY05Sa2VGSnAwME50cEFnMUNiQW02WTZWWFVidVBFTGdfSmxnX2tlbk9LT2tYR29SeWh4a3l2d2FhVlNlRGpzeHRhMnJ6dDQ4SFlWZ0dZczcyM2RmcFk5NnM5eHAwTnh5QkhGYXo4UDJfVUJXd29qUUQ4eXBxYzgtYUZtMG9YRXQ3TVNvZ3pkOEZTMVJ4bDFZcl9jaDdhNk1hRG1yT3p1d3NFbWwzTHFEYUtHU0o1TkNXdW91YThTc0VXcFlXSGxfWUZNRm94ZjZmVnJFV3lxY0RnX0lzbmdLUVJuRTFHRnFRQUpORmVjQ19ZM9IBlgJBVV95cUxPVXI3RlpyV05ZYTdyM0llYTFSNEdIYnVQOHNaRWVtb2QzMFFSOGJoY0t1TWU4T0dUa05ORlVLQ0J5aHIwSmZRdUNoZHZRY2J2YWtKYWNPTURxem9mTHNTSi11aHI3c3hRaW9xMWFkcmhDc0Y1YWpoLWpTMGpGNjZGTDdKYUkza2NPXzNQUnJWUDA5QnhtclJoZ0l2dkZZZUN5azVMUENVT2dQV2lwaVdOVU9iVl82UHMtSjZRTG5Pa3RPVy1ROEZlZ3ZSWWc5cHZHRHJUUWppbldUNGZRWVF6Yzg5QUZNR01BNFQ2R1M2bDlBWGFqc0owOGd6SDIzSmRNcVp6ekNEa085Nnh4UFhzNFBUYlctZw?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "South Africa Level T20I Series Against India Women",
+      "summary": "A forceful all-round performance led by Marizanne Kapp and Chloe Tryon powered South Africa to a 29-run victory in the second T20I, leveling the series 1-1 ahead of the decider.",
+      "sources": [
+        {
+          "name": "ESPNcricinfo",
+          "url": "https://www.cricinfo.com/ci/content/story/1568806.html?ex_cid=OTC-RSS"
+        },
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/sport/cricket/ind-w-vs-sa-w-t20i-kapp-tryon-star-as-south-africa-level-series-with-29-run-win/article71870261.ece"
+        }
+      ]
+    },
+    {
+      "headline": "Former Test Umpire S.K. Bansal Passes Away Aged 86",
+      "summary": "S.K. Bansal, who officiated in eight Tests—including the epic 2001 India-Australia Test at Eden Gardens—and 42 ODIs, has died at the age of 86.",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/sport/cricket/former-test-umpire-sk-bansal-passes-away/article71871272.ece"
+        },
+        {
+          "name": "ESPNcricinfo",
+          "url": "https://www.cricinfo.com/ci/content/story/1568838.html?ex_cid=OTC-RSS"
+        },
+        {
+          "name": "Telegraph India",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQTF9JRHVSVVJsU3NmZFUwaGFUSE11MldaUjZFY0l4SUxmUEhWZXJOZ2x5SldvLXN3Y2Z3emp1TDFDOHhRWmowOElzSE5vYWs2ZFZCWG1faGxVUWM4NGUybU5ITzg4bDN6RU5YVE9BN2NhLXJRc2dIUTlVQlhVM0JnQmxnekFld0NUcnFkQThCbkJnQkw2bTVoZzV6bjFfdFlQZEtEY0ZKNUJ1YlU5M2FqZmI2YmxNSk5RdDV1ZVJIME1XZ0xaNkVkMzAteFhvd2ZoVm1QTmNzMW1fU03SAeABQVVfeXFMTVRXODZXMmxRNFYzazdTTFAyNlY4cTE3YVJ6VC0tbE02TXJuNWZudGtuMGY2Y3VTTzNqVGEtQ3h0ckZKeGNPT2RsS2dOdVo5SW1iNjJnSUh1NC16UGsxbXpGa0pKaW1jRXA4LTZleUhOZnVXa2lfcmNIaU4wYmNYSTQ3S2lPQ2xzMmNibDFBUGNBdG96SjVSWDVNRTlpY0ZFdVVZakpHN2laVlh2X1ZtaERhbGFtcHhwZzlrMTE0OEZ1cXFDdFhuMnBEWnQ4MWowR2FmU3VlWS16dVBEdFo5VjU?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "Steve Smith Quashes Retirement Rumours Ahead of Sydney Test",
+      "summary": "Steve Smith dismissed talk of immediate retirement as \"news to me,\" though the 37-year-old expressed uncertainty about returning for future milestones at the MCG.",
+      "sources": [
+        {
+          "name": "The Indian Express",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVTN2RlAxbFhfVG9XZzY2eTU2LWVUQTFDcnh3OEtmWFc0SGVoeFpJY0tUQUg5R29LX3VZWl8ydDZMeVpKS01pdnRqR1FIU1RKcEJBb3VkRDRhcWNOXzlyNlJqYWllVWtaV2ZwNWRpZnZOY054OVd6QVB6TGktMzJoRTllbzBFS3FYam9LMjBHSzV4N0VObjR4VEZjNnF0QmlsLUppLXNnUm4xQzJxdFBsNlZJSFN6NW9hbUZwbTBSTdIBxgFBVV95cUxPS3p4d3kxeDVxdm14Q01WelpEQzF4dUx3UWhIT1V3T3VqQTZCcm11NXpNOVhJSGt3d0hkSmRIcmxXZHlZUEZfV2p5Q2dYczFEYXpiUlREbmt4VzVTbW1BZkppX1ZiSTcwQlAzSmxYZUJLM2dXcl85WXFWSU5DdTNpZURra3lxVWxpU0owSjBSZndBOTdGOG9XYW5XLXlQSEsyUGJRRkZEV2c0TERFem5mdUlySXdKZG5nbXR3RDk2U3BkanVqa2c?oc=5"
+        },
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/sport/cricket/steve-smith-dismisses-retirement-speculations-says-its-all-news-to-me/article71871364.ece"
+        },
+        {
+          "name": "ESPNcricinfo",
+          "url": "https://www.cricinfo.com/ci/content/story/1568835.html?ex_cid=OTC-RSS"
+        }
+      ]
+    }
+  ]
+}

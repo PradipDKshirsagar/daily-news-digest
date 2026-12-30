@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-30",
+  "slug": "tech",
+  "name": "Technology",
+  "stories": [
+    {
+      "headline": "MeitY online safety paper proposes transparent feeds",
+      "summary": "MeitY has released an online safety paper proposing that platforms make recommendation feeds transparent, fair, and non-addictive by publishing source codes and allowing opt-outs.",
+      "sources": [
+        {
+          "name": "MediaNama",
+          "url": "https://www.medianama.com/2026/12/223-online-safety-paper-transparent-fair-non-addictive/"
+        }
+      ]
+    },
+    {
+      "headline": "Rigetti quantum computer goes live at C-DAC Bengaluru",
+      "summary": "Rigetti's largest operational quantum computer, a 108-qubit Cepheus-class system, has officially gone live at the C-DAC facility in Bengaluru.",
+      "sources": [
+        {
+          "name": "YourStory",
+          "url": "https://yourstory.com/2026/12/rigettis-quantum-computing-platform-goes-live-atc-dacs-bengaluru-facility"
+        }
+      ]
+    },
+    {
+      "headline": "MoveInSync files draft papers for IPO",
+      "summary": "Nexus and Bessemer-backed employee commute solutions provider MoveInSync has filed draft papers for an IPO comprising a fresh share issue and an offer for sale.",
+      "sources": [
+        {
+          "name": "ET Tech",
+          "url": "https://economictimes.indiatimes.com/tech/startups/nexus-ventures-qualcomm-backed-moveinsync-technology-solutions-files-ipo-papers/articleshow/137162284.cms"
+        }
+      ]
+    },
+    {
+      "headline": "Deeptech startup Minus Zero shuts down operations",
+      "summary": "Bengaluru-based autonomous driving startup Minus Zero is winding down operations after five years due to challenges in commercialising its technology.",
+      "sources": [
+        {
+          "name": "Livemint",
+          "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPUTAxUnhGdTcyZDFmMDBNcDFGWmxCVjdkZm5ZcFBsUDNjcm9ZamI1Z1VieXRnSmJHTXVRSFFBQUh6RmdEdDZDelFNVEpYQWU5V01QWlB3VWJJY3JzMkhCbl92emIwTXgtVWxqd2pESThVQXdWcy1VbVlreWVna29ZZ2hfZGl6aXRFeVVuQjdxcURKZXJfX0kyOTlraE9sT3FISEZCeFd5NVBwYjZ1UzQzbVhSaW11UHFBSWNYT3V0UUh5QzQ5YVJ6cDlxS2UtTXRSVC1jdGxlalFnM25wNDFNTElnbkpYMUZBTjBvVENZQ3NjWVIyQVMweUpLVEVyREVDRTlEX1Z30gGLAkFVX3lxTE5OcC1CaTB3N01hY2VDUld2OUxlV1hyYkhFb2dBSEN2MkxVVkdsd1BrWFR3YW1YaTVTSWtxMEF6OHV3bm5kRFJPbzNPWFdYR1hlRjFXQ2E3RExPeGQxWGQ5TmVXN19XanFPZUEtdzVyRlNjSEtvbkI5NjA0Unh4WkZtSmYtVThFVE1hRkJGWkZFanF2aE9EeUstMXdVU1lfOHhPMmZaQXJUcEpocFFpYk5raFo2eGdPQlpSemZudXZCZkF6NTZ4UVVKX0xCUmViS0VhcklMVl9qQWdyRGFUSWk1RmdYM3VCVnBFdVluUHFaZVliNHd2V2UtUk9VdUlja2EzajNtdHZhRlpHNA?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "Data breach exposes Indian Express user data",
+      "summary": "The Indian Express digital publication suffered a cybersecurity incident exposing the email IDs and phone numbers of its subscribers.",
+      "sources": [
+        {
+          "name": "Inc42",
+          "url": "https://inc42.com/buzz/data-breach-at-indian-express-exposes-email-ids-phone-numbers/"
+        }
+      ]
+    }
+  ]
+}
