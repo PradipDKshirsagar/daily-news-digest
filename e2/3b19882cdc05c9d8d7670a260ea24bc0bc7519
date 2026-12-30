@@ -1,0 +1,19 @@
+README.md
+  s_fdc45fc6b28fae::t_a7909b0d773348 41-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e23b19882cdc05c9d8d7670a260ea24bc0bc7519",
+  "prompts": {},
+  "sessions": {
+    "s_fdc45fc6b28fae": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_fdc45fc6b28fae",
+        "model": "unknown"
+      },
+      "human_author": "Pradip Kshirsagar <pradip.kshirsagar@coupa.com>"
+    }
+  }
+}
