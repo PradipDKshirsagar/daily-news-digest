@@ -1,0 +1,57 @@
+news_digest/site.py
+  s_4a44a2c7c36584::t_0c86f59bbb5fcb 1-202
+  s_4a44a2c7c36584::t_d7dbed53c81409 203-205
+  s_4a44a2c7c36584::t_c4414f50c418d0 206-208
+news_digest/metrics.py
+  s_4a44a2c7c36584::t_fb03875470a25c 1-136
+evals/harness.py
+  s_4a44a2c7c36584::t_d6b2f5ccebdd76 1-351
+configs/default.yaml
+  s_4a44a2c7c36584::t_88579491c9ebb3 12-13
+news_digest/agent.py
+  s_4a44a2c7c36584::t_ef7bc735cc871b 23,264,267-268
+news_digest/main.py
+  s_4a44a2c7c36584::t_e5d7a9f55be27f 4-6,9,39-48,50-51,55-56,60-61,74-75,93,96-97,104,119,258-262,271-274,276-278,280,283-290
+news_digest/summarize.py
+  s_4a44a2c7c36584::t_69b486bb155b2f 10,77
+news_digest/user_config.py
+  s_4a44a2c7c36584::t_23e42864760b13 29,51,229-231,235
+.github/workflows/daily-digest.yml
+  s_4a44a2c7c36584::t_ad441b4bd67263 14-16,24-31,59-60,66-76
+.github/workflows/evals.yml
+  s_4a44a2c7c36584::t_2767fd64dca94e 1-36
+.gitignore
+  s_4a44a2c7c36584::t_5f50986d272490 7-8
+ARCHITECTURE.md
+  s_4a44a2c7c36584::t_f7afb69292b943 54-56,105-123
+CONTRIBUTING.md
+  s_4a44a2c7c36584::t_a2c8cdfad866f1 67-77
+README.md
+  s_4a44a2c7c36584::t_fa20bd3593ae8a 17-18,173-211,346-350,366,378-379,382,398-399
+evals/__main__.py
+  s_4a44a2c7c36584::t_a7576edccef3f0 1-52
+tests/test_evals.py
+  s_4a44a2c7c36584::t_6d914395c02871 1-164
+tests/test_main.py
+  s_4a44a2c7c36584::t_feb55704059df9 109,253,289-324
+tests/test_metrics.py
+  s_4a44a2c7c36584::t_40d280973f930b 1-54
+tests/test_site.py
+  s_4a44a2c7c36584::t_2c35fa4868b12f 1-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f66d9e5482e863cd76abc46dc38c74f094f42102",
+  "prompts": {},
+  "sessions": {
+    "s_4a44a2c7c36584": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13d07388-0264-443a-84eb-21d066438386",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Pradip Kshirsagar <pradip.kshirsagar@coupa.com>"
+    }
+  }
+}
