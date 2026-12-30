@@ -37,6 +37,7 @@ def test_build_writes_index_and_day_pages_escaping_content(tmp_path, make_articl
     assert 'href="days/2026-12-29.html"' in index
     assert "Old" in (tmp_path / "days" / "2026-12-29.html").read_text()
     assert (tmp_path / ".nojekyll").exists()
+    assert "<h2>Last run</h2>" in index
 
 
 def test_build_with_no_data(tmp_path):

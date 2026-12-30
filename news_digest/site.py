@@ -135,7 +135,7 @@ def stats_html(runs: list[dict]) -> str:
     total = {k: sum(r["totals"].get(k, 0) for r in recent) for k in keys}
     tokens = sum(r["totals"].get("prompt_tokens", 0) + r["totals"].get("output_tokens", 0) for r in recent)
     tiles = [
-        (len(recent), "daily runs"),
+        (len(recent), "run" if len(recent) == 1 else "runs"),
         (f"{total['articles']:,}", "articles screened"),
         (f"{total['tool_calls']:,}", "agent tool calls"),
         (f"{total['stories']:,}", "stories published"),
@@ -151,7 +151,7 @@ def stats_html(runs: list[dict]) -> str:
         for r in recent
     )
     return (
-        f"<h2>Last {len(recent)} runs</h2><div class=\"stats\">"
+        f"<h2>{'Last run' if len(recent) == 1 else f'Last {len(recent)} runs'}</h2><div class=\"stats\">"
         + "".join(f'<div class="stat"><b>{v}</b><span>{esc(label)}</span></div>' for v, label in tiles)
         + "</div><table><tr><th>Date</th><th>Articles</th><th>Searches</th><th>Reads</th><th>Stories</th>"
         f"<th>Fallbacks</th><th>Tokens</th><th>Time</th></tr>{rows}</table>"

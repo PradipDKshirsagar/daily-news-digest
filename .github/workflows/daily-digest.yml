@@ -1,11 +1,10 @@
-name: Daily news digest
+name: Daily digest
 
 on:
   schedule:
-    # Cron is in UTC. 03:00 UTC daily — change to suit your timezone.
-    # GitHub may start scheduled runs some minutes late.
+    # Cron is in UTC: 03:00 UTC is 08:30 IST. GitHub may start scheduled runs some minutes late.
     - cron: "0 3 * * *"
-  workflow_dispatch: # Allows a manual run from the Actions tab
+  workflow_dispatch: # Run it by hand from the Actions tab
 
 concurrency:
   group: daily-digest
@@ -16,25 +15,29 @@ permissions:
 
 jobs:
   digest:
+    name: Research, deliver and archive digests
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out code
+        uses: actions/checkout@v4
 
       # The public archive site (GitHub Pages serves this branch). Only configs with
       # `public: true` are archived; private configs never are.
-      - name: Check out the public site
+      - name: Check out the archive site (gh-pages)
         uses: actions/checkout@v4
         with:
           ref: gh-pages
           path: _site
 
-      - uses: actions/setup-python@v5
+      - name: Set up Python 3.15
+        uses: actions/setup-python@v5
         with:
           python-version: "3.15"
           cache: pip
 
-      - run: pip install -r requirements.txt
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
       # history/ (stories already posted, one file per topic) is carried between runs
       # in the Actions cache. Cache keys are immutable, so each run saves under a new key
@@ -46,15 +49,15 @@ jobs:
           key: digest-history-${{ github.run_id }}
           restore-keys: digest-history-
 
-      - name: Generate and post digest
+      - name: Research and deliver digests
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          # Default channel for topics whose config names no secret
+          # Default Slack channel for topics whose config has no 'deliver' list
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-          # Every repo secret as JSON, so a config can name any webhook secret
-          # (e.g. slack_webhook: SLACK_WEBHOOK_URL_PRADIP) without editing this workflow.
-          # Also carries private configs: a DIGEST_CONFIG_<NAME> secret holds a whole YAML config.
-          # The script only reads the secrets that configs name; GitHub masks them in logs.
+          # Every repo secret as JSON, so a config's 'deliver' list can name any secret
+          # (e.g. email: PRADIP_EMAIL) and private DIGEST_CONFIG_<NAME> configs are found,
+          # without editing this workflow. The script only reads the secrets it needs;
+          # GitHub masks them in logs.
           DIGEST_SECRETS: ${{ toJSON(secrets) }}
           # Public digests and run metrics are saved here, and the site is rebuilt
           DIGEST_SITE_DIR: _site

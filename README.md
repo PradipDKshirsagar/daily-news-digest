@@ -360,7 +360,7 @@ The included workflow runs all topics daily at 03:00 UTC, with no server needed.
 1. Add repo secrets under **Settings → Secrets and variables → Actions**:
    `GEMINI_API_KEY`, the sender settings for the channels you use (see Delivery), every
    secret the configs name, and any private `DIGEST_CONFIG_<NAME>` configs.
-2. Push. Trigger a first run from **Actions → Daily news digest → Run workflow**.
+2. Push. Trigger a first run from **Actions → Daily digest → Run workflow**.
 3. Change the time with the `cron` line in `.github/workflows/daily-digest.yml`.
 
 Posted-story memory persists between runs in the Actions cache. Every config runs each day,

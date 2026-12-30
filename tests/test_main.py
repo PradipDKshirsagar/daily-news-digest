@@ -311,7 +311,7 @@ def test_public_config_is_archived_and_private_one_is_not(setup, monkeypatch, tm
     index = (site_dir / "index.html").read_text()
     assert "Agent launch" in index and "Secret hobby" not in index
     job = summary.read_text()
-    assert "`india-news`" in job and "private config (1 topics)" in job
+    assert "`india-news`" in job and "private config (1 topic)" in job
     assert "hobby" not in job.lower()
 
 

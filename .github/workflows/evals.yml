@@ -7,19 +7,30 @@ name: Evaluate agent vs pipeline
 on:
   workflow_dispatch:
 
+concurrency:
+  group: evals
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
 jobs:
   evaluate:
+    name: Write and judge digests in both modes
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out code
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Set up Python 3.15
+        uses: actions/setup-python@v5
         with:
           python-version: "3.15"
           cache: pip
 
-      - run: pip install -r requirements.txt
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
       - name: Snapshot today's articles
         run: python -m evals snapshot
@@ -29,8 +40,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m evals run
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload results
         if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: eval-results
           path: evals/results/
