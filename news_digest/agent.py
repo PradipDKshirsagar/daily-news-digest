@@ -13,6 +13,7 @@ publish. If the loop fails, main.py falls back to the one-shot pipeline in summa
 import html
 import re
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
 from urllib.parse import quote_plus
@@ -166,10 +167,7 @@ class AgentRun:
             return {"error": "query must not be empty"}
         self.searches += 1
         hl, gl, ceid = config.REGIONS[self.topic.region]
-        url = (
-            f"https://news.google.com/rss/search?q={quote_plus(query)}+when:2d"
-            f"&hl={hl}&gl={gl}&ceid={ceid}"
-        )
+        url = f"https://news.google.com/rss/search?q={quote_plus(query)}+when:2d&hl={hl}&gl={gl}&ceid={ceid}"
         time.sleep(1)  # Google News rate-limits rapid back-to-back requests
         try:
             res = requests.get(url, headers=config.USER_AGENT, timeout=15)
@@ -221,8 +219,10 @@ class AgentRun:
             # No stray Slack bold in the summary; headline bold is added below
             summary = " ".join(str(b.get("summary", "")).replace("*", "").split())
             if not ids or not headline:
-                problems.append(f"Bullet {n} ({headline[:40]!r}) has no valid article ids or headline "
-                                f"(got article_ids={raw_ids!r:.60}).")
+                problems.append(
+                    f"Bullet {n} ({headline[:40]!r}) has no valid article ids or headline "
+                    f"(got article_ids={raw_ids!r:.60})."
+                )
                 continue
             lines.append(f"• *{headline}* — {summary} " + " ".join(f"[#{i}]" for i in ids))
 
@@ -242,7 +242,7 @@ class AgentRun:
         and already-posted stories. New articles get the next ids in order."""
         keys = {a.title.lower() for a in self.articles} | {a.link for a in self.articles}
         preferred = self.topic.preferred_sources + list(self.topic.outlet_feeds)
-        added = []
+        added: list[Article] = []
         for a in found:
             if len(added) >= limit:
                 break
@@ -261,7 +261,7 @@ class AgentRun:
         return added
 
     def dispatch(self, name: str, args: dict) -> dict:
-        handlers = {
+        handlers: dict[str, Callable[..., dict]] = {
             "search_news": self.search_news,
             "read_article": self.read_article,
             "publish_digest": self.publish_digest,
@@ -318,7 +318,7 @@ def run_agent(
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
             tool_config=types.ToolConfig(
                 function_calling_config=types.FunctionCallingConfig(
-                    mode="ANY", allowed_function_names=["publish_digest"]
+                    mode=types.FunctionCallingConfigMode.ANY, allowed_function_names=["publish_digest"]
                 )
             )
             if force_publish

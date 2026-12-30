@@ -1,9 +1,10 @@
 import argparse
+import contextlib
 import os
 import sys
 import time
 from dataclasses import dataclass, field
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from . import agent, config, delivery, history, metrics, site, sources, summarize, user_config
@@ -122,8 +123,10 @@ def run(
 def dry_run(topic: config.Topic) -> None:
     """Shows what a topic would fetch, without calling Gemini or Slack."""
     articles = sources.collect_articles(topic, {})
-    print(f"\n=== {topic.name} [{topic.slug}]: {len(articles)} articles "
-          f"({sum(a.preferred for a in articles)} ★ preferred) ===")
+    print(
+        f"\n=== {topic.name} [{topic.slug}]: {len(articles)} articles "
+        f"({sum(a.preferred for a in articles)} ★ preferred) ==="
+    )
     for a in articles[:15]:
         print(f"  {'★' if a.preferred else ' '} {a.source[:22]:22} {a.title[:90]}")
     if not articles:
@@ -137,10 +140,8 @@ def report_failure(topic: config.Topic, targets: list[Target] | str | None, erro
         targets = [Target("slack", targets, "slack")]
     text = f"⚠️ Daily digest '{topic.name}' failed: {type(error).__name__}: {str(error)[:300]}"
     for target in targets or []:
-        try:
+        with contextlib.suppress(Exception):  # that channel is failing too; the error is already printed
             delivery.send_alert(target, text)
-        except Exception:
-            pass  # that channel itself is failing; the error is already printed
 
 
 def load_profiles(paths: list[Path] | None) -> tuple[list[Profile], list[str]]:
@@ -152,8 +153,11 @@ def load_profiles(paths: list[Path] | None) -> tuple[list[Profile], list[str]]:
     else:
         files = user_config.config_files(config.CONFIG_DIR)
         file_keys = {user_config.slugify(f.stem) or "config" for f in files}
-        secrets = {name: text for name, text in user_config.secret_configs().items()
-                   if user_config.secret_key(name) not in file_keys}
+        secrets = {
+            name: text
+            for name, text in user_config.secret_configs().items()
+            if user_config.secret_key(name) not in file_keys
+        }
     if not files and not secrets:
         return [user_config.builtin_profile()], []
     profiles, errors = [], []
@@ -176,17 +180,23 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         description="Research and post daily news digests for the topics in configs/*.yaml.",
     )
     parser.add_argument("topics", nargs="*", help="only run these topic ids (default: all)")
-    parser.add_argument("--config", "-c", action="append", type=Path, metavar="FILE",
-                        help="use this config file instead of configs/*.yaml (repeatable)")
-    parser.add_argument("--pipeline", action="store_true",
-                        help="one summarisation call per topic instead of the research agent")
-    parser.add_argument("--check", action="store_true",
-                        help="validate configs and list topics; no network calls")
-    parser.add_argument("--dry-run", action="store_true",
-                        help="fetch and list articles per topic; no Gemini or Slack")
+    parser.add_argument(
+        "--config",
+        "-c",
+        action="append",
+        type=Path,
+        metavar="FILE",
+        help="use this config file instead of configs/*.yaml (repeatable)",
+    )
+    parser.add_argument(
+        "--pipeline", action="store_true", help="one summarisation call per topic instead of the research agent"
+    )
+    parser.add_argument("--check", action="store_true", help="validate configs and list topics; no network calls")
+    parser.add_argument("--dry-run", action="store_true", help="fetch and list articles per topic; no Gemini or Slack")
     parser.add_argument("--list-presets", action="store_true", help="list the built-in topics")
-    parser.add_argument("--send-test", action="store_true",
-                        help="send a short test message to every configured destination")
+    parser.add_argument(
+        "--send-test", action="store_true", help="send a short test message to every configured destination"
+    )
     return parser.parse_args(argv)
 
 
@@ -213,14 +223,17 @@ def main(argv: list[str] | None = None) -> None:
         raise SystemExit(f"Unknown topic(s): {', '.join(sorted(unknown))}. Available: {', '.join(known)}")
 
     if args.check:
+
         def describe(dests):
             return ", ".join(f"{d.kind}:{d.secret}" for d in dests) or "slack:(default)"
 
         for p in profiles:
             print(f"{p.name} ({p.key}): {len(p.topics)} topics, delivers to {describe(p.destinations)}")
             for t in p.topics:
-                print(f"  - {t.slug}: {t.name} | region {t.region} | {len(t.queries)} queries, "
-                      f"{len(t.outlet_feeds)} feeds | delivers to {describe(p.destinations_for(t))}")
+                print(
+                    f"  - {t.slug}: {t.name} | region {t.region} | {len(t.queries)} queries, "
+                    f"{len(t.outlet_feeds)} feeds | delivers to {describe(p.destinations_for(t))}"
+                )
         if errors:
             sys.exit(1)
         print("All configs are valid.")
@@ -257,17 +270,19 @@ def main(argv: list[str] | None = None) -> None:
     failed = [f"config: {e.split(':', 1)[0]}" for e in errors]
     # In GitHub Actions, DIGEST_SITE_DIR is the checkout of the public site (gh-pages branch)
     site_dir = Path(os.environ["DIGEST_SITE_DIR"]) if os.getenv("DIGEST_SITE_DIR") else None
-    started = datetime.now(timezone.utc)
+    started = datetime.now(UTC)
     day = date.today().isoformat()
     rows = []
     for profile, topic in selected:
         targets, missing = targets_for(topic, profile.destinations_for(topic))
         for secret in missing:
-            print(f"[{topic.slug}] WARNING: secret {secret} (from {profile.key}'s config) is not set; "
-                  "skipping that destination.", file=sys.stderr)
+            print(
+                f"[{topic.slug}] WARNING: secret {secret} (from {profile.key}'s config) is not set; "
+                "skipping that destination.",
+                file=sys.stderr,
+            )
         if missing and not targets:
-            print(f"[{topic.slug}] No destination is set up, so the digest will be printed instead.",
-                  file=sys.stderr)
+            print(f"[{topic.slug}] No destination is set up, so the digest will be printed instead.", file=sys.stderr)
         m = metrics.TopicMetrics(profile.key, topic.slug, topic.name, public=profile.public)
         rows.append(m)
         metrics.set_current(m)

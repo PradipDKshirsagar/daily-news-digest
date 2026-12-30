@@ -75,6 +75,7 @@ jobs:
           git add -A
           git diff --cached --quiet && echo "Nothing new to publish" && exit 0
           git commit -m "Digests for $(date -u +%F)"
+          git pull --rebase -q origin gh-pages # the coverage badge or an evaluation may have published meanwhile
           git push
 
       - name: Save posted-story history

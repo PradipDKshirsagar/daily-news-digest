@@ -57,16 +57,14 @@ def build_prompt(topic: config.Topic, articles: list[Article], today: date) -> s
 
 def make_client() -> genai.Client:
     return genai.Client(
-        http_options=types.HttpOptions(
-            retry_options=types.HttpRetryOptions(attempts=4, initial_delay=2, max_delay=30)
-        )
+        http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=4, initial_delay=2, max_delay=30))
     )
 
 
 def generate(prompt: str, client=None, models: list[str] | None = None) -> str:
     """Calls Gemini, falling back to the next model on 404 (retired) or 429 (quota)."""
     client = client or make_client()
-    last_error = None
+    last_error: Exception = RuntimeError("No models configured")
     for model in models or config.MODELS:
         try:
             response = client.models.generate_content(
@@ -98,7 +96,7 @@ def normalize_bullet(line: str) -> str | None:
     line = NUMBERED.sub("• ", line)
     for prefix in BULLET_PREFIXES:
         if line.startswith(prefix):
-            return "• " + line[len(prefix):].lstrip()
+            return "• " + line[len(prefix) :].lstrip()
     # A headline bolded with Slack's single asterisks but no bullet marker
     if line.startswith("*"):
         return "• " + line

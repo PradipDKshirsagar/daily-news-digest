@@ -121,6 +121,46 @@ saw what each mode had read, the agent would look more grounded simply because i
 text. So the judge's evidence is fetched for every cited article in both modes. Cassettes and
 snapshots stay out of git (`evals/data/` is ignored) because they contain article excerpts.
 
+## Design decisions and lessons
+
+**Manual function calling, not the SDK's automatic loop.** The loop in `agent.py` owns every
+step, so it can enforce search, read and step budgets, force `publish_digest` on the last step,
+and record metrics per call. The model's turn is appended verbatim, because Gemini's thought
+signatures must come back unchanged or later turns lose their reasoning context.
+
+**The model cites ids; code renders links.** The model never writes a URL or an outlet name.
+It cites `[#id]` from the article list, and code turns ids into links. A hallucinated source
+can't reach a reader: an unknown id is rejected, the agent gets one chance to fix it, and any
+bullet still invalid is dropped.
+
+**Fall back instead of retrying the same thing.** A 404 (retired model) or 429 (quota) won't
+fix itself on a retry, so the caller moves to the next model. If the agent errors or never
+publishes, that topic falls back to the single-call pipeline. A worse digest beats no digest,
+and the fallback is recorded in the run metrics so it is visible.
+
+**Evaluate before claiming.** The first evaluation run showed only 40% of the agent's first
+`publish_digest` calls had valid citations. The article list shows `[#12]`, and the agent only
+accepted plain integers, so `"#12"` and `"12"` were thrown away. Accepting those forms (and
+logging what the model sent on a rejection) raised it to 80%. The same harness also kept a
+claim out of the README: grounding favoured the agent in run 1 (100% vs 96%) and the pipeline
+in run 2 (87% vs 96%), so it is reported as unsettled. The judge sees identical evidence for
+both modes; otherwise the agent would look more grounded just because it read more pages.
+
+**Record and replay the web.** News changes by the minute, so a comparison is only fair if
+both modes, and a re-run, see the same pages. Every `requests.get` in the evaluation goes
+through a cassette, and HTML is stored as extracted text only.
+
+**Test feeds from where they run.** Feeds that worked on a laptop failed on GitHub's runners:
+Indian Express and News18 returned 403, and VentureBeat and CoinDesk returned 429. Candidates
+were checked from a runner before any swap, and blocked outlets are still covered through
+Google News.
+
+**Private by default.** The repo and its Actions run pages are public, so configs only name
+secrets, never contain them. Private configs live in `DIGEST_CONFIG_<NAME>` secrets, are never
+archived, and are combined into one row in job summaries. One surprise: GitHub masks *every
+line* of a secret in logs, so a config line that was just `#` masked every `#` in the output.
+Secrets that hold multi-line YAML must not contain short, common lines.
+
 ## Network notes
 
 `truststore` makes Python verify TLS with the operating system's trust store. This is

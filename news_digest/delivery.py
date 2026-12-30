@@ -48,6 +48,7 @@ def resolve(destinations: list[Destination]) -> tuple[list[Target], list[str]]:
 
 # --- rendering ---
 
+
 def subject(topic_name: str, today: date | None = None) -> str:
     today = today or date.today()
     return f"Daily Digest: {topic_name} · {today.strftime('%d %b %Y')}"
@@ -65,11 +66,12 @@ def email_html(topic_name: str, digest: str, articles: list[Article], today: dat
         f'<p style="margin:0 0 18px;color:#656d76">{(today or date.today()).strftime("%A, %d %B %Y")}</p>'
         f"{items}"
         '<p style="margin:24px 0 0;color:#656d76;font-size:12px">Researched and written by the Daily '
-        'News Digest agent. Every story links to its source.</p></div>'
+        "News Digest agent. Every story links to its source.</p></div>"
     )
 
 
 # --- senders ---
+
 
 def send_email(recipients: str, subject_line: str, text: str, html_body: str) -> None:
     user = resolve_secret("SMTP_USER")

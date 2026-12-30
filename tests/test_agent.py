@@ -72,9 +72,13 @@ def test_publishes_directly(make_topic, articles):
 
 
 def test_read_then_publish_sends_article_text_back(make_topic, articles, monkeypatch, fake_response):
-    page = "<html><nav><p>Menu menu menu menu menu menu menu menu menu menu</p></nav>" \
-           "<p>The framework lets agents call tools across apps, released today under MIT.</p></html>"
-    monkeypatch.setattr(requests, "get", lambda url, **kw: fake_response(body=page, headers={"content-type": "text/html"}))
+    page = (
+        "<html><nav><p>Menu menu menu menu menu menu menu menu menu menu</p></nav>"
+        "<p>The framework lets agents call tools across apps, released today under MIT.</p></html>"
+    )
+    monkeypatch.setattr(
+        requests, "get", lambda url, **kw: fake_response(body=page, headers={"content-type": "text/html"})
+    )
     result, client = run(
         make_topic(), articles, [[call("read_article", id=1)], [publish(("Framework", "Tools.", [1]))]]
     )
@@ -185,9 +189,7 @@ def test_switches_model_on_quota_and_keeps_using_it(make_topic, articles, monkey
     monkeypatch.setattr(config, "MODELS", ["m1", "m2"])
     quota = errors.ClientError(429, {"error": {"code": 429, "message": "quota", "status": "X"}})
     monkeypatch.setattr(config, "AGENT_MAX_READS", 0)
-    result, client = run(
-        make_topic(), articles, [quota, [call("read_article", id=1)], [publish(("A", "b", [1]))]]
-    )
+    result, client = run(make_topic(), articles, [quota, [call("read_article", id=1)], [publish(("A", "b", [1]))]])
     assert [r.model for r in client.requests] == ["m1", "m2", "m2"]
 
 
@@ -221,5 +223,7 @@ def test_ids_written_as_citations_are_accepted_first_time(make_topic, articles):
 
 
 def test_rejection_shows_what_the_model_sent(make_topic, articles):
-    result, client = run(make_topic(), articles, [[publish(("Launch", "Big.", ["x9"]))], [publish(("Launch", "Big.", [0]))]])
+    result, client = run(
+        make_topic(), articles, [[publish(("Launch", "Big.", ["x9"]))], [publish(("Launch", "Big.", [0]))]]
+    )
     assert any("got article_ids=['x9']" in t for t in result.trace)

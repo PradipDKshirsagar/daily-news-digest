@@ -4,7 +4,7 @@ Only configs marked `public: true` are archived (configs/default.yaml is; privat
 are). Each delivered digest is saved as JSON under <site>/data/<date>/<slug>.json, run metrics
 under <site>/data/runs/<date>.json, and build() turns them into static HTML:
 
-    index.html          latest digests, 30-day stats, links to every day
+    index.html          latest digests, 30-day stats, evaluation trend, links to every day
     days/<date>.html    one day's digests
 
 Run:  python -m news_digest.site <site dir>
@@ -24,17 +24,20 @@ STATS_DAYS = 30
 
 # --- saving ---
 
+
 def digest_record(day: str, slug: str, name: str, digest: str, articles: list[Article]) -> dict:
     stories = []
     for headline, summary, ids in summarize.parse_bullets(digest):
         if not headline:
             continue  # e.g. "No new relevant news..."
         cited = summarize.cited_sources("".join(f"[#{i}]" for i in ids if i < len(articles)), articles)
-        stories.append({
-            "headline": headline,
-            "summary": summary,
-            "sources": [{"name": a.source, "url": a.link} for a in cited],
-        })
+        stories.append(
+            {
+                "headline": headline,
+                "summary": summary,
+                "sources": [{"name": a.source, "url": a.link} for a in cited],
+            }
+        )
     return {"date": day, "slug": slug, "name": name, "stories": stories}
 
 
@@ -54,13 +57,14 @@ def save_digest(site_dir: Path, day: str, slug: str, name: str, digest: str, art
 
 # --- loading ---
 
+
 def load_days(site_dir: Path) -> dict[str, list[dict]]:
     """{date: [digest records]}, newest date first."""
     days = {}
     data = site_dir / "data"
     if not data.is_dir():
         return {}
-    for d in sorted((p for p in data.iterdir() if p.is_dir() and p.name != "runs"), reverse=True):
+    for d in sorted((p for p in data.iterdir() if p.is_dir() and p.name not in ("runs", "evals")), reverse=True):
         records = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(d.glob("*.json"))]
         if records:
             days[d.name] = records
@@ -72,6 +76,14 @@ def load_runs(site_dir: Path) -> list[dict]:
     if not runs.is_dir():
         return []
     return [json.loads(f.read_text(encoding="utf-8")) for f in sorted(runs.glob("*.json"), reverse=True)]
+
+
+def load_evals(site_dir: Path) -> list[dict]:
+    """Evaluation reports (python -m evals run), newest first."""
+    evals = site_dir / "data" / "evals"
+    if not evals.is_dir():
+        return []
+    return [json.loads(f.read_text(encoding="utf-8")) for f in sorted(evals.glob("*.json"), reverse=True)]
 
 
 # --- rendering ---
@@ -104,14 +116,17 @@ def safe_url(url: str) -> str:
 
 
 def render_digest(record: dict) -> str:
-    stories = "".join(
-        f'<p class="story">• <b>{esc(s["headline"])}</b>'
-        + (f" — {esc(s['summary'])}" if s["summary"] else "")
-        + ' <span class="src">'
-        + " · ".join(f'<a href="{esc(safe_url(src["url"]))}">{esc(src["name"])}</a>' for src in s["sources"])
-        + "</span></p>"
-        for s in record["stories"]
-    ) or '<p class="muted">No new relevant news.</p>'
+    stories = (
+        "".join(
+            f'<p class="story">• <b>{esc(s["headline"])}</b>'
+            + (f" — {esc(s['summary'])}" if s["summary"] else "")
+            + ' <span class="src">'
+            + " · ".join(f'<a href="{esc(safe_url(src["url"]))}">{esc(src["name"])}</a>' for src in s["sources"])
+            + "</span></p>"
+            for s in record["stories"]
+        )
+        or '<p class="muted">No new relevant news.</p>'
+    )
     return f'<section class="card"><h3>{esc(record["name"])}</h3>{stories}</section>'
 
 
@@ -122,7 +137,7 @@ def page(title: str, body: str, root: str = "") -> str:
         f"<title>{esc(title)}</title><style>{CSS}</style></head><body><main>{body}"
         f'<p class="muted" style="margin-top:40px">Researched and written by the '
         f'<a href="{REPO}">Daily News Digest agent</a>, an open-source AI research agent. '
-        f"Every story links to its sources. <a href=\"{root}index.html\">All days</a></p>"
+        f'Every story links to its sources. <a href="{root}index.html">All days</a></p>'
         f"</main></body></html>"
     )
 
@@ -151,10 +166,44 @@ def stats_html(runs: list[dict]) -> str:
         for r in recent
     )
     return (
-        f"<h2>{'Last run' if len(recent) == 1 else f'Last {len(recent)} runs'}</h2><div class=\"stats\">"
+        f'<h2>{"Last run" if len(recent) == 1 else f"Last {len(recent)} runs"}</h2><div class="stats">'
         + "".join(f'<div class="stat"><b>{v}</b><span>{esc(label)}</span></div>' for v, label in tiles)
         + "</div><table><tr><th>Date</th><th>Articles</th><th>Searches</th><th>Reads</th><th>Stories</th>"
         f"<th>Fallbacks</th><th>Tokens</th><th>Time</th></tr>{rows}</table>"
+    )
+
+
+def evals_html(reports: list[dict]) -> str:
+    """Trend table: one row per evaluation run, agent vs single call."""
+    if not reports:
+        return ""
+
+    def cell(value, suffix=""):
+        if value is None:
+            return "–"
+        if isinstance(value, (int, float)) and abs(value) >= 100:
+            return f"{value:,.0f}{suffix}"
+        return f"{value}{suffix}"
+
+    rows = ""
+    for r in reports:
+        a, p = r["summary"].get("agent", {}), r["summary"].get("pipeline", {})
+        rows += (
+            f"<tr><td>{esc(r.get('date', ''))}</td>"
+            f"<td>{cell(a.get('first_try_valid_pct'), '%')}</td>"
+            f"<td>{cell(a.get('relevance'))} / {cell(p.get('relevance'))}</td>"
+            f"<td>{cell(a.get('grounded_yes_pct'), '%')} / {cell(p.get('grounded_yes_pct'), '%')}</td>"
+            f"<td>{cell(a.get('stories'))} / {cell(p.get('stories'))}</td>"
+            f"<td>{cell(a.get('tokens_per_digest'))} / {cell(p.get('tokens_per_digest'))}</td></tr>"
+        )
+    return (
+        "<h2>Evaluation: research agent vs single call</h2>"
+        '<p class="muted">Each run writes every topic both ways from the same article snapshot; a separate '
+        "model judges relevance (1–5) and whether every claim is supported. "
+        f'<a href="{REPO}#-evaluation-agent-vs-single-call-pipeline">Method</a></p>'
+        "<table><tr><th>Date</th><th>Agent: valid citations, 1st try</th><th>Relevance (agent / single)</th>"
+        "<th>Fully grounded</th><th>Stories</th><th>Tokens per digest</th></tr>"
+        f"{rows}</table>"
     )
 
 
@@ -168,20 +217,22 @@ def pretty_day(day: str) -> str:
 def build(site_dir: Path) -> list[Path]:
     """Writes index.html and days/<date>.html from the saved data. Returns the pages written."""
     site_dir = Path(site_dir)
-    days, runs = load_days(site_dir), load_runs(site_dir)
+    days, runs, evals = load_days(site_dir), load_runs(site_dir), load_evals(site_dir)
     (site_dir / "days").mkdir(parents=True, exist_ok=True)
     (site_dir / ".nojekyll").write_text("", encoding="utf-8")
     written = []
     for day, records in days.items():
         path = site_dir / "days" / f"{day}.html"
-        body = f"<h1>Daily Digest</h1><p class=\"muted\">{esc(pretty_day(day))}</p>" + "".join(map(render_digest, records))
+        body = f'<h1>Daily Digest</h1><p class="muted">{esc(pretty_day(day))}</p>' + "".join(
+            map(render_digest, records)
+        )
         path.write_text(page(f"Daily Digest · {day}", body, root="../"), encoding="utf-8")
         written.append(path)
 
     latest = next(iter(days.items()), None)
     body = (
         "<h1>📰 Daily News Digest</h1>"
-        "<p class=\"muted\">Every morning an AI research agent reads hundreds of Indian news articles, "
+        '<p class="muted">Every morning an AI research agent reads hundreds of Indian news articles, '
         "checks its sources with tools, and publishes the stories that matter, each linked to its source. "
         f'<a href="{REPO}">How it works</a></p>'
     )
@@ -191,10 +242,13 @@ def build(site_dir: Path) -> list[Path]:
     else:
         body += '<p class="muted">No digests yet.</p>'
     body += stats_html(runs)
+    body += evals_html(evals)
     if days:
-        body += "<h2>Archive</h2><p class=\"days\">" + "".join(
-            f'<a href="days/{esc(d)}.html">{esc(d)}</a>' for d in days
-        ) + "</p>"
+        body += (
+            '<h2>Archive</h2><p class="days">'
+            + "".join(f'<a href="days/{esc(d)}.html">{esc(d)}</a>' for d in days)
+            + "</p>"
+        )
     index = site_dir / "index.html"
     index.write_text(page("Daily News Digest", body), encoding="utf-8")
     written.append(index)

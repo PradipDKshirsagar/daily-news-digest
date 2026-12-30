@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+history
+evals
+tests
+configs/local
+_site
+**/__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache

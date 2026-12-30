@@ -21,8 +21,19 @@ def test_build_writes_index_and_day_pages_escaping_content(tmp_path, make_articl
     site.save_digest(tmp_path, "2026-12-30", "tech", "Tech", "• *<b>New</b>* — y. [#0]", arts)
     runs = tmp_path / "data" / "runs"
     runs.mkdir(parents=True)
-    totals = {"articles": 60, "searches": 1, "reads": 2, "tool_calls": 3, "stories": 5, "fallbacks": 0,
-              "self_corrections": 1, "model_calls": 4, "prompt_tokens": 9000, "output_tokens": 1000, "seconds": 12.5}
+    totals = {
+        "articles": 60,
+        "searches": 1,
+        "reads": 2,
+        "tool_calls": 3,
+        "stories": 5,
+        "fallbacks": 0,
+        "self_corrections": 1,
+        "model_calls": 4,
+        "prompt_tokens": 9000,
+        "output_tokens": 1000,
+        "seconds": 12.5,
+    }
     (runs / "2026-12-30T030000.json").write_text(json.dumps({"date": "2026-12-30", "topics": [], "totals": totals}))
 
     pages = site.build(tmp_path)
@@ -50,3 +61,26 @@ def test_second_run_on_the_same_day_adds_new_stories(tmp_path, make_article):
     site.save_digest(tmp_path, "2026-12-30", "tech", "Tech", "• *A* — x. [#0]", arts)
     path = site.save_digest(tmp_path, "2026-12-30", "tech", "Tech", "• *A* — x. [#0]\n\n• *B* — y. [#1]", arts)
     assert [s["headline"] for s in json.loads(path.read_text())["stories"]] == ["A", "B"]
+
+
+def test_evaluation_trend_is_rendered_newest_first(tmp_path):
+    evals = tmp_path / "data" / "evals"
+    evals.mkdir(parents=True)
+    for name, valid, rel in [("2026-12-30-1", 40.0, 4.35), ("2026-12-30-2", 80.0, 4.26)]:
+        summary = {
+            "agent": {
+                "first_try_valid_pct": valid,
+                "relevance": rel,
+                "grounded_yes_pct": 87.0,
+                "stories": 23,
+                "tokens_per_digest": 11645.0,
+            },
+            "pipeline": {"relevance": 4.08, "grounded_yes_pct": 96.0, "stories": 25, "tokens_per_digest": None},
+        }
+        (evals / f"{name}.json").write_text(json.dumps({"date": "2026-12-30", "summary": summary}))
+    site.build(tmp_path)
+    index = (tmp_path / "index.html").read_text()
+    assert "Evaluation: research agent vs single call" in index
+    assert index.index("80.0%") < index.index("40.0%")  # newest first
+    assert "4.26 / 4.08" in index and "11,645 / –" in index
+    assert not (tmp_path / "days" / "evals.html").exists()  # not mistaken for a day

@@ -9,7 +9,9 @@ def post(webhook_url: str, text: str, attempts: int = 3, sleep=time.sleep) -> No
     error = ""
     for attempt in range(1, attempts + 1):
         try:
-            res = requests.post(webhook_url, json={"text": text, "unfurl_links": False, "unfurl_media": False}, timeout=10)
+            res = requests.post(
+                webhook_url, json={"text": text, "unfurl_links": False, "unfurl_media": False}, timeout=10
+            )
             if res.ok:
                 return
             # Slack explains failures in the body (e.g. invalid_payload, no_service)
@@ -19,5 +21,5 @@ def post(webhook_url: str, text: str, attempts: int = 3, sleep=time.sleep) -> No
         except requests.RequestException as e:
             error = str(e)
         if attempt < attempts:
-            sleep(2 ** attempt)
+            sleep(2**attempt)
     raise RuntimeError(f"Slack webhook failed after {attempts} attempts: {error}")

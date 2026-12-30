@@ -33,8 +33,13 @@ class TestParseFeed:
 
     def test_google_news_strips_source_suffix_and_ignores_summary(self):
         content = rss(
-            ("GLM 5.4 released - Reuters", "https://news.google.com/a", NOW - 60, "GLM 5.4 released",
-             '<source url="https://reuters.com">Reuters</source>')
+            (
+                "GLM 5.4 released - Reuters",
+                "https://news.google.com/a",
+                NOW - 60,
+                "GLM 5.4 released",
+                '<source url="https://reuters.com">Reuters</source>',
+            )
         )
         [a] = sources.parse_feed(content, None, CUTOFF, is_google=True)
         assert (a.title, a.source, a.description) == ("GLM 5.4 released", "Reuters", "")

@@ -28,8 +28,18 @@ from .models import Destination
 
 PROFILE_KEYS = {"name", "public", "slack_webhook", "deliver", "topics"}
 TOPIC_KEYS = {
-    "preset", "name", "slug", "focus", "queries", "region", "language",
-    "outlet_feeds", "preferred_sources", "hn_keywords", "slack_webhook", "deliver",
+    "preset",
+    "name",
+    "slug",
+    "focus",
+    "queries",
+    "region",
+    "language",
+    "outlet_feeds",
+    "preferred_sources",
+    "hn_keywords",
+    "slack_webhook",
+    "deliver",
 }
 DELIVERY_KINDS = ("slack", "email")
 SECRET_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
@@ -82,10 +92,7 @@ def secret_name(where: str, value, kind: str = "slack") -> str:
     if not isinstance(value, str) or not value.strip():
         raise ConfigError(f"{where}: '{kind}' must be the name of a secret, e.g. {example}.")
     value = value.strip()
-    raw = (
-        value.startswith("http") and "a URL"
-        or "@" in value and "an email address"
-    )
+    raw = value.startswith("http") and "a URL" or "@" in value and "an email address"
     if raw:
         raise ConfigError(
             f"{where}: '{kind}' looks like {raw}. This repo is public, so never put addresses "
@@ -165,7 +172,7 @@ def parse_topic(raw, where: str) -> tuple[Topic, list[Destination]]:
             raise ConfigError(f"{where}: 'focus' must be text.")
         fields["focus"] = " ".join(raw["focus"].split())
 
-    name = fields.get("name") or base.name
+    name = fields.get("name") or (base.name if base else "")
     if "slug" in raw:
         slug = str(raw["slug"]).strip().lower()
     elif base and "name" not in raw:
@@ -215,7 +222,8 @@ def parse_profile(data, key: str, source: str = "") -> Profile:
     if not isinstance(raw_topics, list) or not raw_topics:
         raise ConfigError(f"{source}: 'topics' must be a non-empty list.")
 
-    topics, topic_destinations = [], {}
+    topics: list[Topic] = []
+    topic_destinations: dict[str, list[Destination]] = {}
     for n, raw in enumerate(raw_topics, 1):
         label = raw.get("name") or raw.get("preset") if isinstance(raw, dict) else raw
         topic, dests = parse_topic(raw, f"{source}: topic {n}" + (f" ({label})" if label else ""))
@@ -225,13 +233,16 @@ def parse_profile(data, key: str, source: str = "") -> Profile:
         if dests:
             topic_destinations[topic.slug] = dests
 
-    name = data.get("name") if isinstance(data.get("name"), str) else key
+    name = data["name"] if isinstance(data.get("name"), str) else key
     public = data.get("public", False)
     if not isinstance(public, bool):
         raise ConfigError(f"{source}: 'public' must be true or false.")
     return Profile(
-        key=key, name=name, topics=topics,
-        destinations=parse_destinations(source, data), topic_destinations=topic_destinations,
+        key=key,
+        name=name,
+        topics=topics,
+        destinations=parse_destinations(source, data),
+        topic_destinations=topic_destinations,
         public=public,
     )
 
@@ -275,7 +286,7 @@ def secret_configs() -> dict[str, str]:
 
 def secret_key(secret: str) -> str:
     """DIGEST_CONFIG_PRADIP -> pradip, the same key a configs/pradip.yaml file would get."""
-    return slugify(secret[len(SECRET_CONFIG_PREFIX):]) or "config"
+    return slugify(secret[len(SECRET_CONFIG_PREFIX) :]) or "config"
 
 
 def config_files(directory: Path) -> list[Path]:

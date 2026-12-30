@@ -15,14 +15,16 @@ DATA, RESULTS = ROOT / "data", ROOT / "results"
 
 
 def main(argv=None) -> None:
-    parser = argparse.ArgumentParser(prog="python -m evals", description=__doc__,
-                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        prog="python -m evals", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     sub = parser.add_subparsers(dest="cmd", required=True)
     snap = sub.add_parser("snapshot", help="save today's candidate articles per topic")
     snap.add_argument("-c", "--config", type=Path, default=ROOT.parent / "configs" / "default.yaml")
     run = sub.add_parser("run", help="evaluate agent vs pipeline on a snapshot")
     run.add_argument("data_dir", nargs="?", type=Path, help="snapshot directory (default: newest)")
     run.add_argument("--replay-only", action="store_true", help="fail instead of fetching unrecorded pages")
+    run.add_argument("--results-dir", type=Path, help=f"where to write results (default: {RESULTS})")
     args = parser.parse_args(argv)
 
     import truststore
@@ -40,10 +42,11 @@ def main(argv=None) -> None:
     if data_dir is None:
         sys.exit("No snapshot found. Run: python -m evals snapshot")
     report = harness.evaluate(data_dir, summarize.make_client(), record=not args.replay_only)
-    RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / f"{report['date']}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    out = args.results_dir or RESULTS
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{report['date']}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     md = harness.markdown(report["summary"], report["date"], report["topics"])
-    (RESULTS / f"{report['date']}.md").write_text(md, encoding="utf-8")
+    (out / f"{report['date']}.md").write_text(md, encoding="utf-8")
     metrics.write_job_summary(md)
     print("\n" + md)
 

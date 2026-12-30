@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daily-news-digest"
+version = "1.0.0"
+description = "An autonomous AI research agent (Gemini tool calling) that reads the news daily, verifies its sources, and delivers cited digests by email, Slack and a public site."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Pradip Kshirsagar" }]
+requires-python = ">=3.13"
+keywords = ["ai-agent", "llm", "gemini", "tool-calling", "news", "rss", "evaluation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Compatible ranges for installing as a package; requirements.txt pins the exact
+# versions the scheduled workflow uses.
+dependencies = [
+    "google-genai>=3.12,<4",
+    "feedparser>=6.0.14,<7",
+    "requests>=2.34,<3",
+    "truststore>=0.10,<1",
+    "PyYAML>=6.0.5,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2", "pytest-cov>=7.1", "ruff>=0.17", "mypy>=2.5", "types-requests", "types-PyYAML"]
+
+[project.scripts]
+news-digest = "news_digest.main:main"
+
+[project.urls]
+Homepage = "https://github.com/PradipDKshirsagar/daily-news-digest"
+"Live digests" = "https://pradipdkshirsagar.github.io/daily-news-digest/"
+
+[tool.setuptools]
+packages = ["news_digest"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = ["E501"] # long strings in prompts and HTML templates read better unwrapped
+
+[tool.mypy]
+python_version = "3.13"
+packages = ["news_digest", "evals"]
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["news_digest", "evals"]

@@ -7,7 +7,6 @@ import requests
 from google.genai import types
 
 from evals import harness
-from news_digest.models import Article
 
 NOW = time.time()
 
@@ -30,28 +29,38 @@ class FakeGemini:
         if getattr(config, "tools", None):
             calls = self.agent_turns.pop(0)
             content = types.Content(role="model", parts=[types.Part(function_call=c) for c in calls])
-            return SimpleNamespace(candidates=[SimpleNamespace(content=content)], function_calls=calls,
-                                   usage_metadata=usage)
+            return SimpleNamespace(
+                candidates=[SimpleNamespace(content=content)], function_calls=calls, usage_metadata=usage
+            )
         return SimpleNamespace(text=self.pipeline_text, usage_metadata=usage)
 
 
 def publish(*bullets):
-    return [types.FunctionCall(name="publish_digest", args={
-        "bullets": [{"headline": h, "summary": s, "article_ids": ids} for h, s, ids in bullets]})]
+    return [
+        types.FunctionCall(
+            name="publish_digest",
+            args={"bullets": [{"headline": h, "summary": s, "article_ids": ids} for h, s, ids in bullets]},
+        )
+    ]
 
 
 @pytest.fixture
 def snap(tmp_path, make_topic, make_article):
     topic = make_topic(slug="tech", name="Tech", focus="Indian tech")
-    arts = [make_article(0, title="UPI rules", source="Mint", preferred=True, description="RBI sets rules"),
-            make_article(1, title="Startup raises", source="Blog")]
+    arts = [
+        make_article(0, title="UPI rules", source="Mint", preferred=True, description="RBI sets rules"),
+        make_article(1, title="Startup raises", source="Blog"),
+    ]
     harness.save_snapshot(tmp_path / "2026-12-30", topic, arts, NOW)
     return tmp_path / "2026-12-30", topic, arts
 
 
 def page(text):
-    return SimpleNamespace(status_code=200, headers={"content-type": "text/html"},
-                           text=f"<html><nav><p>{'menu ' * 20}</p></nav><p>{text}</p></html>")
+    return SimpleNamespace(
+        status_code=200,
+        headers={"content-type": "text/html"},
+        text=f"<html><nav><p>{'menu ' * 20}</p></nav><p>{text}</p></html>",
+    )
 
 
 def test_snapshot_round_trip(snap):
@@ -114,10 +123,19 @@ def test_errors_are_recorded_not_raised(snap):
 
 def test_judge_scores_by_story_number_and_sees_evidence(snap):
     _, topic, arts = snap
-    r = harness.write(topic, arts, NOW, "pipeline",
-                      FakeGemini(pipeline_text="• *UPI rules* — RBI sets rules. [#0]\n• *Startup* — raises. [#1]"))
-    client = FakeGemini(judge={"stories": [{"n": 2, "relevance": 2, "grounded": "partial"},
-                                           {"n": 1, "relevance": 5, "grounded": "yes"}], "duplicates": 0})
+    r = harness.write(
+        topic,
+        arts,
+        NOW,
+        "pipeline",
+        FakeGemini(pipeline_text="• *UPI rules* — RBI sets rules. [#0]\n• *Startup* — raises. [#1]"),
+    )
+    client = FakeGemini(
+        judge={
+            "stories": [{"n": 2, "relevance": 2, "grounded": "partial"}, {"n": 1, "relevance": 5, "grounded": "yes"}],
+            "duplicates": 0,
+        }
+    )
     j = harness.judge(topic, r, client, lambda url: "Full text from the page" if url.endswith("/0") else "")
     assert [s["relevance"] for s in j["stories"]] == [5, 2]
     assert j["model"] == harness.JUDGE_MODELS[0]
@@ -133,12 +151,23 @@ def test_judge_failure_is_reported(snap):
 
 
 def test_aggregate_and_markdown():
-    src = lambda name, preferred: {"name": name, "url": "u", "preferred": preferred, "title": "t", "description": ""}
-    a = harness.DigestResult("t1", "agent", stories=[
-        {"headline": "A", "summary": "", "sources": [src("Mint", True)]},
-        {"headline": "B", "summary": "", "sources": [src("Blog", False), src("Mint", True)]},
-    ], searches=1, reads=2, tokens=1000, seconds=3.0, first_try_valid=False,
-        judge={"stories": [{"relevance": 5, "grounded": "yes"}, {"relevance": 3, "grounded": "no"}], "duplicates": 1})
+    def src(name, preferred):
+        return {"name": name, "url": "u", "preferred": preferred, "title": "t", "description": ""}
+
+    a = harness.DigestResult(
+        "t1",
+        "agent",
+        stories=[
+            {"headline": "A", "summary": "", "sources": [src("Mint", True)]},
+            {"headline": "B", "summary": "", "sources": [src("Blog", False), src("Mint", True)]},
+        ],
+        searches=1,
+        reads=2,
+        tokens=1000,
+        seconds=3.0,
+        first_try_valid=False,
+        judge={"stories": [{"relevance": 5, "grounded": "yes"}, {"relevance": 3, "grounded": "no"}], "duplicates": 1},
+    )
     failed = harness.DigestResult("t2", "agent", error="RuntimeError: x")
     s = harness.aggregate([a, failed])
     assert s["relevance"] == 4.0 and s["grounded_yes_pct"] == 50.0 and s["grounded_no_pct"] == 50.0
@@ -167,3 +196,32 @@ def test_evaluate_runs_both_modes_and_records_judge_evidence(snap, monkeypatch):
     assert report["summary"]["agent"]["relevance"] == 4.0
     assert fetched == ["https://example.com/0"]  # fetched once, then replayed for the second mode
     assert "https://example.com/0" in json.loads((data_dir / "cassette.json").read_text())
+
+
+def test_cli_snapshot_and_run(tmp_path, monkeypatch, make_article):
+    from evals import __main__ as cli
+
+    monkeypatch.setattr(cli, "DATA", tmp_path / "data")
+    monkeypatch.setattr(cli, "RESULTS", tmp_path / "results")
+    config_file = tmp_path / "default.yaml"
+    config_file.write_text("topics: [{name: Tech, slug: tech, queries: [x]}]\n")
+    monkeypatch.setattr(harness.sources, "collect_articles", lambda topic, seen, now: [make_article(0)])
+    cli.main(["snapshot", "-c", str(config_file)])
+    [day] = (tmp_path / "data").iterdir()
+    assert (day / "tech.json").exists()
+
+    fake = {"summary": {"agent": harness.aggregate([])}, "date": day.name, "topics": ["tech"], "results": []}
+    monkeypatch.setattr(cli.summarize, "make_client", lambda: None)
+    monkeypatch.setattr(harness, "evaluate", lambda data_dir, client, record=True: fake)
+    cli.main(["run"])
+    assert (tmp_path / "results" / f"{day.name}.md").exists()
+    assert json.loads((tmp_path / "results" / f"{day.name}.json").read_text())["topics"] == ["tech"]
+
+
+def test_cli_run_without_snapshot_explains(tmp_path, monkeypatch):
+    from evals import __main__ as cli
+
+    (tmp_path / "data").mkdir()
+    monkeypatch.setattr(cli, "DATA", tmp_path / "data")
+    with pytest.raises(SystemExit, match="No snapshot found"):
+        cli.main(["run"])

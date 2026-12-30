@@ -5,8 +5,11 @@ from news_digest.metrics import TopicMetrics
 
 
 def usage(prompt, out, thoughts=None):
-    return SimpleNamespace(usage_metadata=SimpleNamespace(
-        prompt_token_count=prompt, candidates_token_count=out, thoughts_token_count=thoughts))
+    return SimpleNamespace(
+        usage_metadata=SimpleNamespace(
+            prompt_token_count=prompt, candidates_token_count=out, thoughts_token_count=thoughts
+        )
+    )
 
 
 def test_record_usage_counts_calls_and_tokens():
@@ -33,8 +36,21 @@ def test_count_stories():
 
 def test_summary_collapses_private_topics_and_totals_everything():
     rows = [
-        TopicMetrics("default", "tech", "Tech", public=True, articles=60, searches=1, reads=2, stories=5,
-                     publish_attempts=2, model_calls=3, prompt_tokens=1000, output_tokens=200, seconds=4.0),
+        TopicMetrics(
+            "default",
+            "tech",
+            "Tech",
+            public=True,
+            articles=60,
+            searches=1,
+            reads=2,
+            stories=5,
+            publish_attempts=2,
+            model_calls=3,
+            prompt_tokens=1000,
+            output_tokens=200,
+            seconds=4.0,
+        ),
         TopicMetrics("pradip", "secret-a", "Secret A", articles=10, stories=2, fallback=True, seconds=1.0),
         TopicMetrics("pradip", "secret-b", "Secret B", status="failed", seconds=0.5),
     ]

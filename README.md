@@ -7,6 +7,9 @@
 India news · Economy & business · Technology · Sports · Education & jobs, or any topic each user configures in YAML
 
 [![Tests](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/tests.yml/badge.svg)](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/tests.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https://pradipdkshirsagar.github.io/daily-news-digest/badges/coverage.json)](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/tests.yml)
+[![Ruff](https://img.shields.io/badge/lint-ruff-D7FF64?logo=ruff&logoColor=black)](https://docs.astral.sh/ruff/)
+[![mypy](https://img.shields.io/badge/types-mypy-2A6DB2)](https://mypy-lang.org/)
 [![Daily digest](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/daily-digest.yml/badge.svg)](https://github.com/PradipDKshirsagar/daily-news-digest/actions/workflows/daily-digest.yml)
 ![Python](https://img.shields.io/badge/python-3.15-3776AB?logo=python&logoColor=white)
 ![Gemini](https://img.shields.io/badge/LLM-Gemini-8E75B2?logo=googlegemini&logoColor=white)
@@ -26,6 +29,14 @@ works as a research agent**: it decides which stories matter, **reads articles a
 for better sources using tools**, and publishes the top 5 per topic. Every bullet must
 **cite a real article**, or the agent is told to fix it. The digest lands in each user's
 inbox or Slack. No human in the loop.
+
+### 🎯 Results at a glance
+
+- **Live:** runs every morning on GitHub Actions and publishes to a [public archive site](https://pradipdkshirsagar.github.io/daily-news-digest/), with per-run metrics (tool calls, tokens, time).
+- **Measured, not assumed:** an [evaluation harness](#-evaluation-agent-vs-single-call-pipeline) compares the agent with a single-call pipeline on identical, replayed inputs, scored by an LLM judge. It runs weekly, and the site shows the trend.
+- **The evaluation found a real bug:** valid citations on the agent's first try went from **40% to 80%** after fixing how it parsed article ids. It also showed what's *not* settled yet: grounding flipped between runs, so no claim is made there.
+- **Designed for failure:** model fallback on quota or retirement errors, pipeline fallback if the agent fails, bounded search/read/step budgets, citation guardrails, per-topic isolation and loud alerts.
+- **Engineering:** 177 offline tests (96% coverage), ruff and mypy in CI, a Docker image, `pyproject.toml` packaging and a [CHANGELOG](CHANGELOG.md). Design trade-offs and lessons are in [ARCHITECTURE.md](ARCHITECTURE.md#design-decisions-and-lessons).
 
 ### 📊 One real run (29 Dec 2026, the five topics in `configs/default.yaml`)
 
@@ -170,7 +181,7 @@ agent loop and use one call per topic (fewer Gemini requests).
 - **Self-healing.** Gemini calls retry with backoff and fall back to another model on quota or retirement errors; Slack posts retry on rate limits and outages; failing feeds are skipped.
 - **Fails loudly.** If a topic can't be produced, a ⚠️ alert goes to that topic's destinations and the scheduled job is marked failed. Other topics still run.
 - **Tolerant of model slips.** If the model writes Markdown `**bold**`, numbered lines or grouped citations like `[#3, #7]`, the output is repaired rather than losing the story.
-- **Tested.** 174 offline tests, including a scripted fake Gemini client that exercises the agent loop. They cover tool calls, self-correction, budgets, model fallback, user configs and their error messages, email and Slack delivery, parsing, ranking, history, retries, run metrics, the archive site and the evaluation harness, and they run on every push.
+- **Tested.** 177 offline tests (96% coverage), including a scripted fake Gemini client that exercises the agent loop. They cover tool calls, self-correction, budgets, model fallback, user configs and their error messages, email and Slack delivery, parsing, ranking, history, retries, run metrics, the archive site and the evaluation harness. CI runs them on every push, with ruff, mypy and a Docker build.
 - **Measured.** Every run reports articles, tool calls, stories, model calls, tokens and time per topic on the Actions run page, and the public site keeps 30-day totals.
 
 ## 📈 Evaluation: agent vs single-call pipeline
@@ -224,7 +235,9 @@ python -m evals snapshot   # save today's articles (network, no API key)
 python -m evals run        # both modes + judge (needs GEMINI_API_KEY); writes evals/results/<date>.md
 ```
 
-Or run **Actions → Evaluate agent vs pipeline**: the table appears on the run's summary page.
+The **Evaluate agent vs pipeline** workflow runs this every Monday (or on demand from Actions):
+the table appears on the run's summary page, and each result is added to the evaluation trend
+table on the [archive site](https://pradipdkshirsagar.github.io/daily-news-digest/).
 The judge is an LLM from the same model family, so treat its scores as a consistent
 comparison between the two modes rather than an absolute measure.
 
@@ -343,7 +356,7 @@ message templates and per-message fees, and unofficial tools break WhatsApp's te
 ```bash
 git clone https://github.com/PradipDKshirsagar/daily-news-digest.git && cd daily-news-digest
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install -r requirements-dev.txt && pip install -e .   # or: pip install -e ".[dev]"
 
 export GEMINI_API_KEY=...            # get one at https://aistudio.google.com/apikey
 python3 digest_agent.py                    # every config in configs/, printed locally
@@ -355,6 +368,14 @@ python3 digest_agent.py --list-presets     # the built-in topics
 export SLACK_WEBHOOK_URL=...               # deliver instead of printing
 export PRADIP_EMAIL=... SMTP_USER=... SMTP_PASSWORD=...   # any secret a config names
 python3 digest_agent.py --send-test        # test every destination
+news-digest --check                        # same CLI, installed by pip; validates every config
+```
+
+Or with Docker (configs are baked in; mount a volume to keep the 7-day memory):
+
+```bash
+docker build -t news-digest .
+docker run --rm -e GEMINI_API_KEY -v digest-history:/app/history news-digest tech
 ```
 
 ## ⏰ Run it every day (GitHub Actions)
@@ -382,7 +403,7 @@ branch and turn on **Settings → Pages → Deploy from branch → gh-pages**.
 | LLM and agent | Google Gemini (`google-genai`), manual function calling, model fallback |
 | Data sources | RSS/Atom via `feedparser`, Google News RSS (multi-region, multilingual), Hacker News Firebase API |
 | Delivery | SMTP email (`smtplib`, HTML + text), Slack Incoming Webhooks |
-| Scheduling and CI | GitHub Actions (cron, Actions cache for memory), pytest on every push |
+| Scheduling and CI | GitHub Actions (cron, Actions cache for memory, weekly evaluation), pytest + coverage, ruff, mypy, Docker build |
 | Runtime | Python 3.15, `requests`, `truststore` |
 
 ## 🏗️ Project structure
@@ -408,12 +429,16 @@ news_digest/
 └── main.py                orchestration, per-topic isolation, failure alerts
 evals/                     agent vs pipeline: snapshots, record/replay, LLM judge, scores
 tests/                     offline tests, no network or API key:  python -m pytest
+pyproject.toml             packaging, the news-digest command, ruff/mypy/pytest/coverage settings
+Dockerfile                 container image:  docker run news-digest --help
+CHANGELOG.md               release notes
 ```
 
 ## 📚 More
 
-- [ARCHITECTURE.md](ARCHITECTURE.md): design goals, run lifecycle, agent loop internals, failure handling
+- [ARCHITECTURE.md](ARCHITECTURE.md): design goals, run lifecycle, agent loop internals, failure handling, design decisions and lessons
 - [CONTRIBUTING.md](CONTRIBUTING.md): dev setup and a step-by-step guide to adding a topic
+- [CHANGELOG.md](CHANGELOG.md): release notes
 - [LICENSE](LICENSE): MIT
 
 ## 🛣️ Roadmap

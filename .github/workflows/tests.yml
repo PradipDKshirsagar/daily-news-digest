@@ -8,6 +8,32 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    name: Lint, format and type checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.15
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.15"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint (ruff)
+        run: ruff check .
+
+      - name: Check formatting (ruff)
+        run: ruff format --check .
+
+      - name: Type check (mypy)
+        run: mypy
+
   pytest:
     name: Offline test suite (pytest)
     runs-on: ubuntu-latest
@@ -25,5 +51,71 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements-dev.txt
 
-      - name: Run tests
-        run: python -m pytest -q
+      - name: Run tests with coverage
+        run: python -m pytest -q --cov --cov-report=term --cov-report=json:coverage.json
+
+      - name: Report coverage
+        run: |
+          pct=$(python -c "import json; print(round(json.load(open('coverage.json'))['totals']['percent_covered']))")
+          echo "### Test coverage: ${pct}%" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.json
+
+  docker:
+    name: Docker image builds and runs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Build the image
+        run: docker build -t news-digest .
+
+      - name: Validate configs inside the image
+        run: docker run --rm news-digest --check
+
+  coverage-badge:
+    name: Publish the coverage badge (main only)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: pytest
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # writes badges/coverage.json to the gh-pages branch
+    concurrency:
+      group: gh-pages-publish
+      cancel-in-progress: false
+    steps:
+      - name: Download coverage
+        uses: actions/download-artifact@v4
+        with:
+          name: coverage
+
+      - name: Check out the archive site (gh-pages)
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: _site
+
+      - name: Write the badge (shields.io endpoint format)
+        run: |
+          pct=$(python3 -c "import json; print(round(json.load(open('coverage.json'))['totals']['percent_covered']))")
+          color=$([ "$pct" -ge 90 ] && echo brightgreen || ([ "$pct" -ge 75 ] && echo yellow || echo red))
+          mkdir -p _site/badges
+          printf '{"schemaVersion":1,"label":"coverage","message":"%s%%","color":"%s"}\n' "$pct" "$color" > _site/badges/coverage.json
+
+      - name: Publish
+        working-directory: _site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo "Badge unchanged" && exit 0
+          git commit -m "Coverage badge"
+          git pull --rebase -q origin gh-pages
+          git push

@@ -13,8 +13,13 @@ def title(text):
 @pytest.fixture
 def setup(monkeypatch, tmp_path, make_article, make_topic):
     """Stubs fetching, Gemini and Slack; returns a dict recording what happened."""
-    for var in ("SLACK_WEBHOOK_URL", "SLACK_WEBHOOK_URL_TEST", "SLACK_WEBHOOK_URL_OTHER",
-                "DIGEST_SECRETS", "ASHA_HOOK"):
+    for var in (
+        "SLACK_WEBHOOK_URL",
+        "SLACK_WEBHOOK_URL_TEST",
+        "SLACK_WEBHOOK_URL_OTHER",
+        "DIGEST_SECRETS",
+        "ASHA_HOOK",
+    ):
         monkeypatch.delenv(var, raising=False)
     state = {
         "posts": [],
@@ -132,7 +137,8 @@ def test_agent_mode_uses_agent_result_including_searched_articles(setup, monkeyp
     found = make_article(9, title="Found by search", link="https://found", source="Reuters")
     pool = setup["articles"] + [found]
     monkeypatch.setattr(
-        main.agent, "run_agent",
+        main.agent,
+        "run_agent",
         lambda topic, articles, seen, client=None: SimpleNamespace(
             digest="• *Found* — x. [#2]", cited=[found], articles=pool
         ),
@@ -163,8 +169,9 @@ def write_config(directory, name, text):
 
 def test_runs_every_config_file_with_its_own_webhook_and_history(setup, monkeypatch, tmp_path):
     write_config(config.CONFIG_DIR, "default.yaml", "topics: [{name: Owner news, queries: [x]}]\n")
-    write_config(config.CONFIG_DIR, "asha.yaml",
-                 "slack_webhook: ASHA_HOOK\ntopics: [{name: Cricket, queries: [IPL]}]\n")
+    write_config(
+        config.CONFIG_DIR, "asha.yaml", "slack_webhook: ASHA_HOOK\ntopics: [{name: Cricket, queries: [IPL]}]\n"
+    )
     write_config(config.CONFIG_DIR / "examples", "ignored.yaml", "topics: [{name: Nope, queries: [x]}]\n")
     monkeypatch.setenv("SLACK_WEBHOOK_URL", "https://owner")
     monkeypatch.setenv("DIGEST_SECRETS", json.dumps({"ASHA_HOOK": "https://asha"}))
@@ -182,15 +189,21 @@ def test_runs_every_config_file_with_its_own_webhook_and_history(setup, monkeypa
 def test_config_from_secret_runs_like_a_file(setup, monkeypatch):
     write_config(config.CONFIG_DIR, "default.yaml", "topics: [{name: Owner news, queries: [x]}]\n")
     monkeypatch.setenv("SLACK_WEBHOOK_URL", "https://owner")
-    monkeypatch.setenv("DIGEST_SECRETS", json.dumps({
-        "DIGEST_CONFIG_PRADIP": "topics: [{name: Cricket, queries: [IPL]}]\n",
-        "DIGEST_CONFIG_EMPTY": "",
-    }))
+    monkeypatch.setenv(
+        "DIGEST_SECRETS",
+        json.dumps(
+            {
+                "DIGEST_CONFIG_PRADIP": "topics: [{name: Cricket, queries: [IPL]}]\n",
+                "DIGEST_CONFIG_EMPTY": "",
+            }
+        ),
+    )
 
     main.main([])
 
     assert sorted(title(text) for _, text in setup["posts"]) == [
-        "*Daily Digest: Cricket*", "*Daily Digest: Owner news*",
+        "*Daily Digest: Cricket*",
+        "*Daily Digest: Owner news*",
     ]
     assert (config.HISTORY_DIR / "pradip" / "cricket.json").exists()  # same key as pradip.yaml
 
@@ -290,8 +303,11 @@ def test_shipped_configs_are_valid():
 
 def test_public_config_is_archived_and_private_one_is_not(setup, monkeypatch, tmp_path):
     site_dir, summary = tmp_path / "site", tmp_path / "summary.md"
-    write_config(config.CONFIG_DIR, "default.yaml",
-                 "public: true\ntopics: [{name: India news, slug: india-news, queries: [x]}]\n")
+    write_config(
+        config.CONFIG_DIR,
+        "default.yaml",
+        "public: true\ntopics: [{name: India news, slug: india-news, queries: [x]}]\n",
+    )
     monkeypatch.setenv("DIGEST_CONFIG_PRADIP", "topics: [{name: Secret hobby, slug: hobby, queries: [x]}]\n")
     monkeypatch.setenv("SLACK_WEBHOOK_URL", "https://owner")
     monkeypatch.setenv("DIGEST_SITE_DIR", str(site_dir))
@@ -302,8 +318,13 @@ def test_public_config_is_archived_and_private_one_is_not(setup, monkeypatch, tm
     [day_dir] = [p for p in (site_dir / "data").iterdir() if p.name != "runs"]
     assert [p.name for p in day_dir.iterdir()] == ["india-news.json"]
     record = json.loads((day_dir / "india-news.json").read_text())
-    assert record["stories"] == [{"headline": "Agent launch", "summary": "big.",
-                                  "sources": [{"name": "Example", "url": "https://example.com/0"}]}]
+    assert record["stories"] == [
+        {
+            "headline": "Agent launch",
+            "summary": "big.",
+            "sources": [{"name": "Example", "url": "https://example.com/0"}],
+        }
+    ]
     [run_file] = (site_dir / "data" / "runs").iterdir()
     run = json.loads(run_file.read_text())
     assert [t["slug"] for t in run["topics"]] == ["india-news"]  # private topic never published

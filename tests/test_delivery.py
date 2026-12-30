@@ -37,7 +37,7 @@ class TestRendering:
     def test_html_items_escape_text_and_link_sources(self, articles):
         first, second = summarize.render_html_items(DIGEST, articles)
         assert first == (
-            '• <b>AT&amp;T &lt;launch&gt;</b> — Big &amp; new. '
+            "• <b>AT&amp;T &lt;launch&gt;</b> — Big &amp; new. "
             '<a href="https://a.com/x?y=1&amp;z=2">R&amp;D Times</a> · <a href="https://b.com/2">Wire</a>'
         )
         assert second == '• <b>Second</b> — More. <a href="https://b.com/2">Wire</a>'
@@ -49,6 +49,7 @@ class TestRendering:
 
     def test_subject(self):
         assert delivery.subject("Crypto", date(2026, 12, 29)) == "Daily Digest: Crypto · 29 Dec 2026"
+
 
 class FakeSMTP:
     instances = []
@@ -92,8 +93,13 @@ class TestEmail:
         assert parts == ["text/plain", "text/html"]
 
     def test_starttls_on_other_ports_and_custom_from(self, secrets):
-        secrets.update(SMTP_USER="u", SMTP_PASSWORD="p", SMTP_HOST="smtp-relay.brevo.com",
-                       SMTP_PORT="587", EMAIL_FROM="Digest <digest@me.dev>")
+        secrets.update(
+            SMTP_USER="u",
+            SMTP_PASSWORD="p",
+            SMTP_HOST="smtp-relay.brevo.com",
+            SMTP_PORT="587",
+            EMAIL_FROM="Digest <digest@me.dev>",
+        )
         delivery.send_email("a@x.com", "S", "t", "<p>h</p>")
         [s] = FakeSMTP.instances
         assert (s.host, s.port) == ("smtp-relay.brevo.com", 587)
@@ -167,7 +173,9 @@ def test_send_test_and_missing_secret_exit_code(monkeypatch, tmp_path, secrets, 
         "deliver: [{email: ASHA_EMAIL}, {slack: ASHA_HOOK}]\ntopics: [{name: Cricket, queries: [IPL]}]\n"
     )
     monkeypatch.setattr(config, "CONFIG_DIR", tmp_path / "configs")
-    monkeypatch.setattr(main.delivery, "resolve", lambda dests: ([Target("email", "a@x.com", "email:ASHA_EMAIL")], ["ASHA_HOOK"]))
+    monkeypatch.setattr(
+        main.delivery, "resolve", lambda dests: ([Target("email", "a@x.com", "email:ASHA_EMAIL")], ["ASHA_HOOK"])
+    )
     sent = []
     monkeypatch.setattr(main.delivery, "send_alert", lambda target, text: sent.append((target.label, text)))
     with pytest.raises(SystemExit) as e:

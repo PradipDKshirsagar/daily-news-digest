@@ -7,8 +7,17 @@ first for how the pieces fit together.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install -r requirements-dev.txt && pip install -e .
 python -m pytest            # no network or API key needed
+```
+
+Before pushing, run what CI runs (settings live in `pyproject.toml`):
+
+```bash
+ruff check . && ruff format --check .   # lint and formatting (ruff format . to fix)
+mypy                                    # type checks for news_digest/ and evals/
+python -m pytest --cov                  # tests with coverage
+news-digest --check                     # validate every config
 ```
 
 To try a real run locally (prints instead of posting when no webhook is set):
@@ -62,7 +71,8 @@ code change in `TOPICS` in `news_digest/config.py`. Update the README topics tab
 - Agent tools must enforce their own budgets and validate inputs; return
   `{"error": ...}` to the model rather than raising, so it can recover.
 - Never let the model write URLs or source names: it cites `[#id]` and code renders links.
-- Run `python -m pytest` before pushing; CI runs the same on every push.
+- Run the checks above before pushing; CI runs the same on every push, plus a Docker build.
+- Add a line to `CHANGELOG.md` under *Unreleased* for user-visible changes.
 
 ## Measuring a change
 

@@ -112,7 +112,7 @@ def summary_markdown(rows: list[TopicMetrics], day: str) -> str:
             row(f"`{r.slug}`", [r])
         else:
             private.setdefault(r.profile, []).append(r)
-    for profile, rs in private.items():
+    for rs in private.values():
         row(f"private config ({len(rs)} topic{'s' if len(rs) != 1 else ''})", rs)
     if rows:
         row("**Total**", rows)

@@ -19,7 +19,7 @@ import time
 from collections import Counter
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import requests
@@ -37,6 +37,7 @@ MAX_BODY = 200_000
 
 # --- snapshots ---
 
+
 def save_snapshot(directory: Path, topic: Topic, articles: list[Article], now: float) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / f"{topic.slug}.json"
@@ -51,6 +52,7 @@ def load_snapshot(path: Path) -> tuple[Topic, list[Article], float]:
 
 
 # --- record/replay of web requests ---
+
 
 class CassetteResponse:
     def __init__(self, entry: dict):
@@ -96,7 +98,9 @@ class Cassette:
 
     def page_text(self, url: str) -> str:
         entry = self.entries.get(url) or {}
-        return agent.extract_text(entry.get("body", ""), EVIDENCE_CHARS) if "html" in entry.get("content_type", "") else ""
+        return (
+            agent.extract_text(entry.get("body", ""), EVIDENCE_CHARS) if "html" in entry.get("content_type", "") else ""
+        )
 
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -114,6 +118,7 @@ def patched_requests(cassette: Cassette):
 
 
 # --- writing digests ---
+
 
 @dataclass
 class DigestResult:
@@ -136,12 +141,22 @@ def stories_from(digest: str, articles: list[Article]) -> list[dict]:
         if not headline:
             continue
         cited = [articles[i] for i in dict.fromkeys(ids) if i < len(articles)]
-        out.append({
-            "headline": headline,
-            "summary": summary,
-            "sources": [{"name": a.source, "url": a.link, "preferred": a.preferred,
-                         "title": a.title, "description": a.description} for a in cited],
-        })
+        out.append(
+            {
+                "headline": headline,
+                "summary": summary,
+                "sources": [
+                    {
+                        "name": a.source,
+                        "url": a.link,
+                        "preferred": a.preferred,
+                        "title": a.title,
+                        "description": a.description,
+                    }
+                    for a in cited
+                ],
+            }
+        )
     return out
 
 
@@ -150,11 +165,11 @@ def write(topic: Topic, articles: list[Article], now: float, mode: str, client) 
     m = metrics.TopicMetrics("eval", topic.slug, topic.name)
     metrics.set_current(m)
     t0 = time.monotonic()
-    today = datetime.fromtimestamp(now, timezone.utc).date()
+    today = datetime.fromtimestamp(now, UTC).date()
     try:
         if mode == "agent":
             run = agent.run_agent(topic, list(articles), {}, client=client, today=today, now=now)
-            result.stories = stories_from(run.digest, run.articles)
+            result.stories = stories_from(run.digest or "", run.articles)
             result.first_try_valid = run.publish_attempts == 1
             result.searches, result.reads = run.searches, run.reads
         else:
@@ -228,13 +243,17 @@ def judge(topic: Topic, result: DigestResult, client, page_text) -> dict:
         response = caller(judge_prompt(topic, result.stories, page_text), cfg)
         data = json.loads(response.text or "{}")
         scores = {s["n"]: s for s in data.get("stories", []) if isinstance(s, dict) and "n" in s}
-        return {"stories": [scores.get(n) for n in range(1, len(result.stories) + 1)],
-                "duplicates": int(data.get("duplicates", 0)), "model": caller.models[caller.index]}
+        return {
+            "stories": [scores.get(n) for n in range(1, len(result.stories) + 1)],
+            "duplicates": int(data.get("duplicates", 0)),
+            "model": caller.models[caller.index],
+        }
     except Exception as e:
         return {"error": f"{type(e).__name__}: {str(e)[:200]}"}
 
 
 # --- scoring ---
+
 
 def mean(values) -> float | None:
     values = [v for v in values if v is not None]
@@ -302,7 +321,7 @@ def markdown(summary: dict, day: str, topics: list[str]) -> str:
     ]
     for label, key, template in ROWS:
         lines.append(f"| {label} | " + " | ".join(fmt(template, summary[m].get(key)) for m in modes) + " |")
-    judges = Counter()
+    judges: Counter[str] = Counter()
     for m in modes:
         judges.update(summary[m].get("judge_models") or {})
     if judges:
@@ -311,6 +330,7 @@ def markdown(summary: dict, day: str, topics: list[str]) -> str:
 
 
 # --- orchestration ---
+
 
 def snapshot(topics: list[Topic], out_dir: Path, now: float | None = None) -> list[Path]:
     now = time.time() if now is None else now
@@ -341,8 +361,10 @@ def evaluate(data_dir: Path, client, modes=MODES, record: bool = True, judge_cli
                         if "news.google.com" not in src["url"]:
                             cassette.get(src["url"], headers=config.USER_AGENT, timeout=10)
                 r.judge = judge(topic, r, judge_client, cassette.page_text)
-                print(f"[{topic.slug}] {mode}: {len(r.stories)} stories, judge "
-                      f"{'error' if 'error' in r.judge else 'ok'}{', ' + r.error if r.error else ''}")
+                print(
+                    f"[{topic.slug}] {mode}: {len(r.stories)} stories, judge "
+                    f"{'error' if 'error' in r.judge else 'ok'}{', ' + r.error if r.error else ''}"
+                )
                 results.append(r)
     cassette.save()
     day = data_dir.name

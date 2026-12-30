@@ -131,8 +131,11 @@ topics:
         ],
     )
     def test_rejects_raw_addresses_and_bad_entries(self, deliver, message):
-        text = f"deliver:\n  {deliver}\ntopics: [{{name: A, queries: [x]}}]" if deliver.startswith("-") \
+        text = (
+            f"deliver:\n  {deliver}\ntopics: [{{name: A, queries: [x]}}]"
+            if deliver.startswith("-")
             else f"deliver: {deliver}\ntopics: [{{name: A, queries: [x]}}]"
+        )
         with pytest.raises(ConfigError, match=message):
             profile(text)
 

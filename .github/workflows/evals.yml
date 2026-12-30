@@ -1,10 +1,13 @@
 name: Evaluate agent vs pipeline
 
-# Manual only: snapshots today's articles for configs/default.yaml, writes each digest with
-# the research agent and with the single-call pipeline, and has a separate Gemini call judge
-# both. Results are on the run's summary page and in the 'eval-results' artifact.
+# Weekly (and on demand): snapshots the day's articles for configs/default.yaml, writes each
+# digest with the research agent and with the single-call pipeline, and has a separate
+# Gemini call judge both. Results go to the run's summary page, the 'eval-results' artifact,
+# and the public site's evaluation trend table.
 # About 5 topics x (up to 8 agent steps + 1 pipeline call + 2 judge calls) Gemini requests.
 on:
+  schedule:
+    - cron: "0 5 * * 1" # Mondays 05:00 UTC (10:30 IST), after the daily digest
   workflow_dispatch:
 
 concurrency:
@@ -12,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write # to add results to the gh-pages branch
 
 jobs:
   evaluate:
@@ -22,6 +25,12 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+
+      - name: Check out the archive site (gh-pages)
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: _site
 
       - name: Set up Python 3.15
         uses: actions/setup-python@v5
@@ -38,11 +47,25 @@ jobs:
       - name: Write and judge digests
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -m evals run
+        run: python -m evals run --results-dir eval-out
 
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: eval-results
-          path: evals/results/
+          path: eval-out/
+
+      - name: Publish results to the site
+        working-directory: _site
+        run: |
+          mkdir -p data/evals
+          for f in ../eval-out/*.json; do cp "$f" "data/evals/$(basename "$f" .json)-${{ github.run_id }}.json"; done
+          cd .. && python -m news_digest.site _site && cd _site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo "Nothing new to publish" && exit 0
+          git commit -m "Evaluation results $(date -u +%F)"
+          git pull --rebase -q origin gh-pages
+          git push

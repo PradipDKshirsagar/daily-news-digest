@@ -34,11 +34,10 @@ def clean_html(text: str) -> str:
 def feed_list(topic: config.Topic) -> list[tuple[str, str | None]]:
     """(url, source name), outlets first. None means read the source from each entry."""
     hl, gl, ceid = config.REGIONS[topic.region]
-    outlets = [(url, name) for name, url in topic.outlet_feeds.items()]
-    google = [
+    outlets: list[tuple[str, str | None]] = [(url, name) for name, url in topic.outlet_feeds.items()]
+    google: list[tuple[str, str | None]] = [
         (
-            f"https://news.google.com/rss/search?q={quote_plus(q)}+when:2d"
-            f"&hl={hl}&gl={gl}&ceid={ceid}",
+            f"https://news.google.com/rss/search?q={quote_plus(q)}+when:2d&hl={hl}&gl={gl}&ceid={ceid}",
             None,
         )
         for q in topic.queries
@@ -130,9 +129,7 @@ def fetch_hn_articles(keywords: list[str], cutoff: float) -> list[Article]:
     ]
 
 
-META_DESC = re.compile(
-    r'<meta[^>]+(?:property|name)=["\'](?:og:description|description)["\'][^>]*>', re.I
-)
+META_DESC = re.compile(r'<meta[^>]+(?:property|name)=["\'](?:og:description|description)["\'][^>]*>', re.I)
 META_CONTENT = re.compile(r'content=["\']([^"\']*)["\']', re.I)
 
 
@@ -162,7 +159,7 @@ def fetch_description(url: str) -> str:
 def add_descriptions(articles: list[Article]) -> None:
     missing = [a for a in articles if not a.description]
     with ThreadPoolExecutor(max_workers=10) as pool:
-        for a, desc in zip(missing, pool.map(fetch_description, [a.link for a in missing])):
+        for a, desc in zip(missing, pool.map(fetch_description, [a.link for a in missing]), strict=True):
             a.description = desc
 
 
@@ -198,9 +195,7 @@ def select_articles(
     return capped[: config.MAX_ARTICLES], repeats
 
 
-def collect_articles(
-    topic: config.Topic, seen: dict[str, float], now: float | None = None
-) -> list[Article]:
+def collect_articles(topic: config.Topic, seen: dict[str, float], now: float | None = None) -> list[Article]:
     now = time.time() if now is None else now
     cutoff = now - config.LOOKBACK_HOURS * 3600
     candidates = fetch_rss_articles(topic, cutoff) + fetch_hn_articles(topic.hn_keywords, cutoff)
