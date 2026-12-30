@@ -189,7 +189,30 @@ same inputs:
    citations on the first try, tool calls, tokens and time.
 
 <!-- EVAL-RESULTS -->
-*Results of the first run will appear here.*
+**First run** ([30 Dec 2026](evals/results/2026-12-30.md), 5 default topics, 48 stories;
+[Actions run 52715852466](https://github.com/PradipDKshirsagar/daily-news-digest/actions/runs/52715852466)):
+
+| Metric | Research agent | Single-call pipeline |
+|---|--:|--:|
+| Relevance (judge, 1–5) | **4.35** | 4.28 |
+| Fully grounded stories (judge) | **100%** | 96% |
+| Unsupported stories (judge) | 0% | 0% |
+| Duplicate stories (judge) | 0 | 0 |
+| Stories citing a trusted outlet | 91% | **96%** |
+| Distinct outlets per digest | 3.8 | **4.4** |
+| Valid citations on the first try | 40% | **100%** |
+| Tool calls per digest | 1.6 | 0 |
+| Tokens per digest | 10,461 | **3,722** |
+| Seconds per digest | 10.2 | **6.2** |
+
+**What it shows:** every story the agent published was fully supported by its sources, against
+96% for one call, and relevance was slightly higher. That cost about 2.8× the tokens. The
+pipeline cited a slightly wider spread of outlets. The biggest finding is the 40%: in 3 of 5
+topics the agent's first `publish_digest` call was rejected for invalid article ids and only
+passed after self-correction. That is a reliability problem to fix, not a feature.
+**Caveats:** one day and 48 stories is a small sample, and the stronger judge model hit its
+quota, so `gemini-3.5-flash-lite` (the same model that writes the digests) judged 9 of the
+10 digests.
 <!-- /EVAL-RESULTS -->
 
 ```bash
