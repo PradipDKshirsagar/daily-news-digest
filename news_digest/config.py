@@ -49,7 +49,7 @@ TOPICS = [
             "TechCrunch": "https://techcrunch.com/category/artificial-intelligence/feed/",
             "The Verge": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
             "Ars Technica": "https://arstechnica.com/ai/feed/",
-            "VentureBeat": "https://venturebeat.com/category/ai/feed/",
+            "The Decoder": "https://the-decoder.com/feed/",
             "MIT Technology Review": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
             "The Register": "https://www.theregister.com/software/ai_ml/headlines.atom",
             "Wired": "https://www.wired.com/feed/tag/ai/latest/rss",
@@ -71,7 +71,7 @@ TOPICS = [
         "protocol upgrades. Skip price predictions, sponsored and promotional content.",
         queries=["bitcoin", "ethereum", "crypto regulation", "crypto ETF"],
         outlet_feeds={
-            "CoinDesk": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+            "CryptoSlate": "https://cryptoslate.com/feed/",
             "Cointelegraph": "https://cointelegraph.com/rss",
             "Decrypt": "https://decrypt.co/feed",
             "The Block": "https://www.theblock.co/rss.xml",

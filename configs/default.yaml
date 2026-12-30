@@ -8,6 +8,8 @@
 #     - slack: SLACK_WEBHOOK_URL
 #     - email: OWNER_EMAIL
 
+# Outlet feeds are checked from GitHub's runners: some sites (Indian Express, News18) block
+# them, so their stories come in through Google News instead.
 name: India daily news
 # Published to the public archive site (GitHub Pages). Leave this out of private configs.
 public: true
@@ -22,7 +24,7 @@ topics:
     queries: [India news today, Supreme Court India, Lok Sabha]
     outlet_feeds:
       The Hindu: https://www.thehindu.com/news/national/feeder/default.rss
-      Indian Express: https://indianexpress.com/section/india/feed/
+      Times of India: https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms
       NDTV: https://feeds.feedburner.com/ndtvnews-top-stories
       Hindustan Times: https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml
     preferred_sources: [PTI, Reuters, The Hindu, Indian Express, Hindustan Times, NDTV]
@@ -68,9 +70,10 @@ topics:
     queries: [India cricket, Indian sports news]
     outlet_feeds:
       ESPNcricinfo: https://www.espncricinfo.com/rss/content/story/feeds/0.xml
-      Indian Express: https://indianexpress.com/section/sports/feed/
+      Sportstar: https://sportstar.thehindu.com/feeder/default.rss
+      Times of India: https://timesofindia.indiatimes.com/rssfeeds/4719148.cms
       The Hindu: https://www.thehindu.com/sport/feeder/default.rss
-    preferred_sources: [ESPNcricinfo, Cricbuzz, The Hindu, Indian Express, PTI]
+    preferred_sources: [ESPNcricinfo, Sportstar, Cricbuzz, The Hindu, Indian Express, PTI]
 
   - name: Education & jobs
     slug: education
@@ -81,6 +84,6 @@ topics:
       education policy. Skip coaching ads and generic study tips.
     queries: [UPSC, government jobs India, NEET JEE exam]
     outlet_feeds:
-      Indian Express: https://indianexpress.com/section/education/feed/
+      The Hindu: https://www.thehindu.com/education/feeder/default.rss
       Times of India: https://timesofindia.indiatimes.com/rssfeeds/913168846.cms
     preferred_sources: [Indian Express, Times of India, Hindustan Times, The Hindu, NDTV]

@@ -243,11 +243,11 @@ Five India-focused digests run out of the box, defined in [`configs/default.yaml
 
 | Slug | Digest | Outlet feeds | Focus |
 |---|---|---|---|
-| `india-news` | India news | The Hindu, Indian Express, NDTV, Hindustan Times | Government, Parliament and courts, states, security, disasters |
+| `india-news` | India news | The Hindu, Times of India, NDTV, Hindustan Times | Government, Parliament and courts, states, security, disasters |
 | `economy` | Indian economy & business | Economic Times, Mint, Business Standard, Hindu BusinessLine | GDP and inflation, RBI and budget, trade, results, startup funding |
 | `tech` | Technology | ET Tech, Mint, Inc42, MediaNama, YourStory | AI, telecom, UPI and fintech, startups, tech policy |
-| `sports` | Sports | ESPNcricinfo, Indian Express, The Hindu | Cricket first, plus football, hockey, badminton, chess, athletics |
-| `education` | Education & jobs | Indian Express, Times of India | UPSC/SSC/PSC notices, NEET/JEE and boards, results, recruitment |
+| `sports` | Sports | ESPNcricinfo, Sportstar, Times of India, The Hindu | Cricket first, plus football, hockey, badminton, chess, athletics |
+| `education` | Education & jobs | Times of India, The Hindu | UPSC/SSC/PSC notices, NEET/JEE and boards, results, recruitment |
 
 Every topic also searches Google News India. Edit `configs/default.yaml` to change them, or add your own (below).
 
