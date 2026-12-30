@@ -1,0 +1,27 @@
+README.md
+  s_62640792b625a1::t_bbfb39d8cdd7f2 173
+evals/harness.py
+  s_62640792b625a1::t_20893e759b1b50 19,232,269,305-309
+news_digest/agent.py
+  s_62640792b625a1::t_f3113d55421dd1 113-133,218-219,224-225
+tests/test_agent.py
+  s_62640792b625a1::t_9baa03402fdf45 206-225
+tests/test_evals.py
+  s_62640792b625a1::t_7be275d491c0eb 123,150-153
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b0ac3bdc5d54a3162e3548e843dc1e11b4ac5e6e",
+  "prompts": {},
+  "sessions": {
+    "s_62640792b625a1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_62640792b625a1",
+        "model": "unknown"
+      },
+      "human_author": "Pradip Kshirsagar <pradip.kshirsagar@coupa.com>"
+    }
+  }
+}
