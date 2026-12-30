@@ -64,6 +64,17 @@ code change in `TOPICS` in `news_digest/config.py`. Update the README topics tab
 - Never let the model write URLs or source names: it cites `[#id]` and code renders links.
 - Run `python -m pytest` before pushing; CI runs the same on every push.
 
+## Measuring a change
+
+For changes to prompts, ranking, tools or budgets, compare before and after with the
+evaluation harness (see the README's Evaluation section):
+
+```bash
+python -m evals snapshot                  # freeze today's articles
+python -m evals run                       # writes evals/results/<date>.md
+python -m evals run --replay-only         # re-run on exactly the same recorded web
+```
+
 ## Pull requests
 
 Keep PRs focused, describe the user-visible effect, and include sample output for changes

@@ -5,7 +5,6 @@ import pytest
 from news_digest import config, main, slack, sources, summarize
 
 
-
 def title(text):
     """'📰 *Daily Digest: X* · Tue 29 Dec 2026\n...' -> '*Daily Digest: X*'"""
     return text.split("\n")[0].removeprefix("📰 ").split(" · ")[0]
@@ -107,7 +106,7 @@ def test_main_runs_only_requested_topics(setup, monkeypatch, make_topic):
     monkeypatch.setattr(config, "TOPICS", [make_topic(slug="test"), make_topic(slug="other")])
     monkeypatch.setattr(config, "MODE", "agent")
     ran = []
-    monkeypatch.setattr(main, "run", lambda topic, mode, history_file, targets: ran.append((topic.slug, mode)))
+    monkeypatch.setattr(main, "run", lambda topic, mode, history_file, targets, **kw: ran.append((topic.slug, mode)))
     main.main(["other"])
     main.main(["--pipeline", "other"])
     assert ran == [("other", "agent"), ("other", "pipeline")]
@@ -251,7 +250,7 @@ def test_config_flag_uses_only_that_file(setup, monkeypatch, tmp_path):
     write_config(config.CONFIG_DIR, "default.yaml", "topics: [{name: Skipped, queries: [x]}]\n")
     other = write_config(tmp_path, "mine.yaml", "topics: [{name: Mine, queries: [x]}]\n")
     ran = []
-    monkeypatch.setattr(main, "run", lambda topic, mode, history_file, targets: ran.append(topic.slug))
+    monkeypatch.setattr(main, "run", lambda topic, mode, history_file, targets, **kw: ran.append(topic.slug))
     main.main(["--config", str(other)])
     assert ran == ["mine"]
 
@@ -287,3 +286,39 @@ def test_shipped_configs_are_valid():
     assert files, "expected configs/default.yaml and an example"
     for f in files:
         assert user_config.load_file(f).topics
+
+
+def test_public_config_is_archived_and_private_one_is_not(setup, monkeypatch, tmp_path):
+    site_dir, summary = tmp_path / "site", tmp_path / "summary.md"
+    write_config(config.CONFIG_DIR, "default.yaml",
+                 "public: true\ntopics: [{name: India news, slug: india-news, queries: [x]}]\n")
+    monkeypatch.setenv("DIGEST_CONFIG_PRADIP", "topics: [{name: Secret hobby, slug: hobby, queries: [x]}]\n")
+    monkeypatch.setenv("SLACK_WEBHOOK_URL", "https://owner")
+    monkeypatch.setenv("DIGEST_SITE_DIR", str(site_dir))
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+
+    main.main([])
+
+    [day_dir] = [p for p in (site_dir / "data").iterdir() if p.name != "runs"]
+    assert [p.name for p in day_dir.iterdir()] == ["india-news.json"]
+    record = json.loads((day_dir / "india-news.json").read_text())
+    assert record["stories"] == [{"headline": "Agent launch", "summary": "big.",
+                                  "sources": [{"name": "Example", "url": "https://example.com/0"}]}]
+    [run_file] = (site_dir / "data" / "runs").iterdir()
+    run = json.loads(run_file.read_text())
+    assert [t["slug"] for t in run["topics"]] == ["india-news"]  # private topic never published
+    assert run["totals"]["stories"] == 1
+    index = (site_dir / "index.html").read_text()
+    assert "Agent launch" in index and "Secret hobby" not in index
+    job = summary.read_text()
+    assert "`india-news`" in job and "private config (1 topics)" in job
+    assert "hobby" not in job.lower()
+
+
+def test_no_site_dir_writes_no_archive(setup, monkeypatch, tmp_path):
+    write_config(config.CONFIG_DIR, "default.yaml", "public: true\ntopics: [{name: News, queries: [x]}]\n")
+    monkeypatch.setenv("SLACK_WEBHOOK_URL", "https://owner")
+    monkeypatch.delenv("DIGEST_SITE_DIR", raising=False)
+    monkeypatch.chdir(tmp_path)
+    main.main([])
+    assert not any(tmp_path.glob("**/index.html"))

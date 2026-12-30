@@ -9,6 +9,8 @@
 #     - email: OWNER_EMAIL
 
 name: India daily news
+# Published to the public archive site (GitHub Pages). Leave this out of private configs.
+public: true
 topics:
   - name: India news
     slug: india-news

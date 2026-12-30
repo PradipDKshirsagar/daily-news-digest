@@ -1,0 +1,36 @@
+name: Evaluate agent vs pipeline
+
+# Manual only: snapshots today's articles for configs/default.yaml, writes each digest with
+# the research agent and with the single-call pipeline, and has a separate Gemini call judge
+# both. Results are on the run's summary page and in the 'eval-results' artifact.
+# About 5 topics x (up to 8 agent steps + 1 pipeline call + 2 judge calls) Gemini requests.
+on:
+  workflow_dispatch:
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.15"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Snapshot today's articles
+        run: python -m evals snapshot
+
+      - name: Write and judge digests
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m evals run
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: evals/results/

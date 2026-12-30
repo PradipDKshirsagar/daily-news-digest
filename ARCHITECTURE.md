@@ -51,6 +51,9 @@ flowchart TD
 | `delivery.py` | Email (SMTP, HTML + text, recipients in Bcc) and Slack | One digest format, rendered per channel from parsed bullets |
 | `slack.py` | Webhook posting | Link previews off; retries 429/5xx/network errors; 4xx fails fast with Slack's error text |
 | `main.py` | Orchestration | Each topic runs in isolation; history is saved only after a successful post |
+| `metrics.py` | Per-topic metrics: articles, searches, reads, publish attempts, stories, fallback, model calls, tokens, time | The Gemini call sites report usage to the current topic; the Actions job summary collapses private configs into one row; only public topics are saved for the site |
+| `site.py` | Public archive (GitHub Pages) | Only `public: true` configs; digests saved as structured JSON (headline, summary, sources) and rendered to static HTML with everything escaped and only http(s) links |
+| `evals/harness.py` | Agent vs pipeline evaluation | Same snapshot for both modes; a record/replay cassette freezes the web; the judge gets identical evidence for both modes; deterministic metrics are computed in code |
 
 ## The agent loop
 
@@ -98,6 +101,25 @@ reject follow-up calls.
 | Invalid config file or `DIGEST_CONFIG_*` secret | Reported with file (or secret name), topic and fix; other users' configs still run; exit code 1 |
 | Config names a secret that isn't set | Warning; the digest is printed instead of posted |
 | Any unhandled error in a topic | ⚠️ alert to that topic's destinations; other topics still run; exit code 1 |
+
+## Evaluation
+
+`python -m evals snapshot` saves each default topic's candidate articles. `python -m evals run`
+then writes each digest in both modes and judges every story:
+
+```
+for topic in snapshots:
+    for mode in (agent, pipeline):
+        digest = write(topic, mode)          # requests.get → cassette (record once, replay after)
+        fetch every cited page via cassette  # identical evidence for both modes
+        scores = judge(topic.focus, digest, evidence)   # JSON schema: relevance, grounded, duplicates
+aggregate per mode → evals/results/<date>.{json,md}
+```
+
+The agent reads pages as part of its work, while the pipeline never does. If the judge only
+saw what each mode had read, the agent would look more grounded simply because it had more
+text. So the judge's evidence is fetched for every cited article in both modes. Cassettes and
+snapshots stay out of git (`evals/data/` is ignored) because they contain article excerpts.
 
 ## Network notes
 

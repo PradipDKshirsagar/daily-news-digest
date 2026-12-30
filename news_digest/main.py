@@ -1,10 +1,12 @@
 import argparse
 import os
 import sys
-from datetime import date
+import time
+from dataclasses import dataclass, field
+from datetime import date, datetime, timezone
 from pathlib import Path
 
-from . import agent, config, delivery, history, sources, summarize, user_config
+from . import agent, config, delivery, history, metrics, site, sources, summarize, user_config
 from .delivery import Target
 from .models import Destination
 from .user_config import ConfigError, Profile
@@ -34,14 +36,29 @@ def targets_for(topic: config.Topic, destinations: list[Destination]) -> tuple[l
     return ([Target("slack", url, "slack:default")] if url else []), []
 
 
-def write_digest(topic, articles, seen, mode: str, client=None):
+@dataclass
+class Outcome:
+    """What run() produced: the digest, the article pool it cites, and whether it was delivered."""
+
+    digest: str
+    articles: list = field(default_factory=list)
+    delivered: bool = False
+
+
+def write_digest(topic, articles, seen, mode: str, client=None, m: metrics.TopicMetrics | None = None):
     """Returns (digest, cited, article pool). The pool can grow when the agent searches."""
+    if m:
+        m.mode = mode
     if mode == "agent":
         try:
             result = agent.run_agent(topic, articles, seen, client=client)
+            if m:
+                m.searches, m.reads, m.publish_attempts = result.searches, result.reads, result.publish_attempts
             return result.digest, result.cited, result.articles
         except Exception as e:
             print(f"[{topic.slug}] Agent failed ({type(e).__name__}: {e}); falling back to pipeline.")
+            if m:
+                m.fallback, m.mode = True, "agent→pipeline"
     prompt = summarize.build_prompt(topic, articles, date.today())
     digest, cited = summarize.validate(summarize.generate(prompt, client), articles)
     return digest, cited, articles
@@ -54,7 +71,8 @@ def run(
     mode: str | None = None,
     history_file: Path | None = None,
     targets: list[Target] | None = None,
-) -> None:
+    m: metrics.TopicMetrics | None = None,
+) -> Outcome:
     """Researches one topic and delivers it to every target (a bare webhook_url means one
     Slack target). History is saved if at least one delivery succeeds; failed deliveries
     are raised afterwards so they get reported."""
@@ -72,16 +90,18 @@ def run(
     )
 
     if articles:
-        digest, cited, articles = write_digest(topic, articles, seen, mode, client)
+        digest, cited, articles = write_digest(topic, articles, seen, mode, client, m)
     else:
         digest, cited = f"No new relevant news in the last {config.LOOKBACK_HOURS} hours.", []
+    if m:
+        m.articles, m.stories = len(articles), metrics.count_stories(digest)
 
     if not targets:
         print("\n[LOCAL TEST MODE - no delivery configured; history not saved]\n")
         print(f"=== Daily Digest: {topic.name} ===\n")
         print(summarize.render(digest, articles, slack=False))
         print()
-        return
+        return Outcome(digest, articles)
 
     sent, errors = [], []
     for target in targets:
@@ -96,6 +116,7 @@ def run(
         print(f"[{topic.slug}] Digest sent via {', '.join(sent)} ({len(cited)} articles recorded in history).")
     if errors:
         raise RuntimeError("Delivery failed: " + "; ".join(errors))
+    return Outcome(digest, articles, delivered=bool(sent))
 
 
 def dry_run(topic: config.Topic) -> None:
@@ -234,6 +255,11 @@ def main(argv: list[str] | None = None) -> None:
 
     mode = "pipeline" if args.pipeline else config.MODE
     failed = [f"config: {e.split(':', 1)[0]}" for e in errors]
+    # In GitHub Actions, DIGEST_SITE_DIR is the checkout of the public site (gh-pages branch)
+    site_dir = Path(os.environ["DIGEST_SITE_DIR"]) if os.getenv("DIGEST_SITE_DIR") else None
+    started = datetime.now(timezone.utc)
+    day = date.today().isoformat()
+    rows = []
     for profile, topic in selected:
         targets, missing = targets_for(topic, profile.destinations_for(topic))
         for secret in missing:
@@ -242,11 +268,26 @@ def main(argv: list[str] | None = None) -> None:
         if missing and not targets:
             print(f"[{topic.slug}] No destination is set up, so the digest will be printed instead.",
                   file=sys.stderr)
+        m = metrics.TopicMetrics(profile.key, topic.slug, topic.name, public=profile.public)
+        rows.append(m)
+        metrics.set_current(m)
+        t0 = time.monotonic()
         try:
-            run(topic, mode=mode, history_file=history_path(topic, profile.key), targets=targets)
+            outcome = run(topic, mode=mode, history_file=history_path(topic, profile.key), targets=targets, m=m)
+            if site_dir and profile.public and outcome and outcome.delivered:
+                site.save_digest(site_dir, day, topic.slug, topic.name, outcome.digest, outcome.articles)
         except Exception as e:
+            m.status, m.error = "failed", f"{type(e).__name__}: {str(e)[:200]}"
             report_failure(topic, targets, e)
             failed.append(f"{profile.key}/{topic.slug}")
+        finally:
+            m.seconds = round(time.monotonic() - t0, 1)
+            metrics.set_current(None)
+
+    metrics.write_job_summary(metrics.summary_markdown(rows, day))
+    if site_dir:
+        metrics.save_public(rows, site_dir / "data" / "runs" / f"{started:%Y-%m-%dT%H%M%S}.json", day)
+        site.build(site_dir)
 
     if failed:
         print(f"Failed: {', '.join(failed)}", file=sys.stderr)

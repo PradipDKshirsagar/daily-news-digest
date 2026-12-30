@@ -7,7 +7,7 @@ from datetime import date
 from google import genai
 from google.genai import errors, types
 
-from . import config
+from . import config, metrics
 from .models import Article
 
 CITATION = re.compile(r"\[#(\d+)\]")
@@ -74,6 +74,7 @@ def generate(prompt: str, client=None, models: list[str] | None = None) -> str:
                 contents=prompt,
                 config=types.GenerateContentConfig(temperature=0.2),
             )
+            metrics.record_usage(response)
             return response.text or ""
         except errors.ClientError as e:
             if e.code not in (404, 429):

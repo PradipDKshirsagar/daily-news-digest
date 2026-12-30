@@ -4,3 +4,5 @@ sent_history.json
 history/
 .pytest_cache/
 configs/local/
+evals/data/
+_site/

@@ -14,6 +14,8 @@ India news · Economy & business · Technology · Sports · Education & jobs, or
 ![Agent](https://img.shields.io/badge/agent-tool--calling-FF6F00)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
+**[🌐 Read today's digests](https://pradipdkshirsagar.github.io/daily-news-digest/)** · [📈 Evaluation](#-evaluation-agent-vs-single-call-pipeline) · [🧠 How it works](#-how-the-agent-works)
+
 </div>
 
 ---
@@ -168,7 +170,45 @@ agent loop and use one call per topic (fewer Gemini requests).
 - **Self-healing.** Gemini calls retry with backoff and fall back to another model on quota or retirement errors; Slack posts retry on rate limits and outages; failing feeds are skipped.
 - **Fails loudly.** If a topic can't be produced, a ⚠️ alert goes to that topic's destinations and the scheduled job is marked failed. Other topics still run.
 - **Tolerant of model slips.** If the model writes Markdown `**bold**`, numbered lines or grouped citations like `[#3, #7]`, the output is repaired rather than losing the story.
-- **Tested.** 142 offline tests, including a scripted fake Gemini client that exercises the agent loop. They cover tool calls, self-correction, budgets, model fallback, user configs and their error messages, email and Slack delivery, parsing, ranking, history and retries, and they run on every push.
+- **Tested.** 163 offline tests, including a scripted fake Gemini client that exercises the agent loop. They cover tool calls, self-correction, budgets, model fallback, user configs and their error messages, email and Slack delivery, parsing, ranking, history, retries, run metrics, the archive site and the evaluation harness, and they run on every push.
+- **Measured.** Every run reports articles, tool calls, stories, model calls, tokens and time per topic on the Actions run page, and the public site keeps 30-day totals.
+
+## 📈 Evaluation: agent vs single-call pipeline
+
+Does the research loop actually beat one well-prompted call? `evals/` measures it on the
+same inputs:
+
+1. **Snapshot** today's candidate articles for every default topic, so both modes see the same list.
+2. **Write** each digest twice: with the research agent, and with the single-call pipeline.
+   Every web request (the agent's searches and reads, and the judge's evidence pages) goes
+   through a record/replay cassette, so a re-run sees exactly the same web.
+3. **Judge** each story with a separate Gemini call, giving both modes the same evidence (each
+   cited article's title, description and page text): relevance to the topic's focus (1–5),
+   whether every claim is supported (grounded: yes / partial / no), and duplicate stories.
+4. **Count** the rest in code: stories citing a trusted outlet, distinct outlets, valid
+   citations on the first try, tool calls, tokens and time.
+
+<!-- EVAL-RESULTS -->
+*Results of the first run will appear here.*
+<!-- /EVAL-RESULTS -->
+
+```bash
+python -m evals snapshot   # save today's articles (network, no API key)
+python -m evals run        # both modes + judge (needs GEMINI_API_KEY); writes evals/results/<date>.md
+```
+
+Or run **Actions → Evaluate agent vs pipeline**: the table appears on the run's summary page.
+The judge is an LLM from the same model family, so treat its scores as a consistent
+comparison between the two modes rather than an absolute measure.
+
+## 🌐 Public archive
+
+Every morning the digests from [`configs/default.yaml`](configs/default.yaml) are published to
+**[pradipdkshirsagar.github.io/daily-news-digest](https://pradipdkshirsagar.github.io/daily-news-digest/)**:
+today's stories with their source links, an archive of past days, and stats for the last 30
+runs. Only configs with `public: true` are published; private configs never are. The workflow
+saves each digest as JSON on the `gh-pages` branch and rebuilds the static pages with
+`python -m news_digest.site`.
 
 ## 🗂️ Topics
 
@@ -303,6 +343,11 @@ The included workflow runs all topics daily at 03:00 UTC, with no server needed.
 Posted-story memory persists between runs in the Actions cache. Every config runs each day,
 so the number of digests (and Gemini requests) grows with the topics configured.
 
+Each run's summary page shows a table per topic: articles, searches, reads, stories, fallback,
+model calls, tokens and time. Topics from private configs are combined into one row, because
+run pages of a public repo are public. To publish the archive site, create a `gh-pages`
+branch and turn on **Settings → Pages → Deploy from branch → gh-pages**.
+
 ## 🧰 Tech stack
 
 | Layer | Tools |
@@ -318,7 +363,7 @@ so the number of digests (and Gemini requests) grows with the topics configured.
 ```
 digest_agent.py            entry point:  python digest_agent.py --help
 configs/
-├── default.yaml           generic India digests: news, economy, tech, sports, education
+├── default.yaml           generic India digests (public: true, so they're archived)
 ├── local/                 your private configs (git-ignored; store them as DIGEST_CONFIG_<NAME> secrets)
 └── examples/pradip.yaml   a commented per-user example (never run)
 news_digest/
@@ -330,8 +375,11 @@ news_digest/
 ├── delivery.py            act: email and Slack delivery, test messages
 ├── slack.py               Slack webhook posting with retries
 ├── history.py             remember: 7-day posted-story memory
+├── metrics.py             per-topic run metrics: tool calls, tokens, time; job summary
+├── site.py                public archive: saves digests as JSON, builds the static site
 ├── models.py              Article and Destination dataclasses
 └── main.py                orchestration, per-topic isolation, failure alerts
+evals/                     agent vs pipeline: snapshots, record/replay, LLM judge, scores
 tests/                     offline tests, no network or API key:  python -m pytest
 ```
 
@@ -347,6 +395,8 @@ tests/                     offline tests, no network or API key:  python -m pyte
 - [ ] Slack Block Kit layout with header, dividers and article counts
 - [ ] Weekly "top stories" roll-up per topic
 - [x] Email delivery
+- [x] Evaluation harness: agent vs pipeline with an LLM judge
+- [x] Public archive site and per-run metrics
 - [x] Per-user configs, public in `configs/` or private in `DIGEST_CONFIG_<NAME>` secrets
 - [ ] WhatsApp via the official Business API (templates and per-message fees)
 - [x] Digest language per topic (`language: Hindi`, `language: Marathi`)

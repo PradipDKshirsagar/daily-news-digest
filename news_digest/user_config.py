@@ -26,7 +26,7 @@ from . import config
 from .config import Topic
 from .models import Destination
 
-PROFILE_KEYS = {"name", "slack_webhook", "deliver", "topics"}
+PROFILE_KEYS = {"name", "public", "slack_webhook", "deliver", "topics"}
 TOPIC_KEYS = {
     "preset", "name", "slug", "focus", "queries", "region", "language",
     "outlet_feeds", "preferred_sources", "hn_keywords", "slack_webhook", "deliver",
@@ -48,6 +48,7 @@ class Profile:
     topics: list[Topic]
     destinations: list[Destination] = field(default_factory=list)  # profile-wide
     topic_destinations: dict[str, list[Destination]] = field(default_factory=dict)  # per slug
+    public: bool = False  # archive these digests on the public site (never for private configs)
 
     def destinations_for(self, topic: Topic) -> list[Destination]:
         """A topic's own destinations replace the profile's. Empty means the default
@@ -225,9 +226,13 @@ def parse_profile(data, key: str, source: str = "") -> Profile:
             topic_destinations[topic.slug] = dests
 
     name = data.get("name") if isinstance(data.get("name"), str) else key
+    public = data.get("public", False)
+    if not isinstance(public, bool):
+        raise ConfigError(f"{source}: 'public' must be true or false.")
     return Profile(
         key=key, name=name, topics=topics,
         destinations=parse_destinations(source, data), topic_destinations=topic_destinations,
+        public=public,
     )
 
 

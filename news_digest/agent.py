@@ -20,7 +20,7 @@ from urllib.parse import quote_plus
 import requests
 from google.genai import errors, types
 
-from . import config, history, sources, summarize
+from . import config, history, metrics, sources, summarize
 from .models import Article
 
 TOOLS = types.Tool(
@@ -261,9 +261,11 @@ class ModelCaller:
     def __call__(self, contents, config_):
         while True:
             try:
-                return self.client.models.generate_content(
+                response = self.client.models.generate_content(
                     model=self.models[self.index], contents=contents, config=config_
                 )
+                metrics.record_usage(response)
+                return response
             except errors.ClientError as e:
                 if e.code not in (404, 429) or self.index + 1 >= len(self.models):
                     raise
