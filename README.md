@@ -43,6 +43,11 @@ inbox or Slack. No human in the loop.
   <br><sub>The live archive site, 30 Dec 2026: every bullet links to the article the agent cited.</sub>
 </p>
 
+<p align="center">
+  <img src="docs/images/slack.png" width="800" alt="Three digests delivered to Slack: India news, economy and technology, each story with its source links">
+  <br><sub>The same morning in Slack: one message per topic, sources joined with · and link previews turned off.</sub>
+</p>
+
 ### 📊 One real run (29 Dec 2026, the five topics in `configs/default.yaml`)
 
 | Topics | Articles screened | Agent tool calls | Stories published | Fallbacks |
