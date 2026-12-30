@@ -120,6 +120,7 @@ def test_judge_scores_by_story_number_and_sees_evidence(snap):
                                            {"n": 1, "relevance": 5, "grounded": "yes"}], "duplicates": 0})
     j = harness.judge(topic, r, client, lambda url: "Full text from the page" if url.endswith("/0") else "")
     assert [s["relevance"] for s in j["stories"]] == [5, 2]
+    assert j["model"] == harness.JUDGE_MODELS[0]
     prompt = client.judge_prompts[0]
     assert "Focus: Indian tech" in prompt and "Full text from the page" in prompt and "RBI sets rules" in prompt
 
@@ -146,6 +147,10 @@ def test_aggregate_and_markdown():
     md = harness.markdown({"agent": s, "pipeline": harness.aggregate([])}, "2026-12-30", ["t1", "t2"])
     assert "| Relevance (judge, 1–5) | 4.0 | – |" in md
     assert "| Tokens per digest | 1,000 | – |" in md
+    a.judge["model"] = "judge-x"
+    s2 = harness.aggregate([a])
+    assert s2["judge_models"] == {"judge-x": 1}
+    assert "Judged by: judge-x (1 digests)" in harness.markdown({"agent": s2}, "d", ["t1"])
 
 
 def test_evaluate_runs_both_modes_and_records_judge_evidence(snap, monkeypatch):

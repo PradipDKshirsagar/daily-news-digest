@@ -16,6 +16,7 @@ distinct outlets, first-try valid citations, tool calls, tokens and time.
 
 import json
 import time
+from collections import Counter
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timezone
@@ -228,7 +229,7 @@ def judge(topic: Topic, result: DigestResult, client, page_text) -> dict:
         data = json.loads(response.text or "{}")
         scores = {s["n"]: s for s in data.get("stories", []) if isinstance(s, dict) and "n" in s}
         return {"stories": [scores.get(n) for n in range(1, len(result.stories) + 1)],
-                "duplicates": int(data.get("duplicates", 0))}
+                "duplicates": int(data.get("duplicates", 0)), "model": caller.models[caller.index]}
     except Exception as e:
         return {"error": f"{type(e).__name__}: {str(e)[:200]}"}
 
@@ -265,6 +266,7 @@ def aggregate(results: list[DigestResult]) -> dict:
         "tokens_per_digest": mean(r.tokens for r in done),
         "seconds_per_digest": mean(r.seconds for r in done),
         "judged_stories": len(scores),
+        "judge_models": dict(Counter(r.judge["model"] for r in results if r.judge.get("model"))),
     }
 
 
@@ -300,6 +302,11 @@ def markdown(summary: dict, day: str, topics: list[str]) -> str:
     ]
     for label, key, template in ROWS:
         lines.append(f"| {label} | " + " | ".join(fmt(template, summary[m].get(key)) for m in modes) + " |")
+    judges = Counter()
+    for m in modes:
+        judges.update(summary[m].get("judge_models") or {})
+    if judges:
+        lines += ["", "Judged by: " + ", ".join(f"{model} ({n} digests)" for model, n in judges.most_common())]
     return "\n".join(lines) + "\n"
 
 

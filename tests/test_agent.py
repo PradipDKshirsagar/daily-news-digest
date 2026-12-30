@@ -203,3 +203,23 @@ def test_extract_text_keeps_paragraphs_and_drops_scripts_and_short_bits():
         "<p>Short</p><p>A real paragraph with enough words to count as article text &amp; more.</p>"
     )
     assert agent.extract_text(page) == "A real paragraph with enough words to count as article text & more."
+
+
+@pytest.mark.parametrize("raw", [[1], [1.0], ["1"], ["#1"], ["[#1]"], [" #1 "], 1, "#1"])
+def test_parse_ids_accepts_the_forms_models_send(raw):
+    assert agent.parse_ids(raw) == [1]
+
+
+def test_parse_ids_drops_junk():
+    assert agent.parse_ids([True, 1.5, "one", None, "#x", {}]) == []
+
+
+def test_ids_written_as_citations_are_accepted_first_time(make_topic, articles):
+    result, client = run(make_topic(), articles, [[publish(("Launch", "Big.", ["#1", "[#0]"]))]])
+    assert result.publish_attempts == 1
+    assert result.digest == "• *Launch* — Big. [#1] [#0]"
+
+
+def test_rejection_shows_what_the_model_sent(make_topic, articles):
+    result, client = run(make_topic(), articles, [[publish(("Launch", "Big.", ["x9"]))], [publish(("Launch", "Big.", [0]))]])
+    assert any("got article_ids=['x9']" in t for t in result.trace)

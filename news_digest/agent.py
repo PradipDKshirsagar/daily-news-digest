@@ -110,6 +110,27 @@ PARAGRAPH = re.compile(r"<p[^>]*>(.*?)</p>", re.I | re.S)
 STRIP_BLOCKS = re.compile(r"<(script|style|nav|header|footer|aside)[^>]*>.*?</\1>", re.I | re.S)
 
 
+ARTICLE_ID = re.compile(r"^\[?#?(\d+)\]?$")
+
+
+def parse_ids(raw) -> list[int]:
+    """Article ids as the model sends them: 12, 12.0, "12", "#12" or "[#12]" (the list shows
+    ids as [#12], so models sometimes copy that form). Anything else is dropped."""
+    if not isinstance(raw, list):
+        raw = [raw]
+    ids = []
+    for v in raw:
+        if isinstance(v, bool):
+            continue
+        if isinstance(v, float) and v.is_integer():
+            v = int(v)
+        if isinstance(v, str) and (m := ARTICLE_ID.match(v.strip())):
+            v = int(m.group(1))
+        if isinstance(v, int):
+            ids.append(v)
+    return ids
+
+
 def extract_text(page_html: str, limit: int = 2500) -> str:
     """Joins the page's paragraph text, skipping scripts, navigation and very short fragments."""
     body = STRIP_BLOCKS.sub(" ", page_html)
@@ -194,12 +215,14 @@ class AgentRun:
         bullets = bullets or []
         problems, lines = [], []
         for n, b in enumerate(bullets[: config.STORIES_PER_DIGEST], 1):
-            ids = [i for i in b.get("article_ids", []) if isinstance(i, int) and 0 <= i < len(self.articles)]
+            raw_ids = b.get("article_ids", [])
+            ids = [i for i in parse_ids(raw_ids) if 0 <= i < len(self.articles)]
             headline = " ".join(str(b.get("headline", "")).replace("*", "").split())
             # No stray Slack bold in the summary; headline bold is added below
             summary = " ".join(str(b.get("summary", "")).replace("*", "").split())
             if not ids or not headline:
-                problems.append(f"Bullet {n} ({headline[:40]!r}) has no valid article ids or headline.")
+                problems.append(f"Bullet {n} ({headline[:40]!r}) has no valid article ids or headline "
+                                f"(got article_ids={raw_ids!r:.60}).")
                 continue
             lines.append(f"• *{headline}* — {summary} " + " ".join(f"[#{i}]" for i in ids))
 

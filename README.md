@@ -170,7 +170,7 @@ agent loop and use one call per topic (fewer Gemini requests).
 - **Self-healing.** Gemini calls retry with backoff and fall back to another model on quota or retirement errors; Slack posts retry on rate limits and outages; failing feeds are skipped.
 - **Fails loudly.** If a topic can't be produced, a ⚠️ alert goes to that topic's destinations and the scheduled job is marked failed. Other topics still run.
 - **Tolerant of model slips.** If the model writes Markdown `**bold**`, numbered lines or grouped citations like `[#3, #7]`, the output is repaired rather than losing the story.
-- **Tested.** 163 offline tests, including a scripted fake Gemini client that exercises the agent loop. They cover tool calls, self-correction, budgets, model fallback, user configs and their error messages, email and Slack delivery, parsing, ranking, history, retries, run metrics, the archive site and the evaluation harness, and they run on every push.
+- **Tested.** 174 offline tests, including a scripted fake Gemini client that exercises the agent loop. They cover tool calls, self-correction, budgets, model fallback, user configs and their error messages, email and Slack delivery, parsing, ranking, history, retries, run metrics, the archive site and the evaluation harness, and they run on every push.
 - **Measured.** Every run reports articles, tool calls, stories, model calls, tokens and time per topic on the Actions run page, and the public site keeps 30-day totals.
 
 ## 📈 Evaluation: agent vs single-call pipeline
