@@ -1,0 +1,21 @@
+.github/workflows/feed-check.yml
+  s_81559700e86734::t_5696fadc7fda57 1-25
+feed_check.py
+  s_81559700e86734::t_e1d310e75013de 1-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "74c8900800556b00a3fe3119209377b422203260",
+  "prompts": {},
+  "sessions": {
+    "s_81559700e86734": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_81559700e86734",
+        "model": "unknown"
+      },
+      "human_author": "Pradip Kshirsagar <pradip.kshirsagar@coupa.com>"
+    }
+  }
+}
