@@ -1,0 +1,19 @@
+index.html
+  s_b6fe92c4a5f60c::t_8cd00b310af885 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "171ae2a7e3bdb6fa61427481ecdda113814c9360",
+  "prompts": {},
+  "sessions": {
+    "s_b6fe92c4a5f60c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_b6fe92c4a5f60c",
+        "model": "unknown"
+      },
+      "human_author": "Pradip Kshirsagar <pradip.kshirsagar@coupa.com>"
+    }
+  }
+}
