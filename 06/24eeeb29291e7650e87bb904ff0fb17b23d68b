@@ -1,0 +1,23 @@
+README.md
+  s_ced690f55a53b1::t_c8b1ea0e76acea 246,249-250
+configs/default.yaml
+  s_ced690f55a53b1::t_32a00bc1a32bec 11-12,27,73-74,76,87
+news_digest/config.py
+  s_ced690f55a53b1::t_24476672375056 52,74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0624eeeb29291e7650e87bb904ff0fb17b23d68b",
+  "prompts": {},
+  "sessions": {
+    "s_ced690f55a53b1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_ced690f55a53b1",
+        "model": "unknown"
+      },
+      "human_author": "Pradip Kshirsagar <pradip.kshirsagar@coupa.com>"
+    }
+  }
+}
