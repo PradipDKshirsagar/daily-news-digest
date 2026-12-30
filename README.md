@@ -38,6 +38,11 @@ inbox or Slack. No human in the loop.
 - **Designed for failure:** model fallback on quota or retirement errors, pipeline fallback if the agent fails, bounded search/read/step budgets, citation guardrails, per-topic isolation and loud alerts.
 - **Engineering:** 177 offline tests (96% coverage), ruff and mypy in CI, a Docker image, `pyproject.toml` packaging and a [CHANGELOG](CHANGELOG.md). Design trade-offs and lessons are in [ARCHITECTURE.md](ARCHITECTURE.md#design-decisions-and-lessons).
 
+<p align="center">
+  <a href="https://pradipdkshirsagar.github.io/daily-news-digest/"><img src="docs/images/site.png" width="800" alt="The public archive site: today's economy digest, five stories each linked to its source"></a>
+  <br><sub>The live archive site, 30 Dec 2026: every bullet links to the article the agent cited.</sub>
+</p>
+
 ### 📊 One real run (29 Dec 2026, the five topics in `configs/default.yaml`)
 
 | Topics | Articles screened | Agent tool calls | Stories published | Fallbacks |
