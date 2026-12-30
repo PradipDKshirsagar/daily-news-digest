@@ -1,0 +1,1389 @@
+{
+ "date": "2026-12-30",
+ "topics": [
+  "economy",
+  "education",
+  "india-news",
+  "sports",
+  "tech"
+ ],
+ "summary": {
+  "agent": {
+   "digests": 5,
+   "errors": 0,
+   "stories": 23,
+   "relevance": 4.26,
+   "grounded_yes_pct": 87.0,
+   "grounded_no_pct": 0.0,
+   "duplicates": 0,
+   "trusted_source_pct": 100.0,
+   "outlets_per_digest": 3.2,
+   "first_try_valid_pct": 80.0,
+   "tool_calls_per_digest": 2.2,
+   "tokens_per_digest": 11645.2,
+   "seconds_per_digest": 5.98,
+   "judged_stories": 23,
+   "judge_models": {
+    "gemini-3.5-flash": 2,
+    "gemini-3.5-flash-lite": 3
+   }
+  },
+  "pipeline": {
+   "digests": 5,
+   "errors": 0,
+   "stories": 25,
+   "relevance": 4.08,
+   "grounded_yes_pct": 96.0,
+   "grounded_no_pct": 0.0,
+   "duplicates": 1,
+   "trusted_source_pct": 96.0,
+   "outlets_per_digest": 4.0,
+   "first_try_valid_pct": 100.0,
+   "tool_calls_per_digest": 0.0,
+   "tokens_per_digest": 3712.0,
+   "seconds_per_digest": 5.16,
+   "judged_stories": 25,
+   "judge_models": {
+    "gemini-3.5-flash": 3,
+    "gemini-3.5-flash-lite": 2
+   }
+  }
+ },
+ "results": [
+  {
+   "slug": "economy",
+   "mode": "agent",
+   "stories": [
+    {
+     "headline": "India plans ₹2,814-crore push to boost critical mineral processing",
+     "summary": "The government is preparing guidelines for a ₹2,814-crore capex support scheme offering capital subsidies to establish domestic critical mineral processing and recycling plants, aiming to reduce a 95% import dependency.",
+     "sources": [
+      {
+       "name": "Hindu BusinessLine",
+       "url": "https://www.thehindubusinessline.com/economy/policy/india-plans-2814-crore-push-to-boost-critical-mineral-processing-and-recycling/article71871783.ece",
+       "preferred": true,
+       "title": "India plans ₹2,814-crore push to boost critical mineral processing and recycling",
+       "description": "With imports accounting for nearly 95 per cent of requirements, the government is encouraging domestic exploration, processing and recycling initiatives"
+      }
+     ]
+    },
+    {
+     "headline": "Government may consider new bullet train corridor in Budget 2027",
+     "summary": "The Union government may announce work on one of seven proposed high-speed rail corridors in Budget 2027, as part of an estimated ₹16 trillion network expansion.",
+     "sources": [
+      {
+       "name": "Mint",
+       "url": "https://www.livemint.com/economy/railways-budget-2027-india-next-bullet-train-corridor-11798604974118.html",
+       "preferred": true,
+       "title": "Govt may consider new bullet train corridor in Budget 2027",
+       "description": "The government may announce work on one of seven proposed high-speed rail corridors in Budget 2027. The nearly 4,000-km network is estimated to cost ₹16 trillion."
+      }
+     ]
+    },
+    {
+     "headline": "Centre revisits GST plan for aviation turbine fuel and electricity",
+     "summary": "Global energy uncertainty has revived the Centre's push to bring aviation fuel and power under the GST regime to lower input costs for airlines and manufacturers, though securing state consensus remains a key hurdle.",
+     "sources": [
+      {
+       "name": "Mint",
+       "url": "https://www.livemint.com/economy/centre-atf-electricity-gst-framework-states-inflation-global-energy-shock-11798536617879.html",
+       "preferred": true,
+       "title": "Centre revisits GST plan for jet fuel, power to ease energy shock",
+       "description": "Global energy uncertainty has revived the Centre’s push to bring aviation fuel and electricity under GST. The reforms could lower costs for airlines and manufacturers and ease the burden on consumers, but securing states’ support remains a key hurdle."
+      }
+     ]
+    },
+    {
+     "headline": "India eyes bigger PSU disinvestment and strategic asset sales in 2027",
+     "summary": "Following a strong fiscal year 2027 performance that crossed 80% of its target, the government is prepping a new round of strategic privatizations, with the proposed IDBI Bank sale acting as a major test alongside potential stake sales in RVNL, Mazagon Dock, and RailTel.",
+     "sources": [
+      {
+       "name": "Mint",
+       "url": "https://www.livemint.com/economy/disinvestment-a-policy-framework-born-under-vajpayee-govt-gains-momentum-under-modi-centre-eyes-bigger-deals-in-2027-11796402842242.html",
+       "preferred": true,
+       "title": "Government eyes bigger disinvestment deals in 2027",
+       "description": "After a sharp rebound in FY27, the government is preparing a new round of PSU stake sales and strategic disinvestment deals, with the proposed IDBI Bank sale emerging as a key test. Officials are evaluating companies like RVNL, Mazagon Dock, GRSE and RailTel for stake sales."
+      }
+     ]
+    }
+   ],
+   "first_try_valid": true,
+   "searches": 2,
+   "reads": 4,
+   "model_calls": 4,
+   "tokens": 23261,
+   "seconds": 14.2,
+   "error": "",
+   "judge": {
+    "stories": [
+     {
+      "n": 1,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "Directly covers government policy and capital subsidy scheme for domestic critical mineral processing."
+     },
+     {
+      "n": 2,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "Covers high-speed rail infrastructure plans under Budget 2027."
+     },
+     {
+      "n": 3,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "Covers GST policy discussions regarding energy inputs (ATF and electricity) affecting key economic sectors."
+     },
+     {
+      "n": 4,
+      "relevance": 4,
+      "grounded": "partial",
+      "reason": "Summary states the government crossed 80% of its target, whereas the cited article explicitly states it raised close to 80% of the yearly target."
+     }
+    ],
+    "duplicates": 0,
+    "model": "gemini-3.5-flash"
+   }
+  },
+  {
+   "slug": "economy",
+   "mode": "pipeline",
+   "stories": [
+    {
+     "headline": "Govt may consider new bullet train corridor in Budget 2027",
+     "summary": "The government may announce work on one of seven proposed high-speed rail corridors in Budget 2027 as part of a nearly 4,000-km network estimated to cost ₹16 trillion.",
+     "sources": [
+      {
+       "name": "Mint",
+       "url": "https://www.livemint.com/economy/railways-budget-2027-india-next-bullet-train-corridor-11798604974118.html",
+       "preferred": true,
+       "title": "Govt may consider new bullet train corridor in Budget 2027",
+       "description": "The government may announce work on one of seven proposed high-speed rail corridors in Budget 2027. The nearly 4,000-km network is estimated to cost ₹16 trillion."
+      }
+     ]
+    },
+    {
+     "headline": "India plans ₹2,814-crore push to boost critical mineral processing and recycling",
+     "summary": "With imports accounting for nearly 95% of requirements, the government is encouraging domestic exploration, processing, and recycling initiatives.",
+     "sources": [
+      {
+       "name": "Hindu BusinessLine",
+       "url": "https://www.thehindubusinessline.com/economy/policy/india-plans-2814-crore-push-to-boost-critical-mineral-processing-and-recycling/article71871783.ece",
+       "preferred": true,
+       "title": "India plans ₹2,814-crore push to boost critical mineral processing and recycling",
+       "description": "With imports accounting for nearly 95 per cent of requirements, the government is encouraging domestic exploration, processing and recycling initiatives"
+      }
+     ]
+    },
+    {
+     "headline": "EXCLUSIVE: India asks banks to simulate cyberattacks as AI-powered threats mount, sources say",
+     "summary": "Amid rising artificial intelligence threats, Indian authorities have asked banks to conduct cyberattack simulations to test their defense mechanisms.",
+     "sources": [
+      {
+       "name": "Reuters",
+       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRHJfTTlVbzFzRXJhN1dWVm1UVGd3enN4MVpFWlE0SUVjTmZCQTFfMDhfWlktUW9wT3R5MjNFTVRldVc5LXVfQnV5NVlZTjljRTE3b1Q1QXo3QkhBTXlNeWZCSkZGSEg4WTY2SWNrX3gwTFVkQ3I1aHBobWxsNmdpXzhFa2ZkcksydmkycHJ1RENWbkhkRldnS0JySHotT3JNcTFIbExPT09pVnktSktGZ0NSWG84Vmd3ZmJBa3FtNC0?oc=5",
+       "preferred": true,
+       "title": "EXCLUSIVE: India asks banks to simulate cyberattacks as AI-powered threats mount, sources say",
+       "description": ""
+      }
+     ]
+    },
+    {
+     "headline": "India’s tech workforce net additions fall 13.5% to 2.57 lakh in 2026",
+     "summary": "While Global Capability Centres continued to expand by adding 87,000 people, IT services hiring dropped 14.3% as the industry shifted its focus toward advanced skills and artificial intelligence.",
+     "sources": [
+      {
+       "name": "Hindu BusinessLine",
+       "url": "https://www.thehindubusinessline.com/economy/indias-tech-workforce-net-additions-fall-135-to-257-lakh-in-2026/article71871677.ece",
+       "preferred": true,
+       "title": "India’s tech workforce net additions fall 13.5% to 2.57 lakh in 2026",
+       "description": "GCCs only segment to add more people at 87,000; IT services additions drop 14.3% as focus shifts to skills and AI, says Quess Corp"
+      }
+     ]
+    },
+    {
+     "headline": "Government eyes bigger disinvestment deals in 2027",
+     "summary": "Following a strong rebound in FY27, officials are preparing a new round of strategic stake sales and PSU disinvestments, with the proposed IDBI Bank sale acting as a major test.",
+     "sources": [
+      {
+       "name": "Mint",
+       "url": "https://www.livemint.com/economy/disinvestment-a-policy-framework-born-under-vajpayee-govt-gains-momentum-under-modi-centre-eyes-bigger-deals-in-2027-11796402842242.html",
+       "preferred": true,
+       "title": "Government eyes bigger disinvestment deals in 2027",
+       "description": "After a sharp rebound in FY27, the government is preparing a new round of PSU stake sales and strategic disinvestment deals, with the proposed IDBI Bank sale emerging as a key test. Officials are evaluating companies like RVNL, Mazagon Dock, GRSE and RailTel for stake sales."
+      }
+     ]
+    }
+   ],
+   "first_try_valid": true,
+   "searches": 0,
+   "reads": 0,
+   "model_calls": 1,
+   "tokens": 3952,
+   "seconds": 4.6,
+   "error": "",
+   "judge": {
+    "stories": [
+     {
+      "n": 1,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "Directly relates to Indian government budget planning and major infrastructure spending estimates, fully supported by the cited article."
+     },
+     {
+      "n": 2,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "Covers key industrial policy and government scheme incentives for critical mineral processing, fully backed by cited text."
+     },
+     {
+      "n": 3,
+      "relevance": 3,
+      "grounded": "yes",
+      "reason": "Relevant to banking sector oversight and cybersecurity policy. The headline and summary match the provided article headline."
+     },
+     {
+      "n": 4,
+      "relevance": 5,
+      "grounded": "yes",
+      "reason": "High relevance as national employment and IT workforce data. All claims and figures are fully supported by the citation."
+     },
+     {
+      "n": 5,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "Directly covers government disinvestment targets and fiscal policy, completely supported by the cited Mint report."
+     }
+    ],
+    "duplicates": 0,
+    "model": "gemini-3.5-flash"
+   }
+  },
+  {
+   "slug": "education",
+   "mode": "agent",
+   "stories": [
+    {
+     "headline": "MH SET 2026 Results Declared",
+     "summary": "Savitribai Phule Pune University has announced the results for the 41st Maharashtra State Eligibility Test, with 6,150 candidates qualifying out of over 92,000 applicants.",
+     "sources": [
+      {
+       "name": "Times of India",
+       "url": "https://timesofindia.indiatimes.com/education/news/mhset-2026-results-declared-6150-candidates-qualify-score-card-download-begins-today/articleshow/137157658.cms",
+       "preferred": true,
+       "title": "MHSET 2026 results declared; 6,150 candidates qualify, score card download begins today",
+       "description": "MH SET result 2026: Savitribai Phule Pune University has declared the 41st MH SET 2026 results, with 6,150 candidates qualifying out of 92,789 who appeared for both papers. Score card printing will begin on December 30 at 6 pm, while e-certificate downloads will open on December 31. Reserved-categor"
+      }
+     ]
+    },
+    {
+     "headline": "NEET PG Counselling 2026 Resignation Window Extended",
+     "summary": "The Medical Counselling Committee extended the deadline for candidates to resign from Round 1 and Round 2 seats until December 31, 2026.",
+     "sources": [
+      {
+       "name": "Times of India",
+       "url": "https://timesofindia.indiatimes.com/education/news/neet-pg-counselling-2026-mcc-extends-resignation-deadline-for-round-1-and-2-seats-check-last-date/articleshow/137161429.cms",
+       "preferred": true,
+       "title": "NEET PG counselling 2026: MCC extends resignation deadline for Round 1 and 2 seats; check last date",
+       "description": "MCC has extended the NEET PG 2026 resignation window for Round 1 and Round 2 seat holders. Candidates may now resign from allotted seats until December 31, 2026, at 10 am, following requests. Resigning candidates must forfeit security deposits, including those not upgraded or those leaving joined se"
+      }
+     ]
+    },
+    {
+     "headline": "Haryana Police Constable PMT Results Released",
+     "summary": "The Haryana Staff Selection Commission declared the Physical Measurement Test results for reserved categories, qualifying over 23,000 male candidates for the next phase.",
+     "sources": [
+      {
+       "name": "Times of India",
+       "url": "https://timesofindia.indiatimes.com/education/news/haryana-police-constable-pmt-result-2026-declared-pst-schedule-released-check-details/articleshow/137157969.cms",
+       "preferred": true,
+       "title": "Haryana Police Constable PMT result 2026 declared; PST schedule released, check details",
+       "description": "Haryana Police Constable PMT result 2026: The Haryana Staff Selection Commission has declared the PMT results for reserved category candidates in the Haryana Police Constable Recruitment 2026. A total of 20,367 Male Constable (GD) candidates and 3,418 Male Constable (GRP) candidates qualified. The P"
+      }
+     ]
+    },
+    {
+     "headline": "TNPSC Group 4 Hall Tickets Out for January Exam",
+     "summary": "The Tamil Nadu Public Service Commission released admit cards for the Group 4 exam scheduled for January 10, 2027.",
+     "sources": [
+      {
+       "name": "Times of India",
+       "url": "https://timesofindia.indiatimes.com/education/news/tnpsc-group-4-hall-ticket-2026-released-at-tnpsc-gov-in-exam-on-january-10-direct-link-to-download-here/articleshow/137160995.cms",
+       "preferred": true,
+       "title": "TNPSC Group 4 hall ticket 2026 released at tnpsc.gov.in; exam on January 10: Direct link to download here",
+       "description": "TNPSC has released the Group 4 hall ticket for examination scheduled on January 10, 2027. Candidates can download admit cards from tnpsc.gov.in or tnpscexams.in through their One Time Registration dashboard. Candidates enter application number and date of birth to access hall tickets through their d"
+      }
+     ]
+    }
+   ],
+   "first_try_valid": false,
+   "searches": 1,
+   "reads": 4,
+   "model_calls": 4,
+   "tokens": 22704,
+   "seconds": 9.5,
+   "error": "",
+   "judge": {
+    "stories": [
+     {
+      "n": 1,
+      "relevance": 5,
+      "grounded": "yes",
+      "reason": "The story accurately reports the MH SET 2026 results announced by Savitribai Phule Pune University, matching the total number of qualified candidates and applicants."
+     },
+     {
+      "n": 2,
+      "relevance": 5,
+      "grounded": "yes",
+      "reason": "The story correctly states the NEET PG counselling resignation window extension deadline provided by the MCC."
+     },
+     {
+      "n": 3,
+      "relevance": 5,
+      "grounded": "partial",
+      "reason": "The total number of qualified candidates stated in the summary (~23,000) is slightly imprecise compared to the exact sum of 23,785 (20,367 + 3,418) in the description, making the grounding partial."
+     },
+     {
+      "n": 4,
+      "relevance": 5,
+      "grounded": "yes",
+      "reason": "The story accurately details the release of the TNPSC Group 4 hall tickets and the exam date matching the cited text."
+     }
+    ],
+    "duplicates": 0,
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "slug": "education",
+   "mode": "pipeline",
+   "stories": [
+    {
+     "headline": "NTA to Release JEE Main 2027 Session 1 City Intimation Slip",
+     "summary": "Engineering aspirants can check their exam city details as the National Testing Agency prepares to release the intimation slip.",
+     "sources": [
+      {
+       "name": "Careers360",
+       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQNTF4MUxkdG1ZMUppdzIxMy0wd2pDQW5NZEpUUkdaclNaaEp5aVc0eVg2Nzl5OUJFcXdCejR2UDJKNklfVUZ4YXpLRENZM3czYm0wVm5yZ0lnaXNtWUYyT0JjYkJ0dUczTHFROGRNNlNqMmNjeXduY0VPaGQzUFUzN1NXSkFlaEp2VFJfQjkzTEtlMkM4YndRQVZBNlpyUFFwa203Tg?oc=5",
+       "preferred": false,
+       "title": "JEE Mains 2027 City Intimation Slip Date Out By NTA - Check Latest Update",
+       "description": ""
+      },
+      {
+       "name": "PW",
+       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxORWhXMW9SOXFZWDVxRWxzZkNXeWFZRnFWSEpvWGNXbWVoZUU5QmhQemUydkJ6TmFSQTBOODNxTm5wNmpGZHZfU0hpWGZjZE95c2t4R3RYUnlPMDhpRTV1dU9yWE8zdTUyNkRiWmh4SmJiNkZ1LWU2SHJMalZCeHFWczZmTG9WS05VMU5NeFgxc0k3S1k?oc=5",
+       "preferred": false,
+       "title": "JEE Main 2027 City Intimation Slip to Be Out Today at jeemain.nta.nic.in for Session 1: Download Link (Soon)",
+       "description": ""
+      },
+      {
+       "name": "Careers360",
+       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1ZenJWdjlJbmJuTGlQUHpsV1ZkV3Z0X2t4bmJ4R0JaRUpKYnRibXhKa1Q3WXdtb05VT1lfeVdUZVZZRUZyVGZpMzJvVi1pZEpJcWhwNktnRVpRX1hJRGhsdDU2ZkhMQ1B6X2R1ZlFoeHBFOVlxMVI4ZVluZG01QQ?oc=5",
+       "preferred": false,
+       "title": "JEE Main City Intimation Slip 2027 Out Today: Official Link at jeemain.nta.nic.in",
+       "description": ""
+      }
+     ]
+    },
+    {
+     "headline": "TNPSC Group 4 Hall Tickets Released for January 2026 Examination",
+     "summary": "Candidates appearing for the Tamil Nadu Public Service Commission Group 4 exam on January 10 can now download their hall tickets from the official portal.",
+     "sources": [
+      {
+       "name": "Times of India",
+       "url": "https://timesofindia.indiatimes.com/education/news/tnpsc-group-4-hall-ticket-2026-released-at-tnpsc-gov-in-exam-on-january-10-direct-link-to-download-here/articleshow/137160995.cms",
+       "preferred": true,
+       "title": "TNPSC Group 4 hall ticket 2026 released at tnpsc.gov.in; exam on January 10: Direct link to download here",
+       "description": "TNPSC has released the Group 4 hall ticket for examination scheduled on January 10, 2027. Candidates can download admit cards from tnpsc.gov.in or tnpscexams.in through their One Time Registration dashboard. Candidates enter application number and date of birth to access hall tickets through their d"
+      }
+     ]
+    },
+    {
+     "headline": "MCC Extends NEET PG 2026 Counselling Resignation Deadline",
+     "summary": "The Medical Counselling Committee has extended the resignation window for Round 1 and Round 2 seat holders until December 31.",
+     "sources": [
+      {
+       "name": "Times of India",
+       "url": "https://timesofindia.indiatimes.com/education/news/neet-pg-counselling-2026-mcc-extends-resignation-deadline-for-round-1-and-2-seats-check-last-date/articleshow/137161429.cms",
+       "preferred": true,
+       "title": "NEET PG counselling 2026: MCC extends resignation deadline for Round 1 and 2 seats; check last date",
+       "description": "MCC has extended the NEET PG 2026 resignation window for Round 1 and Round 2 seat holders. Candidates may now resign from allotted seats until December 31, 2026, at 10 am, following requests. Resigning candidates must forfeit security deposits, including those not upgraded or those leaving joined se"
+      }
+     ]
+    },
+    {
+     "headline": "Haryana Police Constable PMT Results Declared with PST Schedule",
+     "summary": "The Haryana Staff Selection Commission released physical measurement test results for reserved categories, qualifying thousands of candidates for the next recruitment stage.",
+     "sources": [
+      {
+       "name": "Times of India",
+       "url": "https://timesofindia.indiatimes.com/education/news/haryana-police-constable-pmt-result-2026-declared-pst-schedule-released-check-details/articleshow/137157969.cms",
+       "preferred": true,
+       "title": "Haryana Police Constable PMT result 2026 declared; PST schedule released, check details",
+       "description": "Haryana Police Constable PMT result 2026: The Haryana Staff Selection Commission has declared the PMT results for reserved category candidates in the Haryana Police Constable Recruitment 2026. A total of 20,367 Male Constable (GD) candidates and 3,418 Male Constable (GRP) candidates qualified. The P"
+      }
+     ]
+    },
+    {
+     "headline": "NMC Proposes Raising Upper Age Limit for Medical Faculty",
+     "summary": "The National Medical Commission drafted amendments to increase the maximum age for medical educators from 70 to 75 years to address faculty shortages.",
+     "sources": [
+      {
+       "name": "Times of India",
+       "url": "https://timesofindia.indiatimes.com/education/news/nmc-proposes-raising-upper-age-limit-for-medical-faculty-from-70-to-75-years/articleshow/137162404.cms",
+       "preferred": true,
+       "title": "NMC proposes raising upper age limit for medical faculty from 70 to 75 years",
+       "description": "The National Medical Commission has proposed raising the maximum age for medical faculty from 70 to 75 years. The draft amendments were published on December 28, and stakeholders may submit objections and suggestions within 30 days. The NMC says the change aims to retain educators, address shortages"
+      }
+     ]
+    }
+   ],
+   "first_try_valid": true,
+   "searches": 0,
+   "reads": 0,
+   "model_calls": 1,
+   "tokens": 3513,
+   "seconds": 1.8,
+   "error": "",
+   "judge": {
+    "stories": [
+     {
+      "n": 1,
+      "relevance": 4,
+      "grounded": "yes"
+     },
+     {
+      "n": 2,
+      "relevance": 4,
+      "grounded": "yes"
+     },
+     {
+      "n": 3,
+      "relevance": 4,
+      "grounded": "yes"
+     },
+     {
+      "n": 4,
+      "relevance": 4,
+      "grounded": "yes"
+     },
+     {
+      "n": 5,
+      "relevance": 4,
+      "grounded": "yes"
+     }
+    ],
+    "duplicates": 0,
+    "model": "gemini-3.5-flash"
+   }
+  },
+  {
+   "slug": "india-news",
+   "mode": "agent",
+   "stories": [
+    {
+     "headline": "Parliament Winter Session Adjourned Sine Die",
+     "summary": "The shortest Winter Session of Parliament concluded with both the Lok Sabha and Rajya Sabha adjourning sine die, logging a productivity of over 141% in the Lower House and passing several key bills.",
+     "sources": [
+      {
+       "name": "The Hindu",
+       "url": "https://www.thehindu.com/news/national/parliament-winter-session-2026-lok-sabha-rajya-sabha-bjp-congress-debate-live-updates-december-30-2026/article71871175.ece",
+       "preferred": true,
+       "title": "Parliament Winter Session Day 7 updates: Parliament adjourned sine die, ending the shortest Winter Session",
+       "description": "Trinamool Congress (TMC) MPs staged a walkout from the Rajya Sabha after Chairman C.P. Radhakrishnan declined to consider their notice under Rule 267 of the House proceedings"
+      },
+      {
+       "name": "NDTV",
+       "url": "https://www.ndtv.com/india-news/parliament-winter-session-live-final-day-key-bills-bjp-congress-row-last-day-of-parliament-winter-session-today-lok-sabha-to-take-up-tobacco-bill-12528766#publisher=newsstand",
+       "preferred": true,
+       "title": "Parliament Winter Session 2026 LIVE: Lok Sabha, Rajya Sabha Adjourned Sine Die, Winter Session Records 141% Productivity",
+       "description": "Parliament Winter Session 2026 LIVE Updates: A big flashpoint in the session was the debate on the rights, identity and representation of tribal communities. This debate led to sharp exchanges in both the Lok Sabha and the Rajya Sabha."
+      },
+      {
+       "name": "The Hindu",
+       "url": "https://www.thehindu.com/news/national/lok-sabha-winter-session-parliament-adjourned-sine-die-productivity/article71871729.ece",
+       "preferred": true,
+       "title": "Winter Session of Parliament ends; Lok Sabha records over 141% productivity",
+       "description": "Both Houses adjourned sine die on December 30; Rajya Sabha achieves productivity of 119%"
+      }
+     ]
+    },
+    {
+     "headline": "Tamil Nadu Moves Supreme Court Over Christian Quota Ruling",
+     "summary": "The Tamil Nadu government has approached the Supreme Court challenging the Madras High Court order that struck down backward class quota entries for Christian communities and converts.",
+     "sources": [
+      {
+       "name": "The Hindu",
+       "url": "https://www.thehindu.com/news/national/tamil-nadu/tamil-nadu-moves-supreme-court-against-madras-hc-order-scrapping-bc-quota-for-christian-communities-converts/article71871883.ece",
+       "preferred": true,
+       "title": "Tamil Nadu moves Supreme Court against Madras High Court order scrapping BC quota for Christian communities, converts",
+       "description": "The Madurai Bench of the Madras High Court had struck down 10 entries covering Christian communities in Schedule-I to the Tamil Nadu Government Servants (Conditions of Service) Act of 2016 and converts to Christianity"
+      },
+      {
+       "name": "The New Indian Express",
+       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTjZ3NjlyTnY3YXVjRzI3QUVlajJrd0xxdHJzLU15NVVEWElIdnFZRGxDQkFBR2dYMGhWTXpGNnU2YXdVaDF4SzZQTkY3N3I2MmluYkVfUGpNR1BuVlRqMFRlbWhiUDhjbmRPbDBrSUt2enAyREVsVmpXb2RTNDk1NTJfOGxlMmFKZ1ZuRVZQRDNZMHNsbF92Q3ZrNFJGaWFMcndjTC1WbEY3bUxkQjVfa9IBvgFBVV95cUxQMDAydzZ6MnFmVHRNY241MG96dFhwVW1QWFFuYVZmUl81Q3FBOHVibGpaR1JLeVRxN1IwbDc1bXhUcmJsQlJtZnpDTjBDVENOSGlpWXk0ZDV6aV9vMTJkUXJxN21NOVluOElJTFpxcUxIeHZsM21hM2tiRW5qNVVCeXhGRXJqaU1WRDIyZDRFQkJmT0Exa2s4dnhqUzdJcTZCSXFyTDRXOEZTRXVmbW9PVUtmNDhuTGwtX2h3Zkh3?oc=5",
+       "preferred": true,
+       "title": "Madras HC order quashing quota for converts challenged in SC",
+       "description": ""
+      }
+     ]
+    },
+    {
+     "headline": "Bank of India Faces Cyberattack Resulting in Unauthorized Drains",
+     "summary": "Hackers targeted the Bank of India, draining 5.22 crore rupees from 67 accounts amid a recent wave of cybersecurity incidents affecting Indian banks.",
+     "sources": [
+      {
+       "name": "NDTV",
+       "url": "https://www.ndtv.com/business-news/bank-of-india-hit-by-cyberattack-hackers-drain-67-accounts-of-rs-5-22-crore-12529771#publisher=newsstand",
+       "preferred": true,
+       "title": "Bank of India Hit By Cyberattack, Hackers Drain 67 Accounts Of Rs 5.22 Crore",
+       "description": "The case comes amid a series of cybersecurity incidents involving Indian banks in December."
+      }
+     ]
+    },
+    {
+     "headline": "Parliament Passes Anti-Doping Amendment Bill",
+     "summary": "Parliament passed legislation targeting suppliers and traffickers of prohibited substances, introducing strict penalties including prison terms and fines for doping offenders.",
+     "sources": [
+      {
+       "name": "The New Indian Express",
+       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPTDA0R3JlVGdjM1JyaGJCT2ltVEtOb0twWFBwVVZqQ0R5VG5OYzREalRKcXhXSWxpdU81U25qN2x0eDZsV0hWSFQ5QUtFUlFyejE2NkdCUWZoZWw3bmhMT0o2YjM3YnlxNXlrVk11a3M1MjhDNmRVQjBJZmktdTF3Tm1hbTh2Q1pUSzd2c2xuVW82U2I3c1BQLWJqYXJSNlFEWFhIa3NIWFctMk1Dc2M1NnYwOFQzVUxwcEtBVTVyWGJSLWVSUUlPRmNTUHpQVjByQUZwaNIB4gFBVV95cUxQT0NUTXFSN1FIZFg2MXFWZ2wtb2N2eHRyWkFXOFNfcVF2ZExPNElraXRUdHpKcWVlYmlWYk1zdGxpS0EzZU1tNWVzUHRnejR5ZHRnNlFyVFZRdEI1WF9WU2c1N0g2S2I5RmxYRVQ2UmthNFRwTWhTVTVWZzFaS3p1SDVCY0p5MEQ4c01HWmN2R0lqY2hKRExLbHpQNnBBUDB4ZmoyR2FRNkcySzV4YzdjTnZFZzZTVUQ4YVVteHRxQzJnNlBuSWxvS1N0SGV0ZzFkcWg0VkRXTlBrYkU4M1MtcDBR?oc=5",
+       "preferred": true,
+       "title": "Parliament passes anti-doping bill targeting suppliers; Hooda flags whistleblower safety",
+       "description": ""
+      },
+      {
+       "name": "The Indian Express",
+       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQNGlqbjlJWGxXVkJqX1dFVm9IeGs3NnVkcm9yeUN6Q196T0UyUmFROXdqMEZtNVd4c0R2SVhkSndLM2k2bXNkd3psRnQtVnVnSGVReXRnWDJ4RDcwREVwT1dWNTBoRTNxRW9SazNsNXFBb19pTlJHdW9odzBLaFpWeTZQRG1pQXRwa0dUd0FDUF9uWEUwTE5WREJ1b0NsSlNSbzFhdVRfS25xV01pLVNNejZhYzV6NnZoYUV4cGw5VmMyXzBBRWtV0gHOAUFVX3lxTE5FaEp5OTNvX2wzMlFsa21zNEJLUnFBN2tyR1NYdVNUd3ktSUQ3YVRLZ3h0WG1VQzN4blkzcUVqRXQ3NlNZVzB4c0haV3NpMjZ0NFU3OG0tNDNUTDNhQk5fZGh3aFo4b2ZoclF2NTFGLTUydU0wb19NRjV2Yy1XU1hfS3ltblpzcmI2UVk2S2dxQkJpNUpsQkRNME1TYVVVc0QwbnRmQURSc3JlSW9Odk16ZXUyX2wtYnJEaGQ2eS0wXzgzbzMwNXpNSWJoWE5R?oc=5",
+       "preferred": true,
+       "title": "Lok Sabha passes Anti-doping Amendment bill, set to criminalise trafficking and supplying of prohibited substances",
+       "description": ""
+      }
+     ]
+    },
+    {
+     "headline": "Gujarat High Court Cautions Police Against Extrajudicial Demolitions",
+     "summary": "The Gujarat High Court cautioned the state administration against police recommending property demolitions for individuals booked in criminal cases.",
+     "sources": [
+      {
+       "name": "The Hindu",
+       "url": "https://www.thehindu.com/news/national/gujarat-high-court-cautions-state-government-against-police-becoming-extrajudicial-authority-by-recommending-demolition/article71871853.ece",
+       "preferred": true,
+       "title": "Gujarat High Court cautions State government against police becoming ‘extrajudicial’ authority by recommending demolition",
+       "description": "The court was hearing a plea alleging that a police inspector had written to the local taluka development officer in Sanand, Ahmedabad district, recommending the demolition of the homes of certain individuals who had been booked for alleged criminal offences"
+      }
+     ]
+    }
+   ],
+   "first_try_valid": true,
+   "searches": 0,
+   "reads": 0,
+   "model_calls": 1,
+   "tokens": 3824,
+   "seconds": 3.2,
+   "error": "",
+   "judge": {
+    "stories": [
+     {
+      "n": 1,
+      "relevance": 5,
+      "grounded": "yes",
+      "reason": "The story is fully supported by the cited articles regarding the adjournment and productivity of the Parliament Winter Session."
+     },
+     {
+      "n": 2,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "The text accurately reflects the Tamil Nadu government moving the Supreme Court against the Madras High Court quota ruling."
+     },
+     {
+      "n": 3,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "The summary aligns with the reported cyberattack on Bank of India and the amount drained."
+     },
+     {
+      "n": 4,
+      "relevance": 5,
+      "grounded": "yes",
+      "reason": "The passage of the anti-doping amendment bill is well supported by the cited headlines."
+     },
+     {
+      "n": 5,
+      "relevance": 5,
+      "grounded": "yes",
+      "reason": "The Gujarat High Court's oral caution regarding police demolitions is accurately represented from the article text."
+     }
+    ],
+    "duplicates": 0,
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "slug": "india-news",
+   "mode": "pipeline",
+   "stories": [
+    {
+     "headline": "Parliament Winter Session Concludes",
+     "summary": "The shortest Winter Session of Parliament concluded with the Lok Sabha and Rajya Sabha adjourning sine die after recording high productivity and passing several key bills.",
+     "sources": [
+      {
+       "name": "The Hindu",
+       "url": "https://www.thehindu.com/news/national/parliament-winter-session-2026-lok-sabha-rajya-sabha-bjp-congress-debate-live-updates-december-30-2026/article71871175.ece",
+       "preferred": true,
+       "title": "Parliament Winter Session Day 7 updates: Parliament adjourned sine die, ending the shortest Winter Session",
+       "description": "Trinamool Congress (TMC) MPs staged a walkout from the Rajya Sabha after Chairman C.P. Radhakrishnan declined to consider their notice under Rule 267 of the House proceedings"
+      },
+      {
+       "name": "NDTV",
+       "url": "https://www.ndtv.com/india-news/parliament-winter-session-live-final-day-key-bills-bjp-congress-row-last-day-of-parliament-winter-session-today-lok-sabha-to-take-up-tobacco-bill-12528766#publisher=newsstand",
+       "preferred": true,
+       "title": "Parliament Winter Session 2026 LIVE: Lok Sabha, Rajya Sabha Adjourned Sine Die, Winter Session Records 141% Productivity",
+       "description": "Parliament Winter Session 2026 LIVE Updates: A big flashpoint in the session was the debate on the rights, identity and representation of tribal communities. This debate led to sharp exchanges in both the Lok Sabha and the Rajya Sabha."
+      },
+      {
+       "name": "The Indian Express",
+       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQY3hQczhvcFl2MTRkWktYSU1TY25faUhGQTcxTDZtSXF0SVl3TFVtUkJUc2w2eXFvU0g0SHJjOVgzSURPbzJTWHo0OFJ6c2FkQW96RUVIc2JYZW5QQ0p2XzRwd1JpcXFaY2VkcDFIUXloYmd5ZHpzaDRTSXpGd0NDQjdaTmg5TG10bXBhalJqZVpTR1BVRlZiUWFYdUFrVzVIWmJoZFNsb3TSAa8BQVVfeXFMTkRxMlJQNGVwUWctWnB6LXNHTGpjRFh5RHVqWWRUV0Jad0xJUlR2aU91dGx1M1YwRGszMGVLVFJ3T1plTzlIOEJ1dFAzWU9IWGZnaTJIVFFkdzZobEVKakZqU3gwNV9NXzg2YmV0c2l3TWk3Q1d2QXJJSGMxWThNRVEwUjQzN3RaTml1blppM3NpTVlURkFSZmQ2RTUySFpTUTBKUERPOTczdl9RdVE3dw?oc=5",
+       "preferred": true,
+       "title": "Lok Sabha’s shortest Winter Session logs 141% productivity, 7 Bills passed",
+       "description": ""
+      }
+     ]
+    },
+    {
+     "headline": "Tamil Nadu Moves Supreme Court Over Quota",
+     "summary": "The Tamil Nadu government has approached the Supreme Court to challenge a Madras High Court order that struck down backward class quotas for Christian converts.",
+     "sources": [
+      {
+       "name": "The Hindu",
+       "url": "https://www.thehindu.com/news/national/tamil-nadu/tamil-nadu-moves-supreme-court-against-madras-hc-order-scrapping-bc-quota-for-christian-communities-converts/article71871883.ece",
+       "preferred": true,
+       "title": "Tamil Nadu moves Supreme Court against Madras High Court order scrapping BC quota for Christian communities, converts",
+       "description": "The Madurai Bench of the Madras High Court had struck down 10 entries covering Christian communities in Schedule-I to the Tamil Nadu Government Servants (Conditions of Service) Act of 2016 and converts to Christianity"
+      },
+      {
+       "name": "The New Indian Express",
+       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTjZ3NjlyTnY3YXVjRzI3QUVlajJrd0xxdHJzLU15NVVEWElIdnFZRGxDQkFBR2dYMGhWTXpGNnU2YXdVaDF4SzZQTkY3N3I2MmluYkVfUGpNR1BuVlRqMFRlbWhiUDhjbmRPbDBrSUt2enAyREVsVmpXb2RTNDk1NTJfOGxlMmFKZ1ZuRVZQRDNZMHNsbF92Q3ZrNFJGaWFMcndjTC1WbEY3bUxkQjVfa9IBvgFBVV95cUxQMDAydzZ6MnFmVHRNY241MG96dFhwVW1QWFFuYVZmUl81Q3FBOHVibGpaR1JLeVRxN1IwbDc1bXhUcmJsQlJtZnpDTjBDVENOSGlpWXk0ZDV6aV9vMTJkUXJxN21NOVluOElJTFpxcUxIeHZsM21hM2tiRW5qNVVCeXhGRXJqaU1WRDIyZDRFQkJmT0Exa2s4dnhqUzdJcTZCSXFyTDRXOEZTRXVmbW9PVUtmNDhuTGwtX2h3Zkh3?oc=5",
+       "preferred": true,
+       "title": "Madras HC order quashing quota for converts challenged in SC",
+       "description": ""
+      }
+     ]
+    },
+    {
+     "headline": "Parliament Passes Anti-Doping Bill",
+     "summary": "Parliament successfully passed the anti-doping amendment bill to criminalize the supply and trafficking of prohibited substances, imposing strict penalties on offenders.",
+     "sources": [
+      {
+       "name": "The New Indian Express",
+       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPTDA0R3JlVGdjM1JyaGJCT2ltVEtOb0twWFBwVVZqQ0R5VG5OYzREalRKcXhXSWxpdU81U25qN2x0eDZsV0hWSFQ5QUtFUlFyejE2NkdCUWZoZWw3bmhMT0o2YjM3YnlxNXlrVk11a3M1MjhDNmRVQjBJZmktdTF3Tm1hbTh2Q1pUSzd2c2xuVW82U2I3c1BQLWJqYXJSNlFEWFhIa3NIWFctMk1Dc2M1NnYwOFQzVUxwcEtBVTVyWGJSLWVSUUlPRmNTUHpQVjByQUZwaNIB4gFBVV95cUxQT0NUTXFSN1FIZFg2MXFWZ2wtb2N2eHRyWkFXOFNfcVF2ZExPNElraXRUdHpKcWVlYmlWYk1zdGxpS0EzZU1tNWVzUHRnejR5ZHRnNlFyVFZRdEI1WF9WU2c1N0g2S2I5RmxYRVQ2UmthNFRwTWhTVTVWZzFaS3p1SDVCY0p5MEQ4c01HWmN2R0lqY2hKRExLbHpQNnBBUDB4ZmoyR2FRNkcySzV4YzdjTnZFZzZTVUQ4YVVteHRxQzJnNlBuSWxvS1N0SGV0ZzFkcWg0VkRXTlBrYkU4M1MtcDBR?oc=5",
+       "preferred": true,
+       "title": "Parliament passes anti-doping bill targeting suppliers; Hooda flags whistleblower safety",
+       "description": ""
+      },
+      {
+       "name": "The New Indian Express",
+       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQbng2d1hGTmF5RThYVm52LW84QmN6VVpoZ0ZKTlBPYW5ick1hTzI4SElWbkNmdUtTRVViRnpENUpUOTlrYXZoMTNLLTFDR3dQSXlGcVdsYXVVS256bkNjcTlFcmJUX0FsdmxCY0RqRENlME1mVUs5ZGo0MzlWZlFub0RPZl9kaFA3cWpRdDdBdlA4dl9zTUhXNVB1ZjFva0hIT1V6NDdWZjNHcGFaeVlmXzRNOEVYTklYb2M2ZW1GbE9tZWVEMTJqdHlQX0FBLUN6bjVlMHBheXXSAeYBQVVfeXFMTnNmdFEyZEJ0WUpvS3R1ZjFTWGRiS3NPenJ0RWxTcVFINFVHNUNOcnh6ZWZ6TmZnUnl4UUlYdWZUUG5pbDZfMFA3UVpBdUc1eUoxa25YU1dVQUw3cHdHVlE1ZkVhTXQxSGVISXA5bGNmb1hWUm5QMVNydWNVNDJhaFprRnRSNkotVnkwMnZHVllsMnlfa00xWWgxVHkySnN2anFsRVdRSjVrVDhpekVZMk9RaFJVS3oyczQzME80eF9MajBsdXBaaWZiTW5fVGtrUUx5dVlZWEVsNEVFMGpYa0tMbktOTlE?oc=5",
+       "preferred": true,
+       "title": "10-year jail and Rs five lakh fine for dope offenders as Lok Sabha passes bill",
+       "description": ""
+      },
+      {
+       "name": "The Indian Express",
+       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQNGlqbjlJWGxXVkJqX1dFVm9IeGs3NnVkcm9yeUN6Q196T0UyUmFROXdqMEZtNVd4c0R2SVhkSndLM2k2bXNkd3psRnQtVnVnSGVReXRnWDJ4RDcwREVwT1dWNTBoRTNxRW9SazNsNXFBb19pTlJHdW9odzBLaFpWeTZQRG1pQXRwa0dUd0FDUF9uWEUwTE5WREJ1b0NsSlNSbzFhdVRfS25xV01pLVNNejZhYzV6NnZoYUV4cGw5VmMyXzBBRWtV0gHOAUFVX3lxTE5FaEp5OTNvX2wzMlFsa21zNEJLUnFBN2tyR1NYdVNUd3ktSUQ3YVRLZ3h0WG1VQzN4blkzcUVqRXQ3NlNZVzB4c0haV3NpMjZ0NFU3OG0tNDNUTDNhQk5fZGh3aFo4b2ZoclF2NTFGLTUydU0wb19NRjV2Yy1XU1hfS3ltblpzcmI2UVk2S2dxQkJpNUpsQkRNME1TYVVVc0QwbnRmQURSc3JlSW9Odk16ZXUyX2wtYnJEaGQ2eS0wXzgzbzMwNXpNSWJoWE5R?oc=5",
+       "preferred": true,
+       "title": "Lok Sabha passes Anti-doping Amendment bill, set to criminalise trafficking and supplying of prohibited substances",
+       "description": ""
+      }
+     ]
+    },
+    {
+     "headline": "Bank of India Cyberattack",
+     "summary": "Hackers drained over five crore rupees from dozens of accounts in a cyberattack targeting the Bank of India amid a wave of recent banking security incidents.",
+     "sources": [
+      {
+       "name": "NDTV",
+       "url": "https://www.ndtv.com/business-news/bank-of-india-hit-by-cyberattack-hackers-drain-67-accounts-of-rs-5-22-crore-12529771#publisher=newsstand",
+       "preferred": true,
+       "title": "Bank of India Hit By Cyberattack, Hackers Drain 67 Accounts Of Rs 5.22 Crore",
+       "description": "The case comes amid a series of cybersecurity incidents involving Indian banks in December."
+      }
+     ]
+    },
+    {
+     "headline": "Gujarat High Court Cautions Police on Demolitions",
+     "summary": "The Gujarat High Court cautioned the state government against police acting as extrajudicial authorities by recommending property demolitions for individuals facing criminal charges.",
+     "sources": [
+      {
+       "name": "The Hindu",
+       "url": "https://www.thehindu.com/news/national/gujarat-high-court-cautions-state-government-against-police-becoming-extrajudicial-authority-by-recommending-demolition/article71871853.ece",
+       "preferred": true,
+       "title": "Gujarat High Court cautions State government against police becoming ‘extrajudicial’ authority by recommending demolition",
+       "description": "The court was hearing a plea alleging that a police inspector had written to the local taluka development officer in Sanand, Ahmedabad district, recommending the demolition of the homes of certain individuals who had been booked for alleged criminal offences"
+      }
+     ]
+    }
+   ],
+   "first_try_valid": true,
+   "searches": 0,
+   "reads": 0,
+   "model_calls": 1,
+   "tokens": 3426,
+   "seconds": 6.6,
+   "error": "",
+   "judge": {
+    "stories": [
+     {
+      "n": 1,
+      "relevance": 5,
+      "grounded": "yes",
+      "reason": "The story covers the conclusion of the Parliament Winter Session with high productivity and passing of bills, supported by the cited articles."
+     },
+     {
+      "n": 2,
+      "relevance": 5,
+      "grounded": "yes",
+      "reason": "The Tamil Nadu government moving the Supreme Court regarding the Christian convert quota is well-supported by the text."
+     },
+     {
+      "n": 3,
+      "relevance": 5,
+      "grounded": "yes",
+      "reason": "The passage of the anti-doping amendment bill targeting trafficking and supply is fully supported by the citations."
+     },
+     {
+      "n": 4,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "The Bank of India cyberattack draining over five crore rupees from accounts is supported by the NDTV citation."
+     },
+     {
+      "n": 5,
+      "relevance": 5,
+      "grounded": "yes",
+      "reason": "The Gujarat High Court cautioning the police on demolitions is accurately represented from the text."
+     }
+    ],
+    "duplicates": 0,
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "slug": "sports",
+   "mode": "agent",
+   "stories": [
+    {
+     "headline": "Rain denies New Zealand historic series win over Australia",
+     "summary": "Persistent rain at the Melbourne Cricket Ground ended the Boxing Day Test in a draw, preventing New Zealand from securing a historic series win over Australia and leaving them 1-0 up heading into Sydney.",
+     "sources": [
+      {
+       "name": "ESPNcricinfo",
+       "url": "https://www.cricinfo.com/ci/content/story/1568814.html?ex_cid=OTC-RSS",
+       "preferred": true,
+       "title": "Rain denies thrilling finish to MCG Test after Nathan Smith takes six",
+       "description": "New Zealand were hunting 201 in 45 overs to take the series but the weather closed in shortly after tea to leave them 1-0 up heading to Sydney"
+      },
+      {
+       "name": "The Hindu",
+       "url": "https://www.thehindu.com/sport/cricket/australia-vs-new-zealand-third-test-day-5-updates/article71871293.ece",
+       "preferred": true,
+       "title": "AUS vs NZ third Test: New Zealand denied historic series win against Australia due to rain",
+       "description": "The draw, at least, ensured New Zealand retain second place behind South Africa in the World Test Championship"
+      }
+     ]
+    },
+    {
+     "headline": "South Africa level T20I series against India Women",
+     "summary": "Marizanne Kapp and Chloe Tryon starred as South Africa defeated India by 29 runs in the second T20I to level the white-ball series 1-1 ahead of the decider.",
+     "sources": [
+      {
+       "name": "ESPNcricinfo",
+       "url": "https://www.cricinfo.com/ci/content/story/1568806.html?ex_cid=OTC-RSS",
+       "preferred": true,
+       "title": "Kapp, Tryon turn on the style as South Africa square T20I series",
+       "description": "Forceful allround display lands first win of white-ball leg against India"
+      },
+      {
+       "name": "The Hindu",
+       "url": "https://www.thehindu.com/sport/cricket/ind-w-vs-sa-w-t20i-kapp-tryon-star-as-south-africa-level-series-with-29-run-win/article71870261.ece",
+       "preferred": true,
+       "title": "IND-W vs SA-W T20I: Kapp, Tryon star as South Africa level series with 29-run win",
+       "description": "With the series level at 1-1, the third and final T20I will be a series decider on Wednesday (December 30, 2026)"
+      }
+     ]
+    },
+    {
+     "headline": "Steve Smith dismisses retirement speculations",
+     "summary": "Australian batter Steve Smith squashed rumours regarding an imminent retirement in Sydney, calling the claims 'news to me' while casting slight doubt on his participation in the 150th Test in March.",
+     "sources": [
+      {
+       "name": "The Indian Express",
+       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVTN2RlAxbFhfVG9XZzY2eTU2LWVUQTFDcnh3OEtmWFc0SGVoeFpJY0tUQUg5R29LX3VZWl8ydDZMeVpKS01pdnRqR1FIU1RKcEJBb3VkRDRhcWNOXzlyNlJqYWllVWtaV2ZwNWRpZnZOY054OVd6QVB6TGktMzJoRTllbzBFS3FYam9LMjBHSzV4N0VObjR4VEZjNnF0QmlsLUppLXNnUm4xQzJxdFBsNlZJSFN6NW9hbUZwbTBSTdIBxgFBVV95cUxPS3p4d3kxeDVxdm14Q01WelpEQzF4dUx3UWhIT1V3T3VqQTZCcm11NXpNOVhJSGt3d0hkSmRIcmxXZHlZUEZfV2p5Q2dYczFEYXpiUlREbmt4VzVTbW1BZkppX1ZiSTcwQlAzSmxYZUJLM2dXcl85WXFWSU5DdTNpZURra3lxVWxpU0owSjBSZndBOTdGOG9XYW5XLXlQSEsyUGJRRkZEV2c0TERFem5mdUlySXdKZG5nbXR3RDk2U3BkanVqa2c?oc=5",
+       "preferred": true,
+       "title": "Will Steve Smith play in India? Says retirement talk is ‘news to me’",
+       "description": ""
+      },
+      {
+       "name": "ESPNcricinfo",
+       "url": "https://www.cricinfo.com/ci/content/story/1568835.html?ex_cid=OTC-RSS",
+       "preferred": true,
+       "title": "'News to me' - Smith quashes retirement rumours but unsure about MCG return",
+       "description": "Smith says rumours about a retirement in Sydney is 'news to him' but did cast doubt on being at the 150th Test in March"
+      }
+     ]
+    },
+    {
+     "headline": "Mohammed Shami addresses omission from Indian team",
+     "summary": "Fast bowler Mohammed Shami opened up about his exclusion from the national side, stating that selections depend on coach Gautam Gambhir's preferences.",
+     "sources": [
+      {
+       "name": "The Indian Express",
+       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPS0tQSzM1V0Y0RG9qYUxLSDRDV2F3dFgtZHlzaWRlRlJHbUNYSmxBRW5rS2lZY3Q5R0xicGpTZDRRS3pIZ3JvelY2ZVo4VV9WT0ZXbm9RRHlqZnM3ZGxjdDNDUjhxRTNEZ0M3enQwbXMxSnRwU00wZFVuaDl6dXE5eXpoNXVGdktJZHQ0aVM4THZsTF9fNWNtZk1tLUIyWGhZMnZlU05Kb3VLSTVGZ2JsYldLTVJXVE3SAb4BQVVfeXFMTmdkUDRQWjdNb2xuOU15dEdTRkpuV2ZNTVo4cGs5R0liazNGVlFEc0JHaTJHb2FGWi0wUTJEWlg5SnVOVUZQWm9tVjJ2NFBaVWZucl9CdzB4M0FraXNYRjNXM1VUOTBFSFA2MGlpRUUyZFBUUU9SVkkyVXJWZVVtSFVTTFpRdXF4eS1rdXppSFpjZzVmcVNJZVk3UThBaTY5Z2t1MUdiZFhhYWZQaUdrN3k2RV9xRG9uM251SkNuZw?oc=5",
+       "preferred": true,
+       "title": "‘Gauti bhai is the coach, it’s about his likes, dislikes’: Shami on being left out of Indian team",
+       "description": ""
+      },
+      {
+       "name": "The Times of India",
+       "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQWEJHa3VaLWxvNFJVLVpUQjlnbG84NHBTT2txM0djY05Sa2VGSnAwME50cEFnMUNiQW02WTZWWFVidVBFTGdfSmxnX2tlbk9LT2tYR29SeWh4a3l2d2FhVlNlRGpzeHRhMnJ6dDQ4SFlWZ0dZczcyM2RmcFk5NnM5eHAwTnh5QkhGYXo4UDJfVUJXd29qUUQ4eXBxYzgtYUZtMG9YRXQ3TVNvZ3pkOEZTMVJ4bDFZcl9jaDdhNk1hRG1yT3p1d3NFbWwzTHFEYUtHU0o1TkNXdW91YThTc0VXcFlXSGxfWUZNRm94ZjZmVnJFV3lxY0RnX0lzbmdLUVJuRTFHRnFRQUpORmVjQ19ZM9IBlgJBVV95cUxPVXI3RlpyV05ZYTdyM0llYTFSNEdIYnVQOHNaRWVtb2QzMFFSOGJoY0t1TWU4T0dUa05ORlVLQ0J5aHIwSmZRdUNoZHZRY2J2YWtKYWNPTURxem9mTHNTSi11aHI3c3hRaW9xMWFkcmhDc0Y1YWpoLWpTMGpGNjZGTDdKYUkza2NPXzNQUnJWUDA5QnhtclJoZ0l2dkZZZUN5azVMUENVT2dQV2lwaVdOVU9iVl82UHMtSjZRTG5Pa3RPVy1ROEZlZ3ZSWWc5cHZHRHJUUWppbldUNGZRWVF6Yzg5QUZNR01BNFQ2R1M2bDlBWGFqc0owOGd6SDIzSmRNcVp6ekNEa085Nnh4UFhzNFBUYlctZw?oc=5",
+       "preferred": false,
+       "title": "'Gautam Gambhir has to decide who he likes for the team': Mohammed Shami on being left out of India team",
+       "description": ""
+      }
+     ]
+    },
+    {
+     "headline": "Former Test umpire S.K. Bansal passes away at 86",
+     "summary": "Veteran cricket umpire S.K. Bansal, best remembered for officiating the epic 2001 Kolkata Test between India and Australia, has died at the age of 86.",
+     "sources": [
+      {
+       "name": "The Hindu",
+       "url": "https://www.thehindu.com/sport/cricket/former-test-umpire-sk-bansal-passes-away/article71871272.ece",
+       "preferred": true,
+       "title": "Former Test umpire S.K. Bansal passes away",
+       "description": "Bansal officiated in eight Tests, and 42 ODIs. His last on-field appearance was back in 2002 in a women's Test between India and England in Lucknow"
+      },
+      {
+       "name": "ESPNcricinfo",
+       "url": "https://www.cricinfo.com/ci/content/story/1568838.html?ex_cid=OTC-RSS",
+       "preferred": true,
+       "title": "Umpire SK Bansal dies aged 86",
+       "description": "He is best remembered for officiating in the epic 2001 Test between India and Australia in Kolkata"
+      }
+     ]
+    }
+   ],
+   "first_try_valid": true,
+   "searches": 0,
+   "reads": 0,
+   "model_calls": 1,
+   "tokens": 3419,
+   "seconds": 1.5,
+   "error": "",
+   "judge": {
+    "stories": [
+     {
+      "n": 1,
+      "relevance": 3,
+      "grounded": "yes",
+      "reason": "Accurately reflects the MCG Test drawn match and series situation."
+     },
+     {
+      "n": 2,
+      "relevance": 5,
+      "grounded": "yes",
+      "reason": "Directly covers India Women cricket match result, scores, and series status."
+     },
+     {
+      "n": 3,
+      "relevance": 2,
+      "grounded": "yes",
+      "reason": "Covers international cricket news regarding Steve Smith."
+     },
+     {
+      "n": 4,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "Involves Indian team selection and Mohammed Shami."
+     },
+     {
+      "n": 5,
+      "relevance": 3,
+      "grounded": "yes",
+      "reason": "Obituary of former Indian cricket Test umpire S.K. Bansal."
+     }
+    ],
+    "duplicates": 0,
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "slug": "sports",
+   "mode": "pipeline",
+   "stories": [
+    {
+     "headline": "Rain denies Australia series sweep against New Zealand",
+     "summary": "Persistent rain at the MCG forced a draw in the third Test, allowing New Zealand to retain second place in the World Test Championship standings.",
+     "sources": [
+      {
+       "name": "ESPNcricinfo",
+       "url": "https://www.cricinfo.com/ci/content/story/1568814.html?ex_cid=OTC-RSS",
+       "preferred": true,
+       "title": "Rain denies thrilling finish to MCG Test after Nathan Smith takes six",
+       "description": "New Zealand were hunting 201 in 45 overs to take the series but the weather closed in shortly after tea to leave them 1-0 up heading to Sydney"
+      },
+      {
+       "name": "The Hindu",
+       "url": "https://www.thehindu.com/sport/cricket/australia-vs-new-zealand-third-test-day-5-updates/article71871293.ece",
+       "preferred": true,
+       "title": "AUS vs NZ third Test: New Zealand denied historic series win against Australia due to rain",
+       "description": "The draw, at least, ensured New Zealand retain second place behind South Africa in the World Test Championship"
+      }
+     ]
+    },
+    {
+     "headline": "South Africa defeat India in second T20I to level series",
+     "summary": "A forceful all-round display by Marizanne Kapp and Chloe Tryon secured a 29-run victory for South Africa, setting up a series decider.",
+     "sources": [
+      {
+       "name": "ESPNcricinfo",
+       "url": "https://www.cricinfo.com/ci/content/story/1568806.html?ex_cid=OTC-RSS",
+       "preferred": true,
+       "title": "Kapp, Tryon turn on the style as South Africa square T20I series",
+       "description": "Forceful allround display lands first win of white-ball leg against India"
+      },
+      {
+       "name": "The Hindu",
+       "url": "https://www.thehindu.com/sport/cricket/ind-w-vs-sa-w-t20i-kapp-tryon-star-as-south-africa-level-series-with-29-run-win/article71870261.ece",
+       "preferred": true,
+       "title": "IND-W vs SA-W T20I: Kapp, Tryon star as South Africa level series with 29-run win",
+       "description": "With the series level at 1-1, the third and final T20I will be a series decider on Wednesday (December 30, 2026)"
+      }
+     ]
+    },
+    {
+     "headline": "Steve Smith dismisses retirement speculations",
+     "summary": "Australia's Steve Smith quashed rumours regarding an impending retirement in Sydney, though he remained uncertain about his participation in future matches.",
+     "sources": [
+      {
+       "name": "The Hindu",
+       "url": "https://www.thehindu.com/sport/cricket/steve-smith-dismisses-retirement-speculations-says-its-all-news-to-me/article71871364.ece",
+       "preferred": true,
+       "title": "Steve Smith dismisses retirement speculations, says ‘It’s all news to me’",
+       "description": "The 37-year-old remained uncertain about returning to the MCG, hinting that the ongoing match could potentially be his last appearance at the iconic venue"
+      },
+      {
+       "name": "ESPNcricinfo",
+       "url": "https://www.cricinfo.com/ci/content/story/1568835.html?ex_cid=OTC-RSS",
+       "preferred": true,
+       "title": "'News to me' - Smith quashes retirement rumours but unsure about MCG return",
+       "description": "Smith says rumours about a retirement in Sydney is 'news to him' but did cast doubt on being at the 150th Test in March"
+      }
+     ]
+    },
+    {
+     "headline": "Mohammed Shami questions selection decisions and farewell culture",
+     "summary": "The fast bowler voiced concerns over being left out of the Indian team and discussed team selection dynamics.",
+     "sources": [
+      {
+       "name": "The Indian Express",
+       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPS0tQSzM1V0Y0RG9qYUxLSDRDV2F3dFgtZHlzaWRlRlJHbUNYSmxBRW5rS2lZY3Q5R0xicGpTZDRRS3pIZ3JvelY2ZVo4VV9WT0ZXbm9RRHlqZnM3ZGxjdDNDUjhxRTNEZ0M3enQwbXMxSnRwU00wZFVuaDl6dXE5eXpoNXVGdktJZHQ0aVM4THZsTF9fNWNtZk1tLUIyWGhZMnZlU05Kb3VLSTVGZ2JsYldLTVJXVE3SAb4BQVVfeXFMTmdkUDRQWjdNb2xuOU15dEdTRkpuV2ZNTVo4cGs5R0liazNGVlFEc0JHaTJHb2FGWi0wUTJEWlg5SnVOVUZQWm9tVjJ2NFBaVWZucl9CdzB4M0FraXNYRjNXM1VUOTBFSFA2MGlpRUUyZFBUUU9SVkkyVXJWZVVtSFVTTFpRdXF4eS1rdXppSFpjZzVmcVNJZVk3UThBaTY5Z2t1MUdiZFhhYWZQaUdrN3k2RV9xRG9uM251SkNuZw?oc=5",
+       "preferred": true,
+       "title": "‘Gauti bhai is the coach, it’s about his likes, dislikes’: Shami on being left out of Indian team",
+       "description": ""
+      },
+      {
+       "name": "Goemkarponn",
+       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbUJ5elM2SnFZVHM2MDE4QXc1dF82LTk2R2lrbUJVbWY1bEo3MHhnbTgwV2UtcWtLUXpRVXJndTA0WkFhYnFlS19ta3EyemtROENJb2pXdElLWkFRVWEyNGJBcGJTZ1YyV1JuSldFbzluUExYYnR2RDNRMThFbUdhSWZzOU01WUVMblBDOTZxWTQ2U09YN0diWU1nVlVJOFhtamFOMFMtVHhQU1czd3FNWE1ERnBZV1RwazJPOE1B?oc=5",
+       "preferred": false,
+       "title": "‘Only Sachin Got What He Deserved’: Mohammed Shami Questions India’s Farewell Culture for Cricketers",
+       "description": ""
+      }
+     ]
+    },
+    {
+     "headline": "Former Test umpire S.K. Bansal passes away at 86",
+     "summary": "The veteran official, best remembered for his role in the historic 2001 Kolkata Test between India and Australia, has died.",
+     "sources": [
+      {
+       "name": "The Hindu",
+       "url": "https://www.thehindu.com/sport/cricket/former-test-umpire-sk-bansal-passes-away/article71871272.ece",
+       "preferred": true,
+       "title": "Former Test umpire S.K. Bansal passes away",
+       "description": "Bansal officiated in eight Tests, and 42 ODIs. His last on-field appearance was back in 2002 in a women's Test between India and England in Lucknow"
+      },
+      {
+       "name": "ESPNcricinfo",
+       "url": "https://www.cricinfo.com/ci/content/story/1568838.html?ex_cid=OTC-RSS",
+       "preferred": true,
+       "title": "Umpire SK Bansal dies aged 86",
+       "description": "He is best remembered for officiating in the epic 2001 Test between India and Australia in Kolkata"
+      }
+     ]
+    }
+   ],
+   "first_try_valid": true,
+   "searches": 0,
+   "reads": 0,
+   "model_calls": 1,
+   "tokens": 2987,
+   "seconds": 9.1,
+   "error": "",
+   "judge": {
+    "stories": [
+     {
+      "n": 1,
+      "relevance": 2,
+      "grounded": "yes",
+      "reason": "Covers international cricket involving Australia and New Zealand, but lacks a direct Indian cricket focus."
+     },
+     {
+      "n": 2,
+      "relevance": 5,
+      "grounded": "yes",
+      "reason": "Directly covers Indian women's cricket team match result, series score, and top performances."
+     },
+     {
+      "n": 3,
+      "relevance": 3,
+      "grounded": "yes",
+      "reason": "Covers major international cricket star Steve Smith addressing retirement rumors."
+     },
+     {
+      "n": 4,
+      "relevance": 4,
+      "grounded": "partial",
+      "reason": "Headlines and sources focus on Mohammed Shami questioning Indian team selection and farewell culture, but full article texts are omitted."
+     },
+     {
+      "n": 5,
+      "relevance": 3,
+      "grounded": "yes",
+      "reason": "Covers the passing of a veteran cricket umpire known for historic India-Australia Tests."
+     }
+    ],
+    "duplicates": 0,
+    "model": "gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "slug": "tech",
+   "mode": "agent",
+   "stories": [
+    {
+     "headline": "MeitY Proposes Sweeping Online Safety and Messaging Rules",
+     "summary": "A new consultation paper from MeitY proposes transparent recommendation feeds, app store rules, messaging app interoperability, and user verification to combat digital arrest scams and enhance child protection online.",
+     "sources": [
+      {
+       "name": "MediaNama",
+       "url": "https://www.medianama.com/2026/12/223-online-safety-paper-transparent-fair-non-addictive/",
+       "preferred": true,
+       "title": "India’s online safety paper wants feeds to be “transparent, fair and non-addictive”",
+       "description": "MeitY wants online platforms to publish the source code behind their recommendations and let users opt out. Would making the code public reveal how platforms decide what users see? The post India’s online safety paper wants feeds to be “transparent, fair and non-addictive” appeared first on MEDIANAM"
+      },
+      {
+       "name": "MediaNama",
+       "url": "https://www.medianama.com/2026/12/223-meity-online-safety-paper-a-new-law/",
+       "preferred": true,
+       "title": "MeitY’s online safety paper proposes a new law but doesn’t speak of the IT Rules",
+       "description": "Speaking for the need for a \"principles-based law\", MeitY's online safety paper said the govt \"should have the mandate to disable access to any information, account, service or platform\" and can examine and regulate \"features, tools, mechanisms or functionalities\" of online services. The post MeitY’"
+      },
+      {
+       "name": "MediaNama",
+       "url": "https://www.medianama.com/2026/12/223-meity-online-safety-paper-messaging-apps-interoperability-proposal/",
+       "preferred": true,
+       "title": "How India’s proposed online safety rules could change the way messaging apps work",
+       "description": "MeitY proposes messaging app interoperability, tamper-resistant origin records and editing deadlines, but key privacy questions remain unanswered. The post How India’s proposed online safety rules could change the way messaging apps work appeared first on MEDIANAMA ."
+      }
+     ]
+    },
+    {
+     "headline": "MoveInSync and FarEye File DRHPs for IPOs",
+     "summary": "Bengaluru-based employee commute solutions provider MoveInSync and logistics software firm FarEye have filed their draft red herring prospectus (DRHP) papers for initial public offerings.",
+     "sources": [
+      {
+       "name": "ET Tech",
+       "url": "https://economictimes.indiatimes.com/tech/startups/nexus-ventures-qualcomm-backed-moveinsync-technology-solutions-files-ipo-papers/articleshow/137162284.cms",
+       "preferred": true,
+       "title": "Nexus, Bessemer-backed MoveInSync files draft papers for IPO",
+       "description": "MoveInSync's IPO pairs a new share issue with an offer for sale, allowing Nexus and the founders to divest holdings. The company says proceeds will go toward debt repayment and acquisitions, following a growth strategy that has included takeovers. Its mobility services reach 459 enterprise clients a"
+      },
+      {
+       "name": "Inc42",
+       "url": "https://inc42.com/buzz/nexus-venture-backed-moveinsync-files-ipo-papers-eyes-%e2%82%b9320-cr-fresh-issue/",
+       "preferred": true,
+       "title": "Nexus Venture-Backed MoveInSync Files IPO Papers, Eyes ₹320 Cr Fresh Issue",
+       "description": "Bengaluru-based employee commute solutions provider MoveInSync has filed its DRHP for an IPO comprising a fresh issue of up to…"
+      },
+      {
+       "name": "YourStory",
+       "url": "https://yourstory.com/2026/12/elevation-capital-microsoft-backed-fareye-technologies-files-ipo-papers",
+       "preferred": true,
+       "title": "FarEye Technologies files IPO papers",
+       "description": "The IPO will be completely an offer for sale with promoters and investors tendering their shares in the company, which is backed by Elevation Capital, Microsoft, and DHL."
+      }
+     ]
+    },
+    {
+     "headline": "Rigetti Quantum Computer Goes Live in Bengaluru",
+     "summary": "Rigetti's largest operational quantum computer, the 108-qubit Cepheus-class system, has officially gone live at the C-DAC facility in Bengaluru.",
+     "sources": [
+      {
+       "name": "YourStory",
+       "url": "https://yourstory.com/2026/12/rigettis-quantum-computing-platform-goes-live-atc-dacs-bengaluru-facility",
+       "preferred": true,
+       "title": "Rigetti's largest operational quantum computer goes live at C-DAC’s Bengaluru facility",
+       "description": "The 108-qubit Cepheus-class system is at the Centre for Development of Advanced Computing (C-DAC) facility in Bengaluru."
+      }
+     ]
+    },
+    {
+     "headline": "Deeptech Startup Minus Zero Shuts Down Operations",
+     "summary": "Autonomous driving startup Minus Zero is winding down operations after five years due to challenges in commercialising its self-driving technology in India.",
+     "sources": [
+      {
+       "name": "Livemint",
+       "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPUTAxUnhGdTcyZDFmMDBNcDFGWmxCVjdkZm5ZcFBsUDNjcm9ZamI1Z1VieXRnSmJHTXVRSFFBQUh6RmdEdDZDelFNVEpYQWU5V01QWlB3VWJJY3JzMkhCbl92emIwTXgtVWxqd2pESThVQXdWcy1VbVlreWVna29ZZ2hfZGl6aXRFeVVuQjdxcURKZXJfX0kyOTlraE9sT3FISEZCeFd5NVBwYjZ1UzQzbVhSaW11UHFBSWNYT3V0UUh5QzQ5YVJ6cDlxS2UtTXRSVC1jdGxlalFnM25wNDFNTElnbkpYMUZBTjBvVENZQ3NjWVIyQVMweUpLVEVyREVDRTlEX1Z30gGLAkFVX3lxTE5OcC1CaTB3N01hY2VDUld2OUxlV1hyYkhFb2dBSEN2MkxVVkdsd1BrWFR3YW1YaTVTSWtxMEF6OHV3bm5kRFJPbzNPWFdYR1hlRjFXQ2E3RExPeGQxWGQ5TmVXN19XanFPZUEtdzVyRlNjSEtvbkI5NjA0Unh4WkZtSmYtVThFVE1hRkJGWkZFanF2aE9EeUstMXdVU1lfOHhPMmZaQXJUcEpocFFpYk5raFo2eGdPQlpSemZudXZCZkF6NTZ4UVVKX0xCUmViS0VhcklMVl9qQWdyRGFUSWk1RmdYM3VCVnBFdVluUHFaZVliNHd2V2UtUk9VdUlja2EzajNtdHZhRlpHNA?oc=5",
+       "preferred": true,
+       "title": "Bengaluru-based deeptech startup Minus Zero to wind down operations after five years, announces co-founder: Here’s why",
+       "description": ""
+      },
+      {
+       "name": "YourStory",
+       "url": "https://yourstory.com/2026/12/self-driving-startup-minus-zero-to-shut-down",
+       "preferred": true,
+       "title": "Self-driving startup Minus Zero to shut down",
+       "description": "The Bengaluru-based startup, which raised $3 million and counted Ashok Leyland among its partners, struggled to commercialise its autonomous driving technology."
+      }
+     ]
+    },
+    {
+     "headline": "The Indian Express Discloses Data Breach Exposing User Data",
+     "summary": "The Indian Express suffered a cybersecurity incident exposing subscribers' email addresses and phone numbers following an API breach.",
+     "sources": [
+      {
+       "name": "Inc42",
+       "url": "https://inc42.com/buzz/data-breach-at-indian-express-exposes-email-ids-phone-numbers/",
+       "preferred": true,
+       "title": "Data Breach At Indian Express Exposes Email IDs & Phone Numbers",
+       "description": "Media publication The Indian Express (Digital) has been hit by a cybersecurity incident. The media portal has informed its subscribers…"
+      },
+      {
+       "name": "MediaNama",
+       "url": "https://www.medianama.com/2026/12/223-indian-express-data-breach-users-exposed/",
+       "preferred": true,
+       "title": "Indian Express hit by data breach, phone numbers and email IDs of users exposed",
+       "description": "Nearly a month after an API breach, The Indian Express warned readers that hackers may have accessed their email addresses and phone numbers. Why did it take long to notify them? The post Indian Express hit by data breach, phone numbers and email IDs of users exposed appeared first on MEDIANAMA ."
+      }
+     ]
+    }
+   ],
+   "first_try_valid": true,
+   "searches": 0,
+   "reads": 0,
+   "model_calls": 1,
+   "tokens": 5018,
+   "seconds": 1.5,
+   "error": "",
+   "judge": {
+    "stories": [
+     {
+      "n": 1,
+      "relevance": 5,
+      "grounded": "partial",
+      "reason": "Claims about app store rules, user verification, digital arrest scams, and child protection are not explicitly detailed in the provided article snippets."
+     },
+     {
+      "n": 2,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "All claims regarding MoveInSync and FarEye filing DRHPs for IPOs are fully supported by the cited sources."
+     },
+     {
+      "n": 3,
+      "relevance": 5,
+      "grounded": "yes",
+      "reason": "All claims about Rigetti's 108-qubit quantum computer going live at C-DAC in Bengaluru are fully supported."
+     },
+     {
+      "n": 4,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "All claims regarding Minus Zero winding down operations after five years due to commercialisation challenges are supported."
+     },
+     {
+      "n": 5,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "All claims regarding The Indian Express API breach exposing email addresses and phone numbers are supported."
+     }
+    ],
+    "duplicates": 0,
+    "model": "gemini-3.5-flash"
+   }
+  },
+  {
+   "slug": "tech",
+   "mode": "pipeline",
+   "stories": [
+    {
+     "headline": "MeitY's new online safety paper proposes transparency for recommendation feeds, messaging interoperability, and stricter rules for app stores",
+     "summary": "The Ministry of Electronics and Information Technology has released a consultation paper aiming to make recommendation feeds transparent and non-addictive while exploring cross-platform messaging and fair app store billing.",
+     "sources": [
+      {
+       "name": "MediaNama",
+       "url": "https://www.medianama.com/2026/12/223-online-safety-paper-transparent-fair-non-addictive/",
+       "preferred": true,
+       "title": "India’s online safety paper wants feeds to be “transparent, fair and non-addictive”",
+       "description": "MeitY wants online platforms to publish the source code behind their recommendations and let users opt out. Would making the code public reveal how platforms decide what users see? The post India’s online safety paper wants feeds to be “transparent, fair and non-addictive” appeared first on MEDIANAM"
+      },
+      {
+       "name": "Mint",
+       "url": "https://www.livemint.com/technology/india-wants-whatsapp-users-to-chat-with-people-on-rival-apps-how-meta-has-introduced-interoperability-in-europe-11798554194113.html",
+       "preferred": true,
+       "title": "India wants WhatsApp users to chat with people on rival apps: How Meta has introduced interoperability in Europe",
+       "description": "India is pushing for WhatsApp interoperability with homegrown messaging apps such as Zoho's Arattai. As Meta rolls out cross-platform messaging in Europe under EU regulations, here's how the system works and what it could mean for India's messaging ecosystem."
+      },
+      {
+       "name": "MediaNama",
+       "url": "https://www.medianama.com/2026/12/223-meity-fair-listing-transparent-billing-app-stores/",
+       "preferred": true,
+       "title": "MeitY proposes fair listing, transparent billing rules for app stores, but leaves competition questions open",
+       "description": "MeitY wants app stores to disclose fees and follow fair listing policies. What constitutes fair treatment? How can developers challenge decisions to remove their apps? The post MeitY proposes fair listing, transparent billing rules for app stores, but leaves competition questions open appeared first"
+      },
+      {
+       "name": "MediaNama",
+       "url": "https://www.medianama.com/2026/12/223-meity-online-safety-paper-messaging-apps-interoperability-proposal/",
+       "preferred": true,
+       "title": "How India’s proposed online safety rules could change the way messaging apps work",
+       "description": "MeitY proposes messaging app interoperability, tamper-resistant origin records and editing deadlines, but key privacy questions remain unanswered. The post How India’s proposed online safety rules could change the way messaging apps work appeared first on MEDIANAMA ."
+      }
+     ]
+    },
+    {
+     "headline": "India's MeitY outlines online child protection framework alongside measures targeting digital arrest scams",
+     "summary": "The proposed safety guidelines recommend age verification, parental controls, safety audits, and stricter identity verification for calling and messaging apps to curb scams.",
+     "sources": [
+      {
+       "name": "MediaNama",
+       "url": "https://www.medianama.com/2026/12/223-age-verification-parental-controls-safety-audits-meity/",
+       "preferred": true,
+       "title": "Age verification, parental controls safety audits: MeitY’s plan for online child protection",
+       "description": "\"The services, content, features, algorithms, recommendation systems, and everything else that affects the well-being and safety of children\" should be designed under the basic premise of keeping them safe, says the MeitY's consultation paper. The post Age verification, parental controls safety audi"
+      },
+      {
+       "name": "MediaNama",
+       "url": "https://www.medianama.com/2026/12/223-meitys-online-safety-paper-digital-arrest-scams/",
+       "preferred": true,
+       "title": "Verify users, act on misleading names: What MeitY’s online safety paper proposes against digital arrest scams",
+       "description": "Should messaging and internet calling apps verify your identity before use? MeitY’s online safety paper proposes making providers responsible for verification to reduce digital arrest scams. The post Verify users, act on misleading names: What MeitY’s online safety paper proposes against digital arr"
+      }
+     ]
+    },
+    {
+     "headline": "Bengaluru-based deeptech startup Minus Zero winds down operations after five years",
+     "summary": "The autonomous driving startup has decided to shut down after struggling to commercialise its self-driving technology despite partnerships with major industry players.",
+     "sources": [
+      {
+       "name": "Livemint",
+       "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPUTAxUnhGdTcyZDFmMDBNcDFGWmxCVjdkZm5ZcFBsUDNjcm9ZamI1Z1VieXRnSmJHTXVRSFFBQUh6RmdEdDZDelFNVEpYQWU5V01QWlB3VWJJY3JzMkhCbl92emIwTXgtVWxqd2pESThVQXdWcy1VbVlreWVna29ZZ2hfZGl6aXRFeVVuQjdxcURKZXJfX0kyOTlraE9sT3FISEZCeFd5NVBwYjZ1UzQzbVhSaW11UHFBSWNYT3V0UUh5QzQ5YVJ6cDlxS2UtTXRSVC1jdGxlalFnM25wNDFNTElnbkpYMUZBTjBvVENZQ3NjWVIyQVMweUpLVEVyREVDRTlEX1Z30gGLAkFVX3lxTE5OcC1CaTB3N01hY2VDUld2OUxlV1hyYkhFb2dBSEN2MkxVVkdsd1BrWFR3YW1YaTVTSWtxMEF6OHV3bm5kRFJPbzNPWFdYR1hlRjFXQ2E3RExPeGQxWGQ5TmVXN19XanFPZUEtdzVyRlNjSEtvbkI5NjA0Unh4WkZtSmYtVThFVE1hRkJGWkZFanF2aE9EeUstMXdVU1lfOHhPMmZaQXJUcEpocFFpYk5raFo2eGdPQlpSemZudXZCZkF6NTZ4UVVKX0xCUmViS0VhcklMVl9qQWdyRGFUSWk1RmdYM3VCVnBFdVluUHFaZVliNHd2V2UtUk9VdUlja2EzajNtdHZhRlpHNA?oc=5",
+       "preferred": true,
+       "title": "Bengaluru-based deeptech startup Minus Zero to wind down operations after five years, announces co-founder: Here’s why",
+       "description": ""
+      },
+      {
+       "name": "Inc42",
+       "url": "https://inc42.com/buzz/end-of-the-road-for-minus-zero-fareye-files-drhp-more/",
+       "preferred": true,
+       "title": "End Of The Road For Minus Zero, FarEye Files DRHP & More",
+       "description": "Another Startup Bites The Dust It is the end of the road for Minus Zero. Five years after setting out…"
+      },
+      {
+       "name": "YourStory",
+       "url": "https://yourstory.com/2026/12/self-driving-startup-minus-zero-to-shut-down",
+       "preferred": true,
+       "title": "Self-driving startup Minus Zero to shut down",
+       "description": "The Bengaluru-based startup, which raised $3 million and counted Ashok Leyland among its partners, struggled to commercialise its autonomous driving technology."
+      }
+     ]
+    },
+    {
+     "headline": "Nexus and Bessemer-backed MoveInSync files draft papers for an initial public offering",
+     "summary": "The employee commute solutions provider has filed its DRHP for an IPO featuring a fresh issue of up to ₹320 crore alongside an offer for sale to fund debt repayment and acquisitions.",
+     "sources": [
+      {
+       "name": "ET Tech",
+       "url": "https://economictimes.indiatimes.com/tech/startups/nexus-ventures-qualcomm-backed-moveinsync-technology-solutions-files-ipo-papers/articleshow/137162284.cms",
+       "preferred": true,
+       "title": "Nexus, Bessemer-backed MoveInSync files draft papers for IPO",
+       "description": "MoveInSync's IPO pairs a new share issue with an offer for sale, allowing Nexus and the founders to divest holdings. The company says proceeds will go toward debt repayment and acquisitions, following a growth strategy that has included takeovers. Its mobility services reach 459 enterprise clients a"
+      },
+      {
+       "name": "Inc42",
+       "url": "https://inc42.com/buzz/nexus-venture-backed-moveinsync-files-ipo-papers-eyes-%e2%82%b9320-cr-fresh-issue/",
+       "preferred": true,
+       "title": "Nexus Venture-Backed MoveInSync Files IPO Papers, Eyes ₹320 Cr Fresh Issue",
+       "description": "Bengaluru-based employee commute solutions provider MoveInSync has filed its DRHP for an IPO comprising a fresh issue of up to…"
+      }
+     ]
+    },
+    {
+     "headline": "Rigetti's 108-qubit Cepheus-class quantum computer goes live at C-DAC’s Bengaluru facility",
+     "summary": "The advanced quantum system has officially been deployed at the Centre for Development of Advanced Computing facility in Bengaluru.",
+     "sources": [
+      {
+       "name": "YourStory",
+       "url": "https://yourstory.com/2026/12/rigettis-quantum-computing-platform-goes-live-atc-dacs-bengaluru-facility",
+       "preferred": true,
+       "title": "Rigetti's largest operational quantum computer goes live at C-DAC’s Bengaluru facility",
+       "description": "The 108-qubit Cepheus-class system is at the Centre for Development of Advanced Computing (C-DAC) facility in Bengaluru."
+      }
+     ]
+    }
+   ],
+   "first_try_valid": true,
+   "searches": 0,
+   "reads": 0,
+   "model_calls": 1,
+   "tokens": 4682,
+   "seconds": 3.7,
+   "error": "",
+   "judge": {
+    "stories": [
+     {
+      "n": 1,
+      "relevance": 5,
+      "grounded": "yes",
+      "reason": "Covers major technology policy proposals from MeitY regarding feed algorithms, messaging interoperability, and app store regulation."
+     },
+     {
+      "n": 2,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "Covers child protection guidelines and identity verification measures against digital arrest scams from the same MeitY online safety paper."
+     },
+     {
+      "n": 3,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "Covers the shutdown of a prominent Indian AI and deeptech autonomous driving startup."
+     },
+     {
+      "n": 4,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "Covers a key Indian enterprise SaaS startup filing DRHP for an IPO."
+     },
+     {
+      "n": 5,
+      "relevance": 4,
+      "grounded": "yes",
+      "reason": "Covers the installation of India's largest operational quantum computer at C-DAC in Bengaluru."
+     }
+    ],
+    "duplicates": 1,
+    "model": "gemini-3.5-flash"
+   }
+  }
+ ]
+}
