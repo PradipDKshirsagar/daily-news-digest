@@ -42,6 +42,68 @@
           "url": "https://www.livemint.com/technology/bengalurus-articulus-surgical-unveils-india-made-pulsar-surgical-robot-what-makes-it-different-inside-its-development-11798630189800.html"
         }
       ]
+    },
+    {
+      "headline": "Centre Flags Risks of Foreign AI Models and Promotes Homegrown Alternatives",
+      "summary": "The Indian government has cautioned that foreign-hosted AI models could expose sensitive information to external storage and processing risks, recommending six domestic developers whose open-weight models can be hosted securely on government infrastructure via the AIKosh platform.",
+      "sources": [
+        {
+          "name": "Inc42",
+          "url": "https://inc42.com/buzz/centre-flags-data-risks-from-foreign-ai-models-names-homegrown-alternatives/"
+        }
+      ]
+    },
+    {
+      "headline": "Mandatory SIM Binding Rules for Messaging Apps Take Effect in India",
+      "summary": "New government regulations requiring messaging apps like WhatsApp and Telegram to link accounts directly to an active registered SIM card have gone live, aiming to enhance cybercrime prevention and traceability.",
+      "sources": [
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/technology/will-sim-binding-make-your-smartphone-safer-11798629005042.html"
+        },
+        {
+          "name": "Livemint",
+          "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMDN0ajhuRmRBcVFQQno0UV9ZaW81TzdVSjRwQUN0eFoyQTdRUlZuZTV4dkctLUJaUm5RU2hVT09jenBfNlJEWnJlLVB5b3VOZFVfQ21jV1Nrc0Y4VF8wenJIdG4yTXNVLTRnZWIyMUxvYmk0Sm02RnVVenpfMTVWVU53Rk9rbG1RMWgwSUhuMmptUTVadXp0X0pYQXFMRldnUnRaYXIxbVlJeFNaQjBwaHZidzdoR0ZzVXJwUUZMYml5dmRVSUZLbHdTNlZLWTl1UHZ1ajhBNmU5WHpVYTl4QURhQko2WklUMFp0X2ZIbF85Ykh6RGR1TG5kUkkyMEhoLW1rRnpITnlfZ9IBjwJBVV95cUxOd1Q0TUFsNGNWaHJSUU1ZQzBKTk0yMm83UFlnTFp5ZGJXSTN2YXQ3VjVFTGFfb0xoSHlKdUx1LS11OVdwd1dyRHFuWTJsOUVXT2kyX0poTjZ5YzRrc2pNVGVPdWtmZXJFNF9ZZVFVYWc3M0gyODY5djRSd09VYUVuQTRhUFhSV3B6SFJIYVlTRURpZm5rREFmMHFWdWNVVk0wTjdRWlQ4VkoxRHBueENOdU5GeHVWdGJEd3lUb1F4ZHN1elJHR1QwQVNUcFg5VGMwamh2amFoVk5hald6dVI5NGdYUkRhdTVDYU1WU05YekNPVURNdUF1T1hhVnZiZ1lET1U4MkdDRXRlS2RDYnJv?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "Zoho Discloses Data Breach Following Compromised Employee Accounts",
+      "summary": "Enterprise SaaS provider Zoho suffered a security incident after two employee accounts were breached, allowing attackers to copy customer records including billing details and communications, though login credentials and financial numbers remained unaffected.",
+      "sources": [
+        {
+          "name": "MediaNama",
+          "url": "https://www.medianama.com/2026/12/223-zoho-hackers-customer-records-compromising-employee-accounts/"
+        },
+        {
+          "name": "YourStory",
+          "url": "https://yourstory.com/2026/12/zoho-customer-data-breach"
+        }
+      ]
+    },
+    {
+      "headline": "Google Discloses Theft of Gemini AI Code in Rare Security Breach",
+      "summary": "Google revealed that an attacker accessed a cloud-testing environment and stole code associated with its Gemini 4 Hydrogen and Gemini 4 Carbon models, marking a rare high-profile security breach targeting major AI developers.",
+      "sources": [
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/technology/google-cyberattack-gemini-4-hydrogen-gemini-4-carbon-ai-code-stolen-in-hack-why-are-experts-alarmed-11798636429212.html"
+        },
+        {
+          "name": "ET Tech",
+          "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says/articleshow/137185901.cms"
+        }
+      ]
+    },
+    {
+      "headline": "MoveInSync Files Draft IPO Papers to Raise Funds Via Fresh Issue and OFS",
+      "summary": "AI-driven workplace commute solutions provider MoveInSync Technology Solutions has filed preliminary papers with SEBI for an IPO comprising a fresh issue of ₹320 crore and an offer for sale by existing backers including Nexus Ventures and Qualcomm.",
+      "sources": [
+        {
+          "name": "YourStory",
+          "url": "https://yourstory.com/2026/12/nexus-ventures-qualcomm-backed-moveinsync-files-ipo-papers"
+        }
+      ]
     }
   ]
 }
