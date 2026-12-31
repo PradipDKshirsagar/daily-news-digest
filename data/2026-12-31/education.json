@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-31",
+  "slug": "education",
+  "name": "Education & jobs",
+  "stories": [
+    {
+      "headline": "JEE Main 2027 Session 1 City Intimation Slip Released",
+      "summary": "The National Testing Agency has released the advance examination city intimation slip for JEE Main 2027 Session 1, allowing registered candidates to check their allotted exam cities.",
+      "sources": [
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/education/news/jee-main-2027-city-intimation-slip-released-for-session-1-check-direct-link-exam-dates-and-download-steps/articleshow/137186005.cms"
+        }
+      ]
+    },
+    {
+      "headline": "UPSSSC PET 2026 Results Announced",
+      "summary": "The Uttar Pradesh Subordinate Services Selection Commission has declared the UP PET 2026 results, with scorecards now available for the over 24.44 lakh candidates who appeared for the exam.",
+      "sources": [
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/education/news/up-pet-result-2026-declared-at-upsssc-gov-in-check-scorecard-download-link-statistics-and-next-steps/articleshow/137187052.cms"
+        }
+      ]
+    },
+    {
+      "headline": "BPSC Releases Tentative 2027 Examination Calendar",
+      "summary": "The Bihar Public Service Commission has published its 2027 exam calendar, setting dates for TRE 4.0 teacher recruitment for 33,320 vacancies from April 24–27, along with AEDO exam schedules.",
+      "sources": [
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/education/news/bpsc-exam-calendar-2027-tre-4-0-aedo-examination-dates-announced-check-complete-schedule/articleshow/137189162.cms"
+        }
+      ]
+    },
+    {
+      "headline": "Punjab Board Announces 2027 Class 8, 10, and 12 Exam Dates",
+      "summary": "The Punjab School Education Board has scheduled board examinations for Classes 8, 10, and 12 to begin on March 5, 2027, covering regular and open school candidates.",
+      "sources": [
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/education/news/pseb-punjab-board-class-8-exams-from-march-5-practical-assessments-to-begin-in-january-2027-check-complete-schedule/articleshow/137186442.cms"
+        }
+      ]
+    },
+    {
+      "headline": "NCERT Introduces New Class 10 Social Science Textbook Covering Contemporary Topics",
+      "summary": "NCERT's new Class 10 textbook, Understanding Society: India and Beyond, integrates history, geography, civics and economics, featuring contemporary topics like Operation Sindoor, cyberattacks and economic standing.",
+      "sources": [
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/education/news/ncert-class-10-social-science-textbook-covers-operation-sindoor-cyberattacks-and-indias-economic-position-and-womens-role-in-defence/articleshow/137187698.cms"
+        }
+      ]
+    }
+  ]
+}

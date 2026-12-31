@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-31",
+  "slug": "sports",
+  "name": "Sports",
+  "stories": [
+    {
+      "headline": "Former NZ Captain Kane Williamson Knighted",
+      "summary": "Former New Zealand captain Kane Williamson has received a knighthood in the New Year's Honours List for his immense contributions to cricket, becoming only the second New Zealand cricketer after Richard Hadlee to receive the honor.",
+      "sources": [
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/sports/cricket/news/sir-kane-williamson-former-new-zealand-captain-receives-knighthood/articleshow/137187696.cms"
+        },
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/sport/cricket/new-zealand-great-kane-williamson-knighted-for-services-to-cricket/article71875258.ece"
+        }
+      ]
+    },
+    {
+      "headline": "South Africa Clinches T20I Series Against India",
+      "summary": "South Africa defeated India by seven wickets in the third and final T20I to win the series 2-1, powered by a stellar bowling spell from Tumi Sekhukhune (4/20) and a decisive 96-run partnership between Laura Wolvaardt and Sune Luus.",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/sport/cricket/south-africa-crush-india-by-7-wickets-to-take-womens-t20i-series-2-1/article71874115.ece"
+        },
+        {
+          "name": "ESPNcricinfo",
+          "url": "https://www.cricinfo.com/ci/content/story/1568974.html?ex_cid=OTC-RSS"
+        }
+      ]
+    },
+    {
+      "headline": "Zimbabwe Cricket Team Arrives in India for ODI Series",
+      "summary": "Led by captain Sikandar Raza, the Zimbabwe squad has arrived in Kolkata for a three-legged ODI series against India, with matches scheduled in Kolkata, Hyderabad, and Mumbai starting January 3.",
+      "sources": [
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/sports/cricket/india-vs-zimbabwe/india-vs-zimbabwe-sikandar-raza-led-team-arrives-for-three-match-odi-series-full-schedule-venues-and-match-timings/articleshow/137189297.cms"
+        },
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/sport/cricket/zimbabwe-captain-raza-excited-about-landmark-india-tour/article71874009.ece"
+        }
+      ]
+    },
+    {
+      "headline": "McDonald Discusses Smith and Lyon's Futures for Australia",
+      "summary": "Australia head coach Andrew McDonald addressed the team's spin options and future plans, expressing hope that Steve Smith extends his career and confirming Nathan Lyon remains firmly in the Test plans.",
+      "sources": [
+        {
+          "name": "Cricbuzz",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOVFBWUUozSk1oNW00MDljZFF3MFlmMHdxWF9CS3daaEdyWEkya3Eyd0lkb3pERHJOS3gzLWIwaTFjNFRKbXhsYTFueVJxc2UzejZHaWo5VDM4dWtVVVN1a1BUN1YxUDctRllhVElYM0M5UWRoTmNlelVBZUNya0RIa1pNdWx4dHY0Umt6a3dTOHVyX0Rld2djTWlpdGhiMVdTQ3VzTU14bzJ1c0NPTWl2MzBscWtGMUdKdmdNZ2xOWnMyR0ZjNTNlVU9wMHg0TEk?oc=5"
+        },
+        {
+          "name": "Sportstar",
+          "url": "https://sportstar.thehindu.com/cricket/bgt-2027-steve-smith-retirement-update-before-border-gavaskar-trophy-india-vs-australia-team-ind-v-aus/article71875480.ece"
+        }
+      ]
+    }
+  ]
+}

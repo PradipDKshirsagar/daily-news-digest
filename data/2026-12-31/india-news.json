@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-31",
+  "slug": "india-news",
+  "name": "India news",
+  "stories": [
+    {
+      "headline": "Centre Forms New Delimitation Commission Under Retired Justice S.C. Sharma",
+      "summary": "The Union government has constituted a new Delimitation Commission headed by retired Supreme Court judge Justice S.C. Sharma, with Chief Election Commissioner Gyanesh Kumar serving as an ex-officio member. The move drew sharp criticism and questions from opposition parties like the Congress over its timing and role.",
+      "sources": [
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/retired-sc-judge-sc-sharma-head-of-delimitation-panel-cec-is-member/articleshow/137185786.cms"
+        },
+        {
+          "name": "The Indian Express",
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQSUlEQkFKSGhmQWp3cnBvN3E4MDM2N1hJLThvbDROV05JbXA0RDVDSkZQYjhYaWMtZGp2MUlaNTUzLVBpa296el9NY2hCTGtEZGFVWXRUcE55ME1uTHBrR3VhT3U2cDZ3V2lnSHk1N2lfc3B3NzRhUmZITGtPMjhWV1BkcU0xU0cwQ1JraDNUTnFvc2hIb2lKMGZFcW9KSW5oYmhIV3YzNWtKbFhLTWdFSHlKdllBOWZBUVZPa0FPSktrOWRBRFNMSFdKbWhxSTJQVVJtVmhsQUFBMzdXeXfSAeQBQVVfeXFMT3c1ZUtNaUNFaUhWdXdzSV9WbENvT25aUnN0N3RXNDN4U1REdlFCY0s5a1BEbHk5QmJfdnVxcWRDRzM5VnVISXgyU2hKQzdqc0JpQlp4RExqVnVleWNGaVJZRVRFWV9ITk5tSU53UHVkanVrbkVQc2R1c2UyYTJTZXdXZXU4VEJfd1dvZDBheFhfRm1abm4wamlmZWtZNHV3VXlyZHd2V3U3NlJtS2xTN09MMGJGei1aVnVfamZya25FNTVpcXhFYVY0T3l6RThCQlJBQXFnTE9BM1JrUS1YdUNDdmh1?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "IAF Rescues 195 Civilians Stranded by Avalanches in Jammu & Kashmir and Ladakh",
+      "summary": "An Indian Air Force task force based in Kargil coordinated search, rescue, and relief operations alongside the NDRF and local administration, successfully evacuating 195 civilians affected by avalanches.",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/iaf-choppers-rescue-civilians-in-avalanche-hit-kashmir-ladakh/article71875435.ece"
+        }
+      ]
+    },
+    {
+      "headline": "Telangana Government Orders Judicial Probe Into Illegal Oocyte Collection Racket",
+      "summary": "Telangana Chief Minister Revanth Reddy announced a judicial inquiry into unauthorized oocyte and egg collection clinics facing allegations, which also sparked intense debate and personal exchanges in the state assembly.",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/govt-to-order-judicial-inquiry-into-illegal-oocyte-collection-racket-revanth-reddy-101798695314525.html"
+        },
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/revanth-reddy-vs-ktr-in-telangana-assembly-over-human-egg-donation-case-12533597#publisher=newsstand"
+        }
+      ]
+    },
+    {
+      "headline": "Sri Lankan Navy Apprehends 16 Indian Fishermen from Rameswaram",
+      "summary": "Sixteen fishermen from Rameswaram were arrested by the Sri Lankan Navy while fishing near the Neduntheevu islet, and their two vessels were towed to the Kankesanthurai Naval Port.",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/tamil-nadu/16-indian-fishermen-from-rameswaram-arrested-by-sri-lankan-navy/article71875315.ece"
+        }
+      ]
+    },
+    {
+      "headline": "Tamil Nadu Announces Drought Relief Package with 12-Month Loan Moratorium",
+      "summary": "The Tamil Nadu government rolled out a relief package for farmers featuring a 12-month moratorium on agricultural loan repayments, with extensions up to three or five years depending on district-level drought severity.",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/tamil-nadu/tamil-nadu-drought-relief-package-farmers-to-get-12-month-moratorium-on-agricultural-loan-repayment/article71875420.ece"
+        }
+      ]
+    }
+  ]
+}

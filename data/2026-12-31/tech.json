@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-31",
+  "slug": "tech",
+  "name": "Technology",
+  "stories": [
+    {
+      "headline": "Japan's SMBC to take control of YES Bank in $7.5B deal",
+      "summary": "Sumitomo Mitsui Banking Corporation has received board approval to infuse up to Rs 53,180 crore in fresh equity and increase its stake to approximately 62%, making it the promoter in India's largest-ever primary banking investment and positioning YES Bank as the fifth-largest private sector bank by assets.",
+      "sources": [
+        {
+          "name": "YourStory",
+          "url": "https://yourstory.com/2026/12/japans-smbc-to-become-yes-bank-promoter-by-acquiring-62-pc-stake-to-infuse-rs-53180-cr"
+        }
+      ]
+    },
+    {
+      "headline": "Jio Payments Bank confirms cyber incident involving vendor system",
+      "summary": "Jio Payments Bank reported a security incident impacting a vendor system managing its Business Correspondent network, noting that the affected system was isolated within 32 minutes and that it reported the matter to CERT-In and the RBI.",
+      "sources": [
+        {
+          "name": "YourStory",
+          "url": "https://yourstory.com/2026/12/jio-payments-bank-reports-cyber-incident-involving-vendor-system-no-material-impact-on-company"
+        }
+      ]
+    },
+    {
+      "headline": "MeitY's online safety paper proposes tiered takedown mechanisms",
+      "summary": "The Ministry of Electronics and Information Technology released a consultation paper outlining a decentralised grievance redressal framework for online safety, proposing immediate takedowns for unverified users and stricter rules for deepfakes.",
+      "sources": [
+        {
+          "name": "MediaNama",
+          "url": "https://www.medianama.com/2026/12/223-meity-online-safety-tiered-takedown-grievances/"
+        }
+      ]
+    },
+    {
+      "headline": "Articulus Surgical unveils indigenous 'Pulsar' surgical robot",
+      "summary": "Bengaluru-based Articulus Surgical showcased the Pulsar robotic-assisted surgery system at ASICON 2026, featuring modular and compact architecture designed entirely with Indian-owned intellectual property to lower adoption barriers.",
+      "sources": [
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/technology/bengalurus-articulus-surgical-unveils-india-made-pulsar-surgical-robot-what-makes-it-different-inside-its-development-11798630189800.html"
+        }
+      ]
+    }
+  ]
+}
