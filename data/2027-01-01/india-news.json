@@ -1,0 +1,73 @@
+{
+  "date": "2027-01-01",
+  "slug": "india-news",
+  "name": "India news",
+  "stories": [
+    {
+      "headline": "J&K Gurez Avalanche Death Toll Rises To 42",
+      "summary": "The death toll in the devastating Gurez avalanche in Jammu and Kashmir has risen to 42, while rescue operations by the Army have airlifted and rescued over 100 people. Chief Minister Omar Abdullah stated that authorities were initially unaware of the scale of the avalanches for three days.",
+      "sources": [
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/jammu-kashmir-avalanche-live-updates-gurez-bandipora-gund-gul-sheikh-village-loc-heavy-snowfall-rescue-operations-for-people-buried-under-snow-weather-12534076#publisher=newsstand"
+        },
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-gurez-avalanche-death-toll-rescue-operations-weather-today-live-updates-january-1-2027/article71878842.ece"
+        }
+      ]
+    },
+    {
+      "headline": "India Launches Rs 31,000-Crore Underground Defence Push",
+      "summary": "India has initiated a massive Rs 31,000-crore underground defence push aimed at enhancing troop protection and infrastructure at the borders in response to changing battlefield dynamics.",
+      "sources": [
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/indias-rs-31-000-crore-underground-defence-push-to-protect-troops-at-border-12537838#publisher=newsstand"
+        }
+      ]
+    },
+    {
+      "headline": "India and Pakistan Exchange Prisoner and Nuclear Facility Lists",
+      "summary": "Continuing an annual bilateral practice, India and Pakistan exchanged lists of nuclear installations and civilian prisoners in each other's custody, with New Delhi urging the release of 196 Indian prisoners who have completed their sentences.",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/india-asks-pakistan-to-expedite-release-of-indian-prisoners-in-its-custody/article71879777.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/india-pakistan-exchange-nuclear-installation-lists-and-details-of-prisoners-in-each-other-s-custody-101798793312361.html"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/india-urges-pakistan-to-release-196-civilian-prisoners-fishermen-who-completed-sentences/articleshow/137221021.cms"
+        }
+      ]
+    },
+    {
+      "headline": "Centre Brings Iron and Steel Sector Under Carbon Credit Trading Scheme",
+      "summary": "The Union government has brought the iron and steel sector—making India the world's second-largest steel producer—under the carbon credit trading scheme to drive industrial decarbonisation.",
+      "sources": [
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/centre-brings-iron-and-steel-sector-under-carbon-credit-trading-scheme-101798794203171.html"
+        }
+      ]
+    },
+    {
+      "headline": "Haryana Governor Ashim Kumar Ghosh Relieved of Office",
+      "summary": "Rashtrapati Bhavan announced that Haryana Governor Ashim Kumar Ghosh has ceased to hold office, with Punjab Governor Gulab Chand Kataria assigned additional charge, drawing queries from the Congress party over the abrupt removal.",
+      "sources": [
+        {
+          "name": "The Indian Express",
+          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNeER4QkdGZjNoOWFySWV3c0F2MHdsemVvaUhBNmRkQU1zQVA4OXNHRmxIQVBKNkg3RkdRWW5kMXVrWDRRWjc4VFJab0E3R1I4UFlsaWNxamVxMTFzQjBxMkJ1ZHljSV8xY1Z6N0hiMnRrUWNtYmtwYW43amRNZDN1LVdhenNRTmJCQXZ5VDN6eXoyN3YycnpISVRVUmNZdXdNT2x6bGRlbENfWnV6M0tSb0pRV01ZN0ZLYm9tT3czSGVBdWhhaUFfYWdld0NCWU1wc1VycGtVb3BFNXZYTkUyZGdvZGJZaXh6emtSLdIB8wFBVV95cUxNRXdVSFd4ZW1vYmp0NVJiOXN4ZjlVT2lGLVpETFp3TThwX3JRZFAzWUpXekZ0Ylk0ZndmQzNtOThIbldNbUtRZk1KZ2dIMThuUWN2V1dDdUh3X21rdXlCbUU2ODhkRWdObl9WZXNUWlhpSGtPNUpQMVlDRjFyMnE3SkpRTUt1Qk5nNVdKel9MYlZkcU54YnVlVXZ6aWJSbGtQMnJJU3BJVkwwbEZKdVR0UDh3V28wQ2dfNGlFTnVobmQtWnNfOHhjWXZTWU1KcndmVU9RcEd3T0luS1ZweHdUajlTS2kwd1ZHRU83UXhYblRkS3M?oc=5"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/constitutional-propriety-congress-questions-abrupt-removal-of-haryana-governor/articleshow/137218904.cms"
+        }
+      ]
+    }
+  ]
+}

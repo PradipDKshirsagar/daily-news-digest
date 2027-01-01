@@ -1,0 +1,59 @@
+{
+  "date": "2027-01-01",
+  "slug": "tech",
+  "name": "Technology",
+  "stories": [
+    {
+      "headline": "UPI Transactions Hit Record High in December 2026",
+      "summary": "India's UPI transactions reached a record milestone in December 2026, hitting 25.85 billion transactions worth Rs 32.37 lakh crore.",
+      "sources": [
+        {
+          "name": "YourStory",
+          "url": "https://yourstory.com/2027/01/upi-transactions-hit-record-high-of-rs-324-lakh-cr-in-december-2026"
+        },
+        {
+          "name": "Oneindia",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPTXhqTmd5ZW9iZ24zdTNtRVhOM0ROb0swbmNkb0xZRk90ZGRpcGJPS0xqMER0NGJ2a2N3Mmw4Wm9tX2dERzhiMmR0dWxwQ3RxQW9lVU5iNWtmaGxQSDFCN3VIUFRVdm5qNWhrcVFMVGdkWWFUVE9XZklYQ1JaWjROZnE5cnRqdC0xd09pZTdtb3RfbmtjMWwtSTgwcUU0Vkw5WTRIcmxNQ0VVRXdVZlJJT2NnaUtqa3dZNkNOMm5kTHYwR3c0NEdMOXNCSWhoTDdoNEliSVFJa3VtYjA1?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "Anthropic Faces Scrutiny Over Hidden Device Tracking Tool in Claude Desktop",
+      "summary": "Anthropic drew criticism after running an undisclosed device and VPN tracking test on Claude Desktop users for nearly two weeks, prompting concerns over data collection and fraud prevention mechanisms.",
+      "sources": [
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/technology/tech-news/anthropic-sued-over-umber-finch-hidden-tracking-tool-in-claude-desktop-that-could-log-keypresses-and-mouse-moves-11798797271637.html"
+        },
+        {
+          "name": "MediaNama",
+          "url": "https://www.medianama.com/2026/12/223-anthropic-device-check-claude-users/"
+        }
+      ]
+    },
+    {
+      "headline": "Electronics Minister Warns AI Could Upend Cybersecurity Landscape",
+      "summary": "Union IT Minister Ashwini Vaishnaw stated that increasingly powerful AI models are creating new categories of cyber threats that expose weaknesses in traditional security mechanisms, necessitating a complete architectural rethink of digital systems.",
+      "sources": [
+        {
+          "name": "YourStory",
+          "url": "https://yourstory.com/2027/01/ai-could-upend-cybersecurity-ashwini-vaishnaw"
+        },
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/technology/ai-could-upend-cybersecurity-online-world-will-never-be-the-same-again-vaishnaw-11798791853045.html"
+        }
+      ]
+    },
+    {
+      "headline": "New SIM-Binding Rules Take Effect for Messaging Apps in India",
+      "summary": "New SIM-binding regulatory guidelines for WhatsApp, Telegram, and several other messaging platforms officially came into effect on January 1, 2027.",
+      "sources": [
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/technology/will-your-whatsapp-and-telegram-stop-working-starting-today-check-new-sim-binding-rules-from-january-1-2027-11798784507337.html"
+        }
+      ]
+    }
+  ]
+}

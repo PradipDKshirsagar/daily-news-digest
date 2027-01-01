@@ -1,0 +1,61 @@
+{
+  "date": "2027-01-01",
+  "slug": "education",
+  "name": "Education & jobs",
+  "stories": [
+    {
+      "headline": "NEET PG 2026 Cut-Off Percentiles Lowered by 10 Points",
+      "summary": "The qualifying cut-off percentiles for NEET PG 2026 have been reduced by 10 percentile points, bringing the general category cut-off down to 226 marks out of 720, while ranks remain unchanged.",
+      "sources": [
+        {
+          "name": "India Today",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNV3dxQTVVNTh5ckFNdEVDcC12Yy1Kdjdjd1k3TEwta3FoaGQ4WExzUndyX0stRm52QlU3VzRSQV91ZHBHd1J6LU1mTVFxTlYyWG5MWjBEVTlBX2pid0F4TE5hUFQ1a1RZNUJjdXR4UC04VTBYcEtHSjFjelR5YThXZ2R3WGtfMnI3UUJta2oxSktQcVZ5UE40UEtyNTZhQWFpeXNRU21VaXlMYVQxOHFlYkRWTEZzR3JmSTRqci1tTjVXT2lWb1pjUjh30gHKAUFVX3lxTE1Xd3FBNVU1OHlyQU10RUNwLXZjLUp2N2N3WTdMTC1rcWhoZDhYTHNSd3JfSy1GbnZCVTdXNFJBX3VkcEd3UnotTWZNUXFOVjJYbkxaMERVOUFfamJ3QXhMTmFQVDVrVFk1QmN1dHhQLThVMFhwS0dKMWN6VHlhOFdnZHdYa18ycjdRQm1rajFKS1BxVnlQTjRQS3I1NmFBYWl5c1FTbVVpeUxhVDE4cWViRFZMRnNHcmZJNGpyLW1ONVdPaVZvWmNSOHc?oc=5"
+        },
+        {
+          "name": "AglaSem News",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5DY1RmdXd0WW11SC1KNFdtU05pVV9tcG1wQzdiNDVkR2dnZUFEaUhRQWtQZHhNaHRDbVlxWUprZHpxa1kzLTNGYTdhUEZ6U2dkMDlQVnV3b3gwRVJDTnM2cEh2UWd4OGt1M0JCOFZYcw?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "ISRO Releases Final Selection Panels for Assistant and UDC Posts",
+      "summary": "ISRO's ICRB has published zone-wise final selection lists for Assistant and Upper Division Clerk posts, selecting 173 candidates along with category-wise waiting lists.",
+      "sources": [
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/education/news/isro-assistant-udc-result-2026-173-candidates-selected-jpa-and-stenographer-panels-awaited/articleshow/137220097.cms"
+        }
+      ]
+    },
+    {
+      "headline": "CISF Constable Driver and Pump-Operator Recruitment Marks Released",
+      "summary": "The Central Industrial Security Force has released written examination marks for the Constable Driver and Driver-cum-Pump-Operator recruitment 2024 covering 1,512 posts.",
+      "sources": [
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/education/news/cisf-constable-driver-marks-2026-released-for-1512-posts-check-direct-link-and-details-here/articleshow/137219746.cms"
+        }
+      ]
+    },
+    {
+      "headline": "CRPF Opens Applications for 502 Paramedical Staff Vacancies",
+      "summary": "The Central Reserve Police Force has invited applications for 502 Group B and C paramedical positions, including staff nurse, laboratory technician, and constable roles.",
+      "sources": [
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/education/news/crpf-paramedical-recruitment-2027-applications-open-for-502-posts-at-rect-crpf-gov-in-check-eligibility-and-salary/articleshow/137217887.cms"
+        }
+      ]
+    },
+    {
+      "headline": "IIMC Announces PhD Admissions for 2026-27 Academic Session",
+      "summary": "The Indian Institute of Mass Communication opened applications for its PhD program offering 22 regular seats, with candidates required to apply by February 10, 2027.",
+      "sources": [
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/education/news/iimc-phd-admissions-2026-27-applications-open-january-1-check-important-dates/articleshow/137216339.cms"
+        }
+      ]
+    }
+  ]
+}
