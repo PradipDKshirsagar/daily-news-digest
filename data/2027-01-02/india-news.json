@@ -1,0 +1,81 @@
+{
+  "date": "2027-01-02",
+  "slug": "india-news",
+  "name": "India news",
+  "stories": [
+    {
+      "headline": "PM Modi holds high-level security meeting, urges restraint amid West Asia crisis",
+      "summary": "Prime Minister Narendra Modi chaired a high-level Cabinet Committee on Security meeting to review the escalating US-Israel-Iran conflict, emphasizing that the safety of Indian citizens and seafarers is New Delhi's top priority while urging restraint and offering to help restore peace.",
+      "sources": [
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/pm-modi-to-hold-key-meet-to-review-iran-war-today-indias-security-on-agenda-us-iran-war-us-israel-iran-war-12541055#publisher=newsstand"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/pm-modi-deeply-concerned-by-west-asia-tensions-says-safety-of-indians-highest-priority-us-iran-war-101798872603631.html"
+        }
+      ]
+    },
+    {
+      "headline": "Widespread flight cancellations and disruptions hit Indian carriers due to West Asia airspace restrictions",
+      "summary": "Fresh strikes and airspace closures across West Asia triggered major travel disruptions, with Indian airlines canceling nearly 200 flights to the Gulf region and beyond, affecting thousands of travelers.",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/air-india-ai-express-indigo-international-flights-face-disruptions-due-to-west-asia-situation/article71882677.ece"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/west-asia-crisis-multiple-air-india-long-hauls-diverting-flights-to-via-region-to-be-impacted/articleshow/137239586.cms"
+        }
+      ]
+    },
+    {
+      "headline": "Army intensifies rescue operations in avalanche-hit J&K Gurez Valley",
+      "summary": "The Indian Army scaled up rescue operations in the avalanche-hit Gurez Valley of Jammu and Kashmir, where multiple locations remain affected and search efforts continue for missing persons.",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/army-intensifies-rescue-operations-in-avalanche-hit-gurez-valley-in-jk/article71882716.ece"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/standing-shoulder-to-shoulder-army-steps-up-rescue-efforts-in-avalanche-hit-gurez-valley-as-toll-reaches-72/articleshow/137240842.cms"
+        }
+      ]
+    },
+    {
+      "headline": "Veteran leader Karan Singh resigns from Congress primary membership",
+      "summary": "Veteran political figure Karan Singh resigned from the primary membership of the Congress party after over seven decades in public life, stating his decision was driven by his inner conscience rather than personal grievances.",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/karan-singh-resigns-from-congress-primary-membership/article71883034.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://www.hindustantimes.com/india-news/veteran-congress-leader-karan-singh-resigns-from-party-says-no-personal-grievance-behind-decision-101798880778132.html"
+        },
+        {
+          "name": "The Statesman",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxObm9kVnY1VkRfc1RSUUE4bngybmd6amFxR0VvT2VtckJ5eGJTS3pQRTNZTnEwVmNNQnVzY0tnZ2JsWFdyOUFPU3Q2VU9GelU4cDlVbkdtY21fTms2LUVYbVZwNUxxa0ZnMlA2N1lSdkhWLVRTUmpnd09IZjZqeUhkMTRESm56ZUJfcHVwZ3UxWll6Y09mSVgxRUtqZDhXSUxLOHJaYlhzRjgyWUdzZW1tc1hBTlRmd1nSAbwBQVVfeXFMUEVNY25hN3k2RjdLaWZleEU4bEZqM3MtaV9MeDFCYWVTZmFWQlVVbFgtME9xbU05ZFZmSEEwczJRaUJOSkF3cUJ2U2NxUDBYQms1ODViOENkdVVfVXVPX28xMGVKVzZWOFNEYy1tUm4xVEZjczJJenlCWUJMVWh2UGZMNEZzUnNjRkt1QmFQcjEyTnE1bGt5Mjd6UUtCcWhjMXMwTkhXckVkc3dwalBtaVAyUFhsdnRUOXBkdnE?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "India could see homegrown alternatives to WhatsApp and Telegram this year, says Ashwini Vaishnaw",
+      "summary": "Union Minister Ashwini Vaishnaw announced that India's tech sector could roll out domestic alternatives to major foreign messaging apps and platforms like WhatsApp and Telegram within the year, backed by sovereign digital infrastructure.",
+      "sources": [
+        {
+          "name": "NDTV",
+          "url": "https://www.ndtv.com/india-news/india-could-get-domestic-alternative-to-whatsapp-telegram-in-2027-ashwini-vaishnaw-12541271#publisher=newsstand"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/india/india-can-roll-out-10-alternatives-if-twitter-shuts-down-says-ashwini-vaishnaw-says-govt-ready-to-support-companies/articleshow/137241391.cms"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "date": "2027-01-02",
+  "slug": "tech",
+  "name": "Technology",
+  "stories": [
+    {
+      "headline": "India aims for homegrown alternatives to foreign messaging apps in 2027",
+      "summary": "Union IT Minister Ashwini Vaishnaw stated that India has the capability to rapidly develop sovereign digital stacks and up to 10 alternative platforms if major foreign applications pull out of the country.",
+      "sources": [
+        {
+          "name": "ET Tech",
+          "url": "https://economictimes.indiatimes.com/tech/technology/indian-alternative-to-whatsapp-and-telegram-could-emerge-in-2027-ashwini-vaishnaw/articleshow/137242756.cms"
+        },
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/technology/we-would-have-10-solutions-ready-if-twitter-pulls-out-of-india-union-it-minister-11798870872718.html"
+        },
+        {
+          "name": "Bhaskar English",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOUks0RWRnWm9OQ1FVTzdLcjNaeDZITUxsb0wybzZYQjk0aF9OajJreGpwRncxZWM2d09uekhhUmtfUUxCOEQtZjdlSWNSOXhaNjg4TjhsQjZaenpjdGZWc1NlWWtaWXQyMzRPYVdxdEN0RjM4OW9PUDFnOUh6RmxKSVYtbERteTdxM3J1QUN3d3VjMjVkMEE4MWRmNzdkQVNSMm1SdnBCZUl6N2g1RGxpWFB4ei3SAboBQVVfeXFMUFJQWHUwTG00VW9FVkxVZ2E1U1pBcGhBUEEtd3pjLUhGT1FkYlI3N2NqQ3dvbTZseEhKZldqeVNoWllPRUdBQmJ1VGlRTksxVEp4aGhZVFViVVhGN0E2bHlodm5GTmZvUHA1Zl8zZUZ5SlAwbHJqdkRhcjVSQjJLY3dfVEZ6VFRLYjdaWGQtZk1FYlNmQzl1VmdaZHBqSUl6TnZMUkJlYkl6QUdNdVNGc3dRU0FBWVdZdmx3?oc=5"
+        },
+        {
+          "name": "The Times of India",
+          "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPQnh1dVJQUWZQQUkwTjdtLVFCUlZfM0lBamFCTDlRTjUwQ0FkT2JwUjdZWGI0MDBIYWRhUlBYZGZPSlZYQ3ZpaHFQSVhuYUlDQzh5N3llQ1F2ZEVEcmxZT0NUdDNwb3EtUjZaTi1YRHREWUptNGoxWk43NHcwMHVBNkZvZkYyaHVQdzJvalBDVFRjc2N4WnZqQ29OQUt1V0RsTVN3Q1l5MVN5OElGZHllbFRMazFvcE1oQ2FTc19jZHhCUEREN21HU0J6eVJ5T0JKSVhUTmhkQ01ISUpqbGxfa2pQbk9VZTEzTHZnVjBwMDI3OVk1cGlnR19USDhFb05tVGx6aXNoZDU0RFQxSVRSUNIBlgJBVV95cUxQZkh0U2dCVXFOZldQM2tsdWdKM2poaVEtR1hJcUxkMzZGN3YtMElxQ1lia0JDRy1RNnVRaURzWjRrcjdqWjVWRWhQR1hIaFEwUFVRdDdmaWg0cS1CYmdUUzZrZGNSdmFxVkZGNk9mSzNrNU9UMENuZ1pZanMwZkdIV2xXMkdXSjVpUWlVSXNBUTZoM0R5dmNDMXRoQ0ZVRWdET3c3N1JIRUlFLWRWZWM1MFBzUFNIXzFKX29jaFRtTFVkQmlaU2dhUm9XRlVVVzE0ODJ4dzdFbXVpZjFoSmhJYlM4VENUZEM2VWtxRG45cWdtTVQ2RDhWcUVRaUs0RFA2SnVaUkEza256RENZTjFvUXBmeHZ3dw?oc=5"
+        },
+        {
+          "name": "India Today",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQWklVNEpNWUk5eHJrdjdwZUFLd2pySjQ2dXFHM0lzUS1HOU95V1Jla2RIeEk2am53OFpVWk9Cb0xuNkdNdTZ4TVBwMHVlZ0dNNjlMaGxxUm1RbjFvRFRlNmxIVDg0QUJfblZrYmI4dFN4NHBYNUlXM1ZVRVYxNXJBcW5IWmV5dG1qcDJodlhHX1RYNDM1Nk5YVElUWUtDZldKcWV6c1lwV19Zc21sRk5RRnI3a19wdE42dHN2Z0FzamV1X3ZSdUYyQzNXR2RmU3cwZzlrYjdWREV3d0XSAeABQVVfeXFMT29ibUEwMDdCUmUzeWJiYm54M3VpSWlGa0tIRUpPOG1XallJbG9JMV9sMTFKNGJOVUtHSEdlV2ZyVGpXaGNseTNWa0NDNlhXd3lBazFzXzFCTzh1R05yNDdwWHJVOEhuMGJ3SlJDNk9IaktSUTRzOXJHdWt3TUFFU0RuRVpjNVRLXzh6ZDhDQnlRTU5SUlNsQnFaeW1OOFI4Y2ZmRjBPNjdoY20zam1mSk9hYk1HVWJaZk9XYXExZXY5b0NPeExkRlA4Znp0aG52amNMd3F3SWhKS01LZ0pJY0M?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "Big tech faces potential criminal and financial penalties over online harm",
+      "summary": "Union Minister Ashwini Vaishnaw warned that major technology platforms could face criminal and financial consequences for online harms, highlighting the power imbalance between tech giants and everyday internet users.",
+      "sources": [
+        {
+          "name": "ET Tech",
+          "url": "https://economictimes.indiatimes.com/tech/technology/big-tech-platforms-could-face-criminal-and-financial-consequences-over-online-harm-ashwini-vaishnaw/articleshow/137241803.cms"
+        },
+        {
+          "name": "DD India",
+          "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5ncGp1cGpYREtGSGs0WThYZG9jQ0lUYS1LTVlveHlTTTVBak5OZS1seFBkZ0J1MWduODNIN2JiNFJRQ2Fia1E?oc=5"
+        },
+        {
+          "name": "The Tribune",
+          "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNRlB5SDVCc0hTV2k1QlJCZ3dmN0VsXzBScmZjQktwNklleU01VWNqQjA0aTAxRW5HcEc3QV9IN1Y0QzB0b3I0ZTdpYXFkUFkzTjV4MGdOVC1QemxON1lualFhWW00UFRDSUEtNmljbHZpSzVQZkhlM0poeERjM0VwdldKaS1BTGxObkZ1czNtYk5LMWZKS1lPb3FqUC1QY2pBMjdFaC1KMHFBLU5FeC1XSjN0SjNBakxmWEJ4eG5HU0pOaVRnbkxxM1JZSnFsc3ZnOFlWVml5VXJRYWhpSng5ckhfSERjOVVjX1FHdTFQbkxNUmFaMmfSAfoBQVVfeXFMTUpUSmU0bVRWZXBsLTNZOGRpbWVUZjNpcnRkTDBSbFZ5b1NmS2FoaEdJb3lZTGF2R0ZhcTVQZ2d4U19YZ19xUFJaLVNpMTExbnpMMXZhRHlKeWMyd1lEWS1YN2tVeHVPQXZXUm1CR1dOSnNNaF9hMmFOWG5zTERONlpvemNSaThlUWJIb1VBaW1wcmhHWWtCS28yZTlJSGpMSW9xZTdSbmd4LUJ6MS13S3ZLdS1EMkdfa2xTWTJzRnB1RTJTVmdXa2FUNXZ6NndQNHZIMWlHLXNqUmg4N1hUcmxab2JLMHdDQzEtMTFSZm9Ia2tveWh6anBYUQ?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "Zepto raises ₹444 crore in pre-IPO placement ahead of listing",
+      "summary": "Quick commerce major Zepto secured ₹444.4 crore (around $48 million) from 10 investors including Glade Brook and Goodwater Capital in its first tranche of pre-IPO funding.",
+      "sources": [
+        {
+          "name": "Inc42",
+          "url": "https://inc42.com/buzz/zepto-raises-%e2%82%b9444-cr-in-glade-brook-led-pre-ipo-placement/"
+        },
+        {
+          "name": "YourStory",
+          "url": "https://yourstory.com/2027/01/zepto-raises-rs-444-cr-in-pre-ipo-placement-led-by-glade-brook"
+        },
+        {
+          "name": "Instagram",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5TR1I0cU12eC1sZVdMWVhodjV0NkN5RXlCSXVrcXZ0ZEFEc1E5ektDY2h0OUJZcXpkLVFLNnNPZl9IZzRmY0xoVk9wckRLNWV6M2c?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "NPCI extends UPI market share cap deadline to end of 2027",
+      "summary": "The National Payments Corporation of India has extended the deadline for third-party UPI apps to comply with market share caps to December 31, 2027, as UPI transactions hit a record 2,585 crore in December.",
+      "sources": [
+        {
+          "name": "Inc42",
+          "url": "https://inc42.com/buzz/npci-extends-upi-market-share-cap-deadline-december-transactions-hit-record-2585-cr/"
+        }
+      ]
+    },
+    {
+      "headline": "Adani commits $100 billion to AI data centres and nuclear power",
+      "summary": "The Adani group announced massive capital allocations toward energy and infrastructure, committing $100 billion to AI data centres as part of a strategy to bolster national digital and technological capabilities.",
+      "sources": [
+        {
+          "name": "YourStory",
+          "url": "https://yourstory.com/2027/01/adani-bets-rs-25-lakh-cr-on--nuclear-power-commits-100b-to-ai-data-centres"
+        }
+      ]
+    }
+  ]
+}

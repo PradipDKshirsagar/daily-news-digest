@@ -1,0 +1,77 @@
+{
+  "date": "2027-01-02",
+  "slug": "sports",
+  "name": "Sports",
+  "stories": [
+    {
+      "headline": "India faces Zimbabwe in 1st ODI in Kolkata as Shreyas Iyer captains young side",
+      "summary": "India begins its home ODI series against Zimbabwe at Eden Gardens, with Shreyas Iyer captaining the side and Virat Kohli closing in on Sachin Tendulkar's venue run record.",
+      "sources": [
+        {
+          "name": "The Indian Express",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNOEZ0cmVGVC1kNkF2ZVRXMUdhX1pTelE2VXU3R2VHVmI1THFRYVhEZHR0TEM2V0V0VUFUTVN6WDZpcmQ2eGtyT0lIX01QdDdYMERFcmxHOFpNU2FtZnRZRTVLdmFHWm5PMHpnRUtlUWpLOUlNNWp6RHVQaUtXYk1DTlBoWFJ1TlZwX0I3MXpkdjhFV28zUFN4V0VKNGF3WVJyTk1oSmxoeUtjcmlpOFlpQlo5VDd5aGcyanN5ell5emc2d3BoR0dj0gHOAUFVX3lxTE8yMmRGdUhCZi11TUQzLThKODJzeG85NzVPaksyS3c4THFYc0R1bWhqcXowWTRJX0ZaMmtBV0JjR01fRlI2Z1FuZmxsQ1ZwRm9CeVdjak50OTdXSjlDQ2lCZ3dRcnNLMGFYdnRFT2gteFBFMmE4b3BfMVJwdjFUMV9Jbkt5bnk3UkdFNzBIZ09GNkc5N2pqZko2eV80Q0pEaU82TE9oSVFKOTV2RU9jdE5nN1l4WHJ5bWxsV3NBN3NFX2ZIc1NFdk9oM2RfNVRn?oc=5"
+        },
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/sports/cricket/india-vs-zimbabwe/last-chance-to-watch-them-in-india-ex-cricketer-weighs-in-on-virat-kohli-rohit-sharma-ahead-of-zimbabwe-series/articleshow/137243690.cms"
+        },
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/sport/cricket/india-vs-zimbabwe-odis-kanitkar-downplays-shreyas-vulnerability-against-short-pitched-deliveries/article71880815.ece"
+        }
+      ]
+    },
+    {
+      "headline": "Yashasvi Jaiswal smashes fifth century of the season in Vijay Hazare Trophy quarterfinal",
+      "summary": "Playing for Mumbai against Uttar Pradesh, Yashasvi Jaiswal scored a rapid century—his fifth of the domestic 50-over campaign—before heading to the Test preparatory camp.",
+      "sources": [
+        {
+          "name": "Sportstar",
+          "url": "https://sportstar.thehindu.com/cricket/domestic/vijay-hazare-trophy-2026-27-quarterfinal-mumbai-vs-uttar-pradesh-live-score-updates-hindi-commentary/article71882547.ece"
+        },
+        {
+          "name": "Hindustan Times",
+          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOa0g4aEkwLUJ0VEFmMnI4c3QwbGRoRGlnZjJtWTczNndFQVBEQlBEQXVsck9OTkxFY2FDenhzd2lKamwzeXJUdUxpTmJNWG9ldW8wREg3djB4MF9sZDJYUl83UUMwam50aE5WWjVqcGJZbndpeUtzM0g1ZGxndzk0Y2FmNGVJWW1qOXI1YkQ4Rjkzdmthb25yaWpBTXIyRHBtMjZWbm5Ha0xiOEtVSHdESTFkTk1TeXQ3UU9hWWNfSVY5dHVfR1VnU09wYzNlYjFLQzNwWXdnNHoyWi1IYnUtNWN0NGNaOTBf0gHuAUFVX3lxTE00RGtPamhCWmtueUpacHowcm1YR2xOQmVfSkJsOFpoWnZwbjA3NS1PcVduNmd6QlNfRkw4UkxRWnB5MG5VVUtzN01LN0tVZlZqTmVuUzhueGZqNE13SlRxa3BlcXpwZkZQVUVDSlVvQ21mUno1Wjh5QmdGeU56ek5HTWlaU1JzZTFBS2NmYXA3OFNhcDdMYTFPMGhSVjkwTDdTS01jcHJfYXVKNVdadG92Z3l1QUYzbzROb3F6NzBGVEl6Zmp3V2U2czM2X0NCeTFzdWJWc29tNnZodEN3d2VOek5KSjAxVDNqZGV4aFE?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "BFI President Ajay Singh vows to fight sports ministry suspension",
+      "summary": "Ajay Singh expressed disappointment over the sports ministry's suspension of the Boxing Federation of India over governance issues, pledging to protect the sport and Indian boxers.",
+      "sources": [
+        {
+          "name": "Times of India",
+          "url": "https://timesofindia.indiatimes.com/sports/boxing/ajay-singh-says-bfi-will-fight-suspension-insists-indian-boxings-rise-will-not-be-diminished/articleshow/137241467.cms"
+        },
+        {
+          "name": "The Times of India",
+          "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOTUtINUEzTTZ2dm5lcE9zQjlkdDd1LTNpeElCeE1SRHZOdzRfYTZ2dlZ2azZjQmJuRXZpWElRNlZTdkZ0dzg5NWFrbTNnZDVhenBvRTlIVGR0b2VCdWFCdExBcDRaakc2RnU4V1k2aXZ4a0hJNENMdl9mLTY2QzNKelhyam9BeHpZZG5hSU9FNmFLV1BPcWhacnRhMVBMX2R6a0NGM0M1OVhDMXhrdE9RSmdjLVJKODdZaXc2R2ZXOGZUVXVya1F6dVE0cUtSTy1JU0pLWlFYUlBBYnRoaDY1UG11MEpzVUNVOVNyZ0pyU1BwWlBjVkRFVnBlTkfSAYICQVVfeXFMT3VDLXlfdElCMTc5X0t6aWF4bzRGNHNUM25YWU9UVXlRM1dWU2diaDJFZXNVLWduWTBYbFFZY3U5dEdsUE1sX3djLTUwelhCaHN0cG9kMUc3Q0FzU2VtSVNtcEtGNWZEeFZDZnJGeDdhSExpdmFqb1JVTmpHaTNaRHdUQkVqWVpkc2RCZTF1dUZLek9aQVBQWXo2TmtlaExTNjRfNnY2eWhZeldYeVZqM05TZnlQbjgwLVlIS2lqNWdkUlVXVTBLTVJvN000bXpMMVFncHB5bm5IcW9GN210R3VQN1VIc1NwYjdGdmFvOW9ZRHRhSS1PLWxKS3hmVnRCYmFR?oc=5"
+        },
+        {
+          "name": "The New Indian Express",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNcGZVVlI0MVI0U2p3NlBzekh5dzlMSFNJaDZhUWFUcFRMbS1mS1hDUFRTU0g2OEdPdkE0VW1HMkV3WlFUaGFtdWhMSTcxVTYtNDdkVUE1a3F0ZDFua01aRGJCTUVmbHpyMW5kMEdPUnloNUM2OGlxSnBheGF1TDZIYmlDSWF3akY5cUNKWmJ3LUV2Sm5YTV96MUpIRi1lYUxWdU5ncFlzYWhsRGMxZXcxTtIBvgFBVV95cUxQeGxIZ2F1ZHliaE83TXpXVnRxRTlycF9rRWtzVUxSUDdvdEtxaVJERk9jVFp3WEJtcE9taGlrVEhadG93aW44UDl6MzFtTE85bkRQSG5JVFZvRGNGRlNGMGJhQTZ1QmdWNWsxSzBFeUdRTDRlUHpjWFFPREZVbDZEM1hFaUxzamI4TWM5Q0R5ZGloTy1ERXhqNTY5SlJWa0tKdTNIVUo2NnZuQkd1UXppRXlQR2VqV3lzUXBudm5R?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "Punjab to host men’s Junior Hockey World Cup in November",
+      "summary": "The 24-team international tournament will be held in Punjab for the first time.",
+      "sources": [
+        {
+          "name": "Sportstar",
+          "url": "https://sportstar.thehindu.com/hockey/punjab-to-host-mens-junior-hockey-world-cup-2027/article71883041.ece"
+        }
+      ]
+    },
+    {
+      "headline": "Cue sports legend Alok Kumar retires after 42 national championships",
+      "summary": "Alok Kumar has stepped away from competitive cue sports, citing spondylitis and ongoing health struggles after an illustrious career.",
+      "sources": [
+        {
+          "name": "The Hindu",
+          "url": "https://www.thehindu.com/sport/cue-sports-alok-kumar-steps-away-from-the-baize/article71881152.ece"
+        }
+      ]
+    }
+  ]
+}

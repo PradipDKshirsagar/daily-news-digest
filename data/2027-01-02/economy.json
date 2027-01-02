@@ -1,0 +1,65 @@
+{
+  "date": "2027-01-02",
+  "slug": "economy",
+  "name": "Indian economy & business",
+  "stories": [
+    {
+      "headline": "India's December GST Collections Surge 24% to Rs 2.16 Lakh Crore",
+      "summary": "Strong consumption and robust economic activity pushed gross GST collections up 24% year-on-year to Rs 2.16 lakh crore in December, alongside new peaks in UPI transactions and solid power consumption growth.",
+      "sources": [
+        {
+          "name": "Hindu BusinessLine",
+          "url": "https://www.thehindubusinessline.com/economy/gst-mop-up-jumps-24-upi-hits-new-peak-auto-sales-send-mixed-signals/article71880827.ece"
+        },
+        {
+          "name": "The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOeTlVb1gwU3gwLXJEWlR3SFRJb1ZReTMtZFJEV2Jld3NvZTVsOGZYZUZWSkZwVU1LVEFpdUNwZURZR0syNUYwMUY4N0tkd25Lel9kQlFCY1MzcVAyWTNocEVqQ0c0OFhvZmxhTl9odEZQWE1nUlhpcjRSWl9EU3J2QV9KVFBIOXV4Sk5DOUZZRGxIVkQ0MFRId2k0eDZOQXR5RUtmcVEzd3EwTnA4U0R5b1hCRVNCRzUtMnFqTjF4Rkh0cHlWcEhmbDkxZmlZWGhMOVBUekc1cDlxaFUycVFN0gHkAUFVX3lxTFBKNTdBbWY5empLZmg0VVdOMWZDeTF5Zmx4VURSbHAzeUdpck5ISWljaEZZVG9rYWxoMEdaNmo3Tms1RXJLT0hSWFZxTDNaaUE5TllaaGZfTG90Tm1QVW9yR2ROV3JmSkw3S09Ba0NwNTE4ZElzMnV5bzBWb1NvNE5wUkFVcDRvNlQwZk5GYjJXUUgyT0ZlM0JaMW5iM0pucl9PNUFyZlhEd0pfVWtjNkNTRTg1ZnUxUmkwdWx2YWVHWlJiSUZWT3VINU9yYzZtMG5lVnVQWXZCbkdhdkJ0SERKaFo4Yg?oc=5"
+        }
+      ]
+    },
+    {
+      "headline": "West Asia Conflict Disrupts Flights as Air India Cancels 107 Flights",
+      "summary": "Escalating US-Iran military hostilities and partial UAE airspace closures forced widespread flight diversions and cancellations, with Air India and other carriers canceling 107 flights amid regional turmoil.",
+      "sources": [
+        {
+          "name": "Hindu BusinessLine",
+          "url": "https://www.thehindubusinessline.com/economy/logistics/air-india-ai-express-akasa-air-cancel-107-flights-amid-west-asia-turmoil/article71883025.ece"
+        }
+      ]
+    },
+    {
+      "headline": "Government Cuts Export Duty on Diesel to Nil",
+      "summary": "The Centre reduced the windfall gain levy on diesel exports to nil starting January 1, bringing diesel in line with petrol and aviation turbine fuel (ATF) at zero tax rate.",
+      "sources": [
+        {
+          "name": "Hindu BusinessLine",
+          "url": "https://www.thehindubusinessline.com/economy/after-petrol-and-atf-diesel-to-attract-nil-windfall-gain-levy/article71880434.ece"
+        },
+        {
+          "name": "Business Standard",
+          "url": "https://www.business-standard.com/economy/news/govt-cuts-windfall-tax-on-diesel-exports-to-zero-from-0-50-a-litre-127010100745_1.html"
+        }
+      ]
+    },
+    {
+      "headline": "India Slashes Duties on UK Liquor as Phase 2 of Trade Deal Takes Effect",
+      "summary": "Imported Scotch whisky, vodka, and gin are set to become more affordable as India implemented the second tranche of concessions under the India-UK trade framework.",
+      "sources": [
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/economy/imported-scotch-whisky-vodka-gin-to-cost-less-india-slashes-duties-on-uk-liquor-as-phase-2-of-trade-deal-kicks-in-11798823831043.html"
+        }
+      ]
+    },
+    {
+      "headline": "President Murmu Assents to Three GST Bills to Ease Compliance Burden",
+      "summary": "New amendments remove GST officers' arrest powers, raise the prosecution threshold for specified offences to Rs 5 crore, and streamline refund and input tax credit provisions.",
+      "sources": [
+        {
+          "name": "Business Standard",
+          "url": "https://www.business-standard.com/economy/news/president-murmu-gives-assent-to-three-gst-bills-to-ease-compliance-burden-127010100986_1.html"
+        }
+      ]
+    }
+  ]
+}
